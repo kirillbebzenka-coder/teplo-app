@@ -23,6 +23,9 @@ for(const [stage,label,action] of [['assigned','Принять заказ','acce
  const card=view.activeCard(job),nodes=walk(card),content=text(card);
  assert.equal(card.tag,'article','card cannot be a button containing nested controls');
  for(const required of [job.customer_name,job.customer_phone,job.delivery_address,job.order_summary,job.customer_comment,'TEPLO TEST 2','Твой доход: 55','Стоимость доставки: 65'])assert.ok(content.includes(required),'visible before acceptance: '+required);
+ assert.ok(!content.includes('Стоимость доставки: 200'),'obsolete delivery quote is not shown');
+ assert.ok(content.includes('Товары: 1')&&content.includes('070')&&content.includes('Итого по заказу: 1')&&content.includes('135'),'goods and authoritative total are visible');
+ assert.ok(content.includes('Наличными при получении')&&content.includes('без реальных расчётов'),'payment method and test status are explicit');
  assert.ok(!nodes.some(n=>n.tag==='details'),'essential order data must not require disclosure');
  assert.equal(card.children[1].dataset.customerComment,'','comment immediately follows the order heading');
  const accept=nodes.find(n=>n.tag==='button'&&n.textContent===label);assert.ok(accept);assert.equal(accept.disabled,false);accept.onclick();assert.deepEqual(steps.at(-1),[job.id,action]);

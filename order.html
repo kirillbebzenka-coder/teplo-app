@@ -1,5 +1,5 @@
-<!doctype html><html lang="ru"><head><script src="./buyer-theme.js?v=81"></script><meta charset="utf-8"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TEPLO · Меню и заказ</title><link rel="stylesheet" href="./buyer-storefront.css?v=81"><link rel="stylesheet" href="./buyer-menu.css?v=81"><link rel="stylesheet" href="./pilot-touch.css?v=29"><script src="./pilot-touch.js?v=29" defer></script><script src="./pilot-ui-icons.js?v=81" defer></script><script type="module" src="./role-portal.js?v=81"></script><link rel="stylesheet" href="./buyer-light.css?v=81"><link rel="stylesheet" href="./buyer-theme.css?v=81"><link rel="stylesheet" href="./partner-menu.css?v=84"></head><body class="buyer-menu customer-light"><main><header class="menu-header"><a class="buyer-brand" href="./?v=84">TEPLO</a><a class="menu-back" href="./?v=84">Все заведения</a><button id="buyerThemeToggle" type="button" aria-label="Включить тёмный режим" aria-pressed="false" title="Включить тёмный режим">☾</button><span id="connection" hidden></span></header><div class="menu-intro"><h1 id="menuTitle">Меню</h1><p>Тестовый режим · без оплат и реальных поездок</p></div>
-<nav class="buyer-bottom buyer-nav" data-buyer-navigation aria-label="Навигация покупателя"><a href="./?v=84"><span data-teplo-icon="store"></span><span>Главная</span></a><a href="order.html?v=84#cart-section"><span data-teplo-icon="bag"></span><span>Корзина</span></a><a href="order.html?v=84#orders-section"><span data-teplo-icon="history"></span><span>Заказы</span></a><a href="order.html?v=84#accountSection"><span data-teplo-icon="user"></span><span>Профиль</span></a></nav>
+<!doctype html><html lang="ru"><head><script src="./buyer-theme.js?v=81"></script><meta charset="utf-8"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TEPLO · Меню и заказ</title><link rel="stylesheet" href="./buyer-storefront.css?v=81"><link rel="stylesheet" href="./buyer-menu.css?v=81"><link rel="stylesheet" href="./pilot-touch.css?v=29"><script src="./pilot-touch.js?v=29" defer></script><script src="./pilot-ui-icons.js?v=81" defer></script><script type="module" src="./role-portal.js?v=81"></script><link rel="stylesheet" href="./buyer-light.css?v=81"><link rel="stylesheet" href="./buyer-theme.css?v=81"><link rel="stylesheet" href="./partner-menu.css?v=85"></head><body class="buyer-menu customer-light"><main><header class="menu-header"><a class="buyer-brand" href="./?v=85">TEPLO</a><a class="menu-back" href="./?v=85">Все заведения</a><button id="buyerThemeToggle" type="button" aria-label="Включить тёмный режим" aria-pressed="false" title="Включить тёмный режим">☾</button><span id="connection" hidden></span></header><div class="menu-intro"><h1 id="menuTitle">Меню</h1><p>Тестовый режим · без оплат и реальных поездок</p></div>
+<nav class="buyer-bottom buyer-nav" data-buyer-navigation aria-label="Навигация покупателя"><a href="./?v=85"><span data-teplo-icon="store"></span><span>Главная</span></a><a href="order.html?v=85#cart-section"><span data-teplo-icon="bag"></span><span>Корзина</span></a><a href="order.html?v=85#orders-section"><span data-teplo-icon="history"></span><span>Заказы</span></a><a href="order.html?v=85#accountSection"><span data-teplo-icon="user"></span><span>Профиль</span></a></nav>
 
 <section id="market"><div class="heading-row"><h2>Выбирай из меню</h2></div><label class="buyer-search menu-search"><span data-teplo-icon="search"></span><input id="menuSearch" type="search" placeholder="Найти в меню" aria-label="Поиск товаров в меню" autocomplete="off"></label><p id="menuNoResults" class="muted" hidden>Нет товаров по этому запросу.</p><button id="refresh">Обновить</button><div id="catalog"></div></section>
 <section id="cart-section" hidden><h2>Корзина</h2><button type="button" id="backToCatalog" class="secondary">К товарам</button><div id="cart"></div><button id="goCheckout">К оформлению</button></section>
@@ -24,27 +24,28 @@
 <script type="module">
 import {deliveryTimer,deliveryClock} from './delivery-timer.js?v=81';
 import {appendCustomerComment,CUSTOMER_COMMENT_MAX} from './customer-comment.js?v=81';
-import {DELIVERY_AREAS} from './delivery-policy.js?v=81';
+import {DELIVERY_AREAS,deliveryPriceForArea} from './delivery-policy.js?v=85';
 import './buyer-storefront.js?v=81';
-import {partnerShop,shopDisplayName} from './partner-menu-data.js?v=84';
-import {renderPartnerMenu} from './partner-menu-view.js?v=84';
+import {partnerShop,shopDisplayName} from './partner-menu-data.js?v=85';
+import {renderPartnerMenu} from './partner-menu-view.js?v=85';
 import {buyerOrderFinished,buyerOrderStatus} from './buyer-orders-model.js?v=81';
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const db=createClient('https://bgtegxdekqsajttkhhrj.supabase.co','sb_publishable_aSOKkJ_F47sGj9e8v8uJ3g_24rlQ8XG');
 const $=id=>document.getElementById(id); const el=(tag,txt='',cls='')=>{const n=document.createElement(tag);n.textContent=String(txt??'');if(cls)n.className=cls;return n};
 let checkoutBusy=false;
-let loadedShops=[]; let loadedProducts=[]; let cartShopId=null; let cartItems=new Map(); let cartRequestId=null; let deliveryFeePreview=65;
+let loadedShops=[]; let loadedProducts=[]; let cartShopId=null; let cartItems=new Map(); let cartRequestId=null; let deliveryFeePreview=89;
 const money=n=>new Intl.NumberFormat('uk-UA',{style:'currency',currency:'UAH'}).format(Number(n||0));
 function message(t,error=false){$('msg').textContent=t;$('msg').className=error?'error':'ok'}
 async function session(){const {data,error}=await db.auth.getUser();if(error&&error.name!=='AuthSessionMissingError')message(error.message,true);const u=data?.user;$('who').textContent=u?'Вы вошли: '+u.email:'Гость';$('logout').hidden=!u;$('accountSummary').textContent=u?'✓ Вошли как '+u.email:'Аккаунт · Войти / регистрация';return u}
 function renderCart(){
+ const areaPrice=deliveryPriceForArea($('demoArea').value);deliveryFeePreview=areaPrice?.fee??89;
  const root=$('cart'),summary=$('checkoutSummary');
  root.replaceChildren();
  const lines=[...cartItems.values()],total=lines.reduce((s,x)=>s+x.price*x.quantity,0);
  const units=lines.reduce((n,x)=>n+x.quantity,0);
  $('cartBar').hidden=!units;
  $('cartBarTotal').textContent=money(total+(units?deliveryFeePreview:0));
- $('cartBarCount').textContent=units+' '+(units===1?'товар':units<5?'товара':'товаров')+' · с доставкой';
+ $('cartBarCount').textContent=units+' '+(units===1?'товар':units<5?'товара':'товаров')+(areaPrice?' · с доставкой':' · доставка от 89 грн');
  if(!lines.length){$('cart-section').hidden=true;$('delivery-form').hidden=true;root.append(el('p','Корзина пока пуста.','muted'));summary.textContent='Выбери товар в каталоге.';return}
  const shopIds=[...new Set(lines.map(x=>x.shopId))];
  for(const shopId of shopIds){
@@ -60,11 +61,11 @@ function renderCart(){
   controls.append(minus,count,plus);row.append(controls);root.append(row);
  }
  }
- const more=el('a','+ Добавить из другого заведения');more.href='./?v=84';root.append(more);
+ const more=el('a','+ Добавить из другого заведения');more.href='./?v=85';root.append(more);
  const grand=total+deliveryFeePreview;
- root.append(el('p','Товары: '+money(total)+' · Доставка (тест): '+money(deliveryFeePreview)));
- root.append(el('h3','Итого: '+money(grand)));
- summary.textContent=lines.length+' позиций · '+new Set(lines.map(x=>x.shopId)).size+' заведений · Товары '+money(total)+' + доставка '+money(deliveryFeePreview)+' = '+money(grand)+' (демо-расчёт)';
+ root.append(el('p','Товары: '+money(total)+' · Доставка (тест)'+(areaPrice?': ':' от ')+money(deliveryFeePreview)));
+ root.append(el('h3',(areaPrice?'Итого: ':'Предварительно от ')+money(grand)));
+ summary.textContent=lines.length+' позиций · '+new Set(lines.map(x=>x.shopId)).size+' заведений · Товары '+money(total)+' + доставка '+money(deliveryFeePreview)+' = '+money(grand)+(areaPrice?' (демо-расчёт)':' (предварительно; выбери населённый пункт)');
 }
 function adjustCart(item,change){
  if(checkoutBusy)return;
@@ -96,7 +97,7 @@ async function catalog(){
   if(error||pe)throw error||pe;loadedShops=shops||[];root.replaceChildren();
   const feedback=el('p','','muted');feedback.id='catalogStatus';feedback.setAttribute('role','status');root.append(feedback);
   const switcher=el('div','','row');
-  for(const shop of loadedShops){const link=el('a',shopDisplayName(shop));link.href='order.html?v=84&shop='+encodeURIComponent(shop.id);link.className='badge';if(shop.id===requestedShop)link.setAttribute('aria-current','page');switcher.append(link)}root.append(switcher);
+  for(const shop of loadedShops){const link=el('a',shopDisplayName(shop));link.href='order.html?v=85&shop='+encodeURIComponent(shop.id);link.className='badge';if(shop.id===requestedShop)link.setAttribute('aria-current','page');switcher.append(link)}root.append(switcher);
   $('shopPick').replaceChildren(...loadedShops.map(shop=>{const o=el('option',shop.name);o.value=shop.id;return o}));await pickProducts();
   const visible=requestedShop?loadedShops.filter(x=>x.id===requestedShop):loadedShops;
   $('menuTitle').dataset.venueName=visible.length===1?shopDisplayName(visible[0]):'Меню заведений';
@@ -267,6 +268,7 @@ async function checkout(){try{const u=await session();if(!u)throw Error('Сна�
 $('cartBarOpen').onclick=()=>{location.hash='cart-section'};
 $('backToCatalog').onclick=()=>{location.hash='market'};
 $('backToCart').onclick=()=>{location.hash='cart-section'};
+$('demoArea').addEventListener('change',()=>{cartRequestId=null;saveCartDraft();renderCart()});
 $('goCheckout').onclick=()=>{location.hash='delivery-form'};renderCart();$('shopPick').onchange=pickProducts;$('checkout').onclick=checkout;$('testCheckout').onclick=createDemoOrder;$('saveDemoCheckout').onclick=saveDemoCheckout;
 $('login').onclick=()=>auth('login');$('signup').onclick=()=>auth('signup');$('resend').onclick=resendConfirmation;$('logout').onclick=async()=>{await db.auth.signOut();await session();await orders();message('Вы вышли')};$('refresh').onclick=catalog;$('refreshOrders').onclick=orders;
 db.auth.onAuthStateChange(()=>{setTimeout(()=>{void session().catch(e=>message('Сессия: '+e.message,true))},0)});await session();await catalog();await orders();

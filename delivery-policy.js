@@ -32,3 +32,7 @@ export class ServerClock{
  set(stamp,started=this.monotonic(),finished=this.monotonic()){const server=Date.parse(stamp);if(!Number.isFinite(server))throw new Error('Сервер не подтвердил время');this.anchor={server:server+Math.max(0,finished-started)/2,mono:finished};}
  now(){return this.anchor?this.anchor.server+this.monotonic()-this.anchor.mono:NaN;}
 }
+
+/* Display estimates; the server snapshots authoritative prices at checkout. */
+export const DELIVERY_PRICES={local:{fee:89,reward:65},dachi:{fee:99,reward:75},nearby:{fee:139,reward:115}};
+export function deliveryPriceForArea(area){return DELIVERY_PRICES[DELIVERY_AREAS[area]?.zone]||null;}

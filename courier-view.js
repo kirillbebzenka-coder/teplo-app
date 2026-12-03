@@ -1,4 +1,5 @@
 import {appendCustomerComment} from './customer-comment.js?v=74';
+import {appendOrderFinances} from './order-finances.js?v=85';
 import {deliveryTimer} from './delivery-timer.js?v=75';
 import {DELIVERY_ZONES} from './delivery-policy.js?v=75';
 import {ACTIVE,statusText,money,clock,stamp,pickups,nextAction,mapLink,phoneLink,earningsForPeriod,earningsSummary} from './courier-model.js?v=68';
@@ -31,7 +32,7 @@ export class CourierView{
   if(!this.state.active.length)root.append(empty('Активных доставок нет',this.state.shift||this.state.role==='admin'?'Выбери доступный заказ. Назначения диспетчера появятся здесь.':'Открой смену в профиле, когда будешь готов.',button(this.state.shift||this.state.role==='admin'?'Посмотреть заказы':'Открыть профиль',()=>this.navigate(this.state.shift||this.state.role==='admin'?'orders':'profile'))));
   for(const job of this.state.active)root.append(this.activeCard(job));
   if(!this.state.history.length)history.append(empty('История пока пуста','Завершённые и отменённые доставки будут здесь.'));
-  for(const job of this.state.history){const card=el('article','','delivery-card history-card'),head=el('div','','row');head.append(el('strong','№'+job.id.slice(0,8).toUpperCase()),badge(statusText[job.status]));const earned=this.state.earnings.find(e=>e.job_id===job.id);card.append(head,el('p',job.shop_name_snapshot,'place-title'),el('p',job.delivery_address,'muted'),el('div',stamp(job.delivered_at||job.created_at),'muted'),el('p',earned?'Начислено '+money(earned.amount_uah):job.status==='cancelled'?'Без начисления':'Нет записи начисления','reward'),deliveryTimer(job));appendCustomerComment(card,job.customer_comment);history.append(card);}
+  for(const job of this.state.history){const card=el('article','','delivery-card history-card'),head=el('div','','row');head.append(el('strong','№'+job.id.slice(0,8).toUpperCase()),badge(statusText[job.status]));const earned=this.state.earnings.find(e=>e.job_id===job.id);card.append(head,el('p',job.shop_name_snapshot,'place-title'),el('p',job.delivery_address,'muted'),el('div',stamp(job.delivered_at||job.created_at),'muted'),el('p',earned?'Начислено '+money(earned.amount_uah):job.status==='cancelled'?'Без начисления':'Нет записи начисления','reward'),deliveryTimer(job));appendCustomerComment(card,job.customer_comment);if(job.order_finances){const finances=el('details','','compact-details');finances.append(el('summary','Суммы заказа'));appendOrderFinances(finances,job);card.append(finances);}history.append(card);}
   if(this.state.moreHistory)history.append(button('Показать ещё',()=>this.callbacks.moreHistory?.(),'secondary full'));
   this.renderNavigation();
  }
@@ -52,7 +53,7 @@ export class CourierView{
   const pickup=el('section','','card-pickups');pickup.append(el('p',job.status==='picked_up'?'ЗАБРАНО':'ЗАБРАТЬ','eyebrow'));
   for(const point of this.stopList(job)){const row=el('div','','card-pickup');row.append(el('h3',point.name||'Заведение'),el('p',point.address||'Адрес не указан','pickup-address'),el('p','Готовность по плану: '+(point.readyAt?stamp(point.readyAt):'уточняется'),'muted'));if(point.address)row.append(link('К заведению',mapLink(point.address),'pin'));pickup.append(row);}
   card.append(pickup,this.recipientInfo(job));
-  const amounts=el('div','','card-amounts');amounts.append(el('span','Стоимость доставки: '+money(job.delivery_fee_uah)),el('strong','Твой доход: '+money(job.courier_reward_uah),'reward'));card.append(amounts);
+  appendOrderFinances(card,job);
   if(!job.delivery_zone)card.append(this.zoneControl(job));
   const next=nextAction(job,this.stopList(job).length),actions=el('div','','card-actions');
   if(next){const action=button(next.label,()=>this.callbacks.step?.(job,next.action),'primary full');action.disabled=Boolean(this.state.mutating)||!this.state.online;actions.append(action);}
@@ -67,10 +68,10 @@ export class CourierView{
   root.append(current);if(!delivering)root.append(this.recipientInfo(job));
   if(!job.delivery_zone)root.append(this.zoneControl(job));
 
-  const info=el('section','','delivery-card order-info');const amounts=el('div','','row');amounts.append(el('span','За доставку'),el('strong','+'+money(job.courier_reward_uah),'reward'));info.append(amounts,el('p',job.order_summary||'Состав не указан','order-content'));if(!delivering)info.append(el('p','Получатель: '+(job.customer_name||'Не указан'),'muted'),el('p',job.delivery_address||'Адрес не указан','place-title'));root.append(info);
+  const info=el('section','','delivery-card order-info');appendOrderFinances(info,job);info.append(el('p',job.order_summary||'Состав не указан','order-content'));if(!delivering)info.append(el('p','Получатель: '+(job.customer_name||'Не указан'),'muted'),el('p',job.delivery_address||'Адрес не указан','place-title'));root.append(info);
   const all=el('details','','all-stops');all.append(el('summary','Все остановки · '+(points.length+1)),this.routeSummary(job));root.append(all);
   const extra=el('details','','all-stops');extra.append(el('summary','Дополнительная информация'));
-  extra.append(el('p','Стоимость доставки: '+money(job.delivery_fee_uah),'muted'),el('p','Назначено: '+(job.assigned_at?stamp(job.assigned_at):'Уточняется'),'muted'));
+  extra.append(el('p','Назначено: '+(job.assigned_at?stamp(job.assigned_at):'Уточняется'),'muted'));
   const copyText=async(value)=>{try{await navigator.clipboard.writeText(value);window.TEPLOTouch?.notify?.('Скопировано','success');}catch{window.prompt('Скопируй текст:',value);}};
   for(const point of points)if(point.address)extra.append(button('Скопировать адрес: '+point.name,()=>copyText(point.address),'text-button full'));
   if(job.delivery_address)extra.append(button('Скопировать адрес получателя',()=>copyText(job.delivery_address),'text-button full'));

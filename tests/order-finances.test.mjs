@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {loadJobOrderFinances,appendOrderFinances} from '../order-finances.js';
+import {deliveryPriceForArea} from '../delivery-policy.js';
+assert.deepEqual(deliveryPriceForArea('teplodar'),{fee:89,reward:65});
+assert.deepEqual(deliveryPriceForArea('dachi'),{fee:99,reward:75});
+for(const area of ['myrne','shyroka_balka','prom'])assert.deepEqual(deliveryPriceForArea(area),{fee:139,reward:115});
+assert.equal(deliveryPriceForArea('unknown'),null);
+const jobs=Array.from({length:201},(_,i)=>({id:String(i),order_finances:{total:1}}));
+let calls=0;
+await assert.rejects(loadJobOrderFinances({rpc:async()=>++calls===2?{error:Error('offline')}:{data:[{job_id:'0',total:1135}]}},jobs),/offline/);
+assert.ok(jobs.every(j=>j.order_finances.total===1),'a partial batch does not overwrite last received finances');
+const requested=[];
+await loadJobOrderFinances({rpc:async(name,args)=>{assert.equal(name,'teplo_job_order_finances');requested.push(args.p_job_ids);return {data:[{job_id:args.p_job_ids[0],total:1135}]};}},jobs);
+assert.deepEqual(requested.map(x=>x.length),[200,1]);
+assert.equal(jobs[0].order_finances.total,1135);assert.equal(jobs[1].order_finances,null);
+class Element{constructor(){this.children=[];this.textContent='';}append(...nodes){this.children.push(...nodes);}setAttribute(){}set innerHTML(v){throw Error('HTML injection');}}
+globalThis.document={createElement:()=>new Element()};
+const root=new Element(),job={delivery_fee_uah:200,courier_reward_uah:89,order_finances:{subtotal:1070,delivery_fee:65,total:1135,payment_method:'cash_on_delivery',is_test:true}};
+appendOrderFinances(root,job);
+const text=root.children[0].children.map(n=>n.textContent).join('\n');
+assert.ok(text.includes('070')&&text.includes('135'));
+assert.ok(text.includes('доставки: 65')&&!text.includes('200'),'order snapshot wins over obsolete courier quote');
+assert.ok(text.includes('доход: 89')&&text.includes('без реальных расчётов'));
+delete job.order_finances;const missing=new Element();appendOrderFinances(missing,job);
+assert.ok(missing.children[0].children.some(n=>n.textContent.includes('не получены')),'unknown goods are not displayed as zero');
+delete globalThis.document;
+console.log('PASS: zone prices, atomic batched loading, historical order totals, separate earnings and unknown goods.');
