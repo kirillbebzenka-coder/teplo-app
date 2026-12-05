@@ -1,8 +1,8 @@
 /* Guest browsing uses public catalog reads only; checkout retains existing authentication. */
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
-import {venueFromShop,visibleVenues,savedCartUnits,quantityLabel} from './buyer-storefront-model.js?v=86';
+import {venueFromShop,visibleVenues,savedCartUnits,quantityLabel} from './buyer-storefront-model.js?v=87';
 import './buyer-storefront.js?v=77';
-import {partnerShop} from './partner-menu-data.js?v=86';
+import {partnerShop} from './partner-menu-data.js?v=87';
 const db=createClient('https://bgtegxdekqsajttkhhrj.supabase.co','sb_publishable_aSOKkJ_F47sGj9e8v8uJ3g_24rlQ8XG');
 const $=id=>document.getElementById(id),el=(tag,text='',className='')=>{const n=document.createElement(tag);n.textContent=text;if(className)n.className=className;return n};
 let venues=[],kind='all',loading=false;
@@ -12,9 +12,9 @@ const venuePhotos={
 };
 function card(venue){
  const a=el('a','','venue-tile');a.href=venue.href;if(venue.brand)a.className+=' venue-'+venue.brand;a.dataset.venueId=venue.id;a.setAttribute('aria-label',venue.name+' · '+venue.mode);
- const art=el('div','','venue-art '+venue.art);const icon=el('span');icon.dataset.teploIcon=venue.art==='pizza'?'pizza':venue.art==='drink'?'cup':'bag';const monogram=el('span',venue.preview?'F':venue.name.replace(/^TEPLO\s*/i,'').slice(0,1),'venue-monogram');art.append(icon,monogram);
- if(venue.photo||venuePhotos[venue.art]){const photo=el('img','','venue-photo');photo.src=venue.photo||venuePhotos[venue.art];photo.alt=venue.brand==='elkin'?'Фото заведения ЁLKIN Coffee':'Иллюстративная фотография категории, не товар заведения';photo.loading='lazy';photo.decoding='async';photo.onerror=()=>{photo.hidden=true};art.append(photo);}
- if(venue.brand==='elkin'){const brand=el('div','','venue-brand');const logo=el('span','','venue-emblem');logo.setAttribute('aria-hidden','true');const wordmark=el('div','','venue-wordmark');wordmark.append(el('strong','ЁLKIN'),el('span','Coffee'));brand.append(logo,wordmark);art.append(brand);}
+ const art=el('div','','venue-art '+venue.art);const icon=el('span');icon.dataset.teploIcon=venue.art==='pizza'?'pizza':venue.art==='drink'?'cup':'bag';const monogram=el('span',venue.preview?'F':venue.name.replace(/^TEPLO\s*/i,'').slice(0,1),'venue-monogram');if(venue.brand!=='elkin')art.append(icon,monogram);
+ if(venue.brand!=='elkin'&&(venue.photo||venuePhotos[venue.art])){const photo=el('img','','venue-photo');photo.src=venue.photo||venuePhotos[venue.art];photo.alt=venue.brand==='elkin'?'Фото заведения ЁLKIN Coffee':'Иллюстративная фотография категории, не товар заведения';photo.loading='lazy';photo.decoding='async';photo.onerror=()=>{photo.hidden=true};art.append(photo);}
+ if(venue.brand==='elkin'){const brand=el('div','','venue-brand');const logo=el('img','','venue-emblem');logo.src=venue.logo;logo.alt='';logo.decoding='async';logo.setAttribute('aria-hidden','true');const wordmark=el('div','','venue-wordmark');wordmark.append(el('strong','ЁLKIN'),el('span','Coffee'));brand.append(logo,wordmark);art.append(brand);}
  art.append(el('span',venue.mode,'venue-label'));
  const copy=el('div','','venue-copy');copy.append(el('h3',venue.name),el('p',venue.subtitle,'venue-subtitle'),el('span',venue.preview?'Посмотреть превью':'Открыть меню','venue-mode'));a.append(art,copy);return a;
 }

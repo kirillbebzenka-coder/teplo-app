@@ -140,5 +140,5 @@ export const partnerMenu=[
   }
 ];
 export const partnerItem=(product,shop)=>partnerShop(shop)?partnerMenu.find(p=>p.name===product.name):null;
-export const PARTNER_STOREFRONT_IMAGE='assets/partner-menu-v86/elkin-storefront.webp';
-export const partnerImage=id=>'assets/'+(id.startsWith('hotdog-')?'partner-menu-v86/':'partner-menu-v84/')+id+'.webp';
+export const PARTNER_LOGO_IMAGE='assets/partner-menu-v87/elkin-logo.webp';
+export const partnerImage=id=>'assets/'+(id.startsWith('hotdog-')?'partner-menu-v86/':'partner-menu-v87/')+id+'.webp';
