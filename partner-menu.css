@@ -17,3 +17,5 @@
 #catalog .partner-product .add-btn:disabled{background:var(--customer-raised,#faf4f8);color:var(--customer-muted,#786480);border:1px solid var(--customer-line,#e7dce8);font-size:12px;opacity:1}
 #catalog .partner-product>small{font-size:12px;line-height:1.5;margin-top:10px;color:var(--customer-muted,#786480)}
 @media(max-width:450px){.buyer-menu .partner-menu .partner-products{gap:11px 9px}#catalog .partner-menu .partner-product{padding:0 11px 13px;border-radius:15px}.partner-photo{width:calc(100% + 22px);margin:0 -11px 13px;aspect-ratio:1}#catalog .partner-product>strong{font-size:17px;min-height:43px}#catalog .partner-product .partner-price{font-size:21px}.partner-composition{font-size:13px}.buyer-menu .partner-categories button{font-size:13px;padding:8px 13px}#catalog .partner-product .add-btn{padding:10px 6px}}
+
+.partner-photo-hotdog{object-fit:cover;background:#171614}

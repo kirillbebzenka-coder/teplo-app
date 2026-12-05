@@ -84,3 +84,16 @@
  .storefront-home .venue-copy h3{font-size:16px}
  .storefront-home .venue-subtitle{margin-top:3px}
 }
+
+/* Partner identity from the supplied shopfront: graphite, green letters, original emblem. */
+.storefront-home .venue-elkin .venue-art{background:#242b29}
+.storefront-home .venue-elkin .venue-photo{object-position:50% 23%}
+.storefront-home .venue-elkin .venue-art:after{background:linear-gradient(0deg,#14251cf5,transparent 65%)}
+.storefront-home .venue-elkin .venue-label{background:#16392be8;color:#e5fff0;border-color:#79c69b55}
+.storefront-home .venue-brand{position:absolute;left:13px;right:10px;bottom:12px;z-index:3;display:flex;align-items:center;gap:9px}
+.storefront-home .venue-emblem{flex:none;width:42px;height:42px;border:2px solid #edf3e9;border-radius:50%;background:#fff url('assets/partner-menu-v86/elkin-storefront.webp') 25% 9%/768% auto no-repeat;box-shadow:0 2px 8px #0006}
+.storefront-home .venue-wordmark{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px;line-height:1}
+.storefront-home .venue-wordmark strong{font-size:27px;letter-spacing:-.035em;color:#54c393;text-shadow:0 2px 4px #0008}
+.storefront-home .venue-wordmark>span{font-size:19px;color:#fff;font-weight:500}
+.storefront-home .venue-elkin .venue-copy h3{color:var(--customer-text,#243b30)}
+@media(max-width:600px){.storefront-home .venue-brand{left:9px;bottom:9px;gap:6px}.storefront-home .venue-emblem{width:30px;height:30px}.storefront-home .venue-wordmark strong{font-size:21px}.storefront-home .venue-wordmark>span{font-size:14px}.storefront-home .venue-elkin .venue-subtitle{font-size:11px}}

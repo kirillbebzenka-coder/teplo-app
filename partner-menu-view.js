@@ -1,4 +1,4 @@
-import {partnerMenu,partnerImage} from './partner-menu-data.js?v=84';
+import {partnerMenu,partnerImage} from './partner-menu-data.js?v=86';
 let searchController;
 export function renderPartnerMenu(root,products,shop,addToCart){
  const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
@@ -7,15 +7,14 @@ export function renderPartnerMenu(root,products,shop,addToCart){
  const categories=el('nav','','partner-categories');categories.setAttribute('aria-label','Категории меню');
  const grid=el('div','','partner-products');let category='Все';root.append(categories,grid);
  for(const item of partnerMenu){
-  const product=byName.get(item.name);if(!item.pricePending&&!product)continue;
+  const product=byName.get(item.name);if(!product)continue;
   const card=el('div','','product partner-product');card.dataset.category=item.category;card.dataset.search=[item.name,item.category,...item.ingredients].join(' ');
-  const img=el('img','','partner-photo');img.src=partnerImage(item.id);img.alt=item.name;img.loading='lazy';img.decoding='async';
-  const name=el('strong',item.name),price=el('p',item.pricePending?item.sourcePrices.join(' / ')+' грн':Number(product.price).toLocaleString('uk-UA')+' грн','partner-price');
+  const img=el('img','','partner-photo');img.src=partnerImage(item.id);img.alt=item.name;img.loading='lazy';img.decoding='async';if(item.id.startsWith('hotdog-'))img.className+=' partner-photo-hotdog';
+  const name=el('strong',item.name),price=el('p',Number(product.price).toLocaleString('uk-UA')+' грн','partner-price');
   const details=el('details','','partner-composition');details.append(el('summary','Состав'),el('p',item.ingredients.join(', ')));
-  const button=el('button',item.pricePending?'Уточняем варианты':'+ Добавить','add-btn');button.type='button';button.disabled=!!item.pricePending;button.setAttribute('aria-label',(item.pricePending?'Варианты цены уточняются: ':'Добавить ')+item.name);
-  if(product&&!item.pricePending)button.onclick=()=>addToCart(product,shop);
+  const button=el('button','+ Добавить','add-btn');button.type='button';button.setAttribute('aria-label','Добавить '+item.name);
+  if(product)button.onclick=()=>addToCart(product,shop);
   card.append(img,name,price,details,button);
-  if(item.pricePending)card.append(el('small','В исходном меню две цены. Добавление откроется после уточнения.'));
   grid.append(card);
  }
  const search=document.getElementById('menuSearch');

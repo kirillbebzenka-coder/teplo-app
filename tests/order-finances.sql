@@ -18,7 +18,8 @@ begin
  if buyer is null or rider is null then raise exception 'Requires buyer and courier fixture';end if;
  select jsonb_agg(jsonb_build_object('product_id',p.id,'quantity',1)) into items
  from public.products p join public.shops s on s.id=p.shop_id
- where s.name='TEPLO TEST · Шаурма та перекуси' and p.is_available;
+ where s.name='TEPLO TEST · Шаурма та перекуси' and p.is_available
+ and p.name in ('Шаурма класична','Шаурма із сиром','Подвійна шаурма','Рол з куркою','Сулугуні класичне','Сулугуні з куркою');
  if jsonb_array_length(items)<>6 then raise exception 'Requires six partner dishes';end if;
  foreach area in array array['teplodar','dachi','myrne','shyroka_balka','prom'] loop
   fee:=case area when 'teplodar' then 89 when 'dachi' then 99 else 139 end;

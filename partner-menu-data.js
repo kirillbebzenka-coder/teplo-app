@@ -1,5 +1,5 @@
 export const PARTNER_SHOP_NAME='TEPLO TEST · Шаурма та перекуси';
-export const PARTNER_DISPLAY_NAME='Шаурма та перекуси';
+export const PARTNER_DISPLAY_NAME='ЁLKIN Coffee';
 export const partnerShop=shop=>shop?.name===PARTNER_SHOP_NAME;
 export const shopDisplayName=shop=>partnerShop(shop)?PARTNER_DISPLAY_NAME:shop.name;
 export const partnerMenu=[
@@ -94,12 +94,7 @@ export const partnerMenu=[
     "id": "hotdog-milk",
     "category": "Хот-доги",
     "name": "Хот-дог з молочною сосискою",
-    "price": null,
-    "sourcePrices": [
-      75,
-      85
-    ],
-    "pricePending": true,
+    "price": 85,
     "ingredients": [
       "Булочка для французького хот-дога",
       "Молочна сосиска",
@@ -115,12 +110,7 @@ export const partnerMenu=[
     "id": "hotdog-chicken",
     "category": "Хот-доги",
     "name": "Хот-дог з курячою ковбаскою",
-    "price": null,
-    "sourcePrices": [
-      80,
-      90
-    ],
-    "pricePending": true,
+    "price": 90,
     "ingredients": [
       "Булочка для французького хот-дога",
       "Куряча ковбаска",
@@ -136,12 +126,7 @@ export const partnerMenu=[
     "id": "hotdog-bavarian",
     "category": "Хот-доги",
     "name": "Хот-дог з баварською ковбаскою",
-    "price": null,
-    "sourcePrices": [
-      80,
-      90
-    ],
-    "pricePending": true,
+    "price": 90,
     "ingredients": [
       "Булочка для французького хот-дога",
       "Баварська ковбаска",
@@ -155,4 +140,5 @@ export const partnerMenu=[
   }
 ];
 export const partnerItem=(product,shop)=>partnerShop(shop)?partnerMenu.find(p=>p.name===product.name):null;
-export const partnerImage=id=>'assets/partner-menu-v84/'+id+'.webp';
+export const PARTNER_STOREFRONT_IMAGE='assets/partner-menu-v86/elkin-storefront.webp';
+export const partnerImage=id=>'assets/'+(id.startsWith('hotdog-')?'partner-menu-v86/':'partner-menu-v84/')+id+'.webp';
