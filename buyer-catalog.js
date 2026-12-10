@@ -1,8 +1,8 @@
 /* Guest browsing uses public catalog reads only; checkout retains existing authentication. */
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
-import {venueFromShop,visibleVenues,savedCartUnits,quantityLabel} from './buyer-storefront-model.js?v=89';
+import {venueFromShop,visibleVenues,savedCartUnits,quantityLabel} from './buyer-storefront-model.js?v=90';
 import './buyer-storefront.js?v=77';
-import {publishedShop} from './partner-menu-data.js?v=89';
+import {publishedShop} from './partner-menu-data.js?v=90';
 const db=createClient('https://bgtegxdekqsajttkhhrj.supabase.co','sb_publishable_aSOKkJ_F47sGj9e8v8uJ3g_24rlQ8XG');
 const $=id=>document.getElementById(id),el=(tag,text='',className='')=>{const n=document.createElement(tag);n.textContent=text;if(className)n.className=className;return n};
 let venues=[],kind='all',loading=false;
