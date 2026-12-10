@@ -37,3 +37,13 @@
 #catalog .bakery-menu .vegetable-photo{object-fit:contain;padding:14px}
 #catalog .bakery-menu .partner-composition{font-size:13px;margin:0 0 8px;color:var(--customer-muted,#786480)}
 #catalog .bakery-menu .partner-composition p{font-size:13px;line-height:1.5;margin:5px 0}
+
+.water-steps{padding-left:22px;color:var(--customer-muted,#786480);font-size:14px;line-height:1.65;margin:12px 0 22px}
+.water-calculator{padding:20px;border:1px solid var(--customer-line,#e7dce8);border-radius:18px;background:var(--customer-raised,#faf7fa);max-width:560px}
+.water-calculator label{display:block;font-weight:700;margin-bottom:9px}
+.water-calculator input{width:100%;max-width:180px;min-height:48px;padding:10px 14px;border:1px solid var(--customer-line,#e7dce8);border-radius:12px;background:var(--customer-surface,#fff);color:var(--customer-text,#241f29)}
+.water-amounts{margin:20px 0}.water-amount-row{display:flex;justify-content:space-between;gap:15px;margin:12px 0;font-size:14px}.water-amount-row strong{white-space:nowrap}.water-pending{font-size:13px;color:var(--customer-muted,#786480);line-height:1.5;border-top:1px solid var(--customer-line,#e7dce8);padding-top:14px}
+.water-calculator button{width:100%}
+
+.water-calculator select{width:100%;min-height:48px;padding:10px;border:1px solid var(--customer-line,#e7dce8);border-radius:12px;background:var(--customer-surface,#fff);color:var(--customer-text,#241f29)}
+.water-calculator input+label{margin-top:18px}.water-total{border-top:1px solid var(--customer-line,#e7dce8);padding-top:14px;font-weight:750}

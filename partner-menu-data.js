@@ -1,9 +1,10 @@
-import {bakeryShop} from './bakery-menu-data.js?v=93';
-import {vegetableShop} from './vegetable-menu-data.js?v=93';
+import {waterShop} from './water-service-data.js?v=94';
+import {bakeryShop} from './bakery-menu-data.js?v=94';
+import {vegetableShop} from './vegetable-menu-data.js?v=94';
 export const PARTNER_SHOP_NAME='TEPLO TEST · Шаурма та перекуси';
 export const PARTNER_DISPLAY_NAME='ЁLKIN Coffee';
 export const partnerShop=shop=>shop?.name===PARTNER_SHOP_NAME;
-export const publishedShop=shop=>partnerShop(shop)||vegetableShop(shop)||bakeryShop(shop);
+export const publishedShop=shop=>partnerShop(shop)||vegetableShop(shop)||bakeryShop(shop)||waterShop(shop);
 export const shopDisplayName=shop=>partnerShop(shop)?PARTNER_DISPLAY_NAME:shop.name;
 export const partnerMenu=[
   {

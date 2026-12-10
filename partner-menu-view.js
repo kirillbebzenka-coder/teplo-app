@@ -1,5 +1,5 @@
-import {partnerMenu,partnerImage,partnerLightImage} from './partner-menu-data.js?v=93';
-import {setThemedProductImage} from './product-theme-images.js?v=93';
+import {partnerMenu,partnerImage,partnerLightImage} from './partner-menu-data.js?v=94';
+import {setThemedProductImage} from './product-theme-images.js?v=94';
 let searchController;
 export function renderPartnerMenu(root,products,shop,addToCart){
  const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
