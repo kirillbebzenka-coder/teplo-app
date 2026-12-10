@@ -1,4 +1,4 @@
-import {vegetableShop} from './vegetable-menu-data.js?v=90';
+import {vegetableShop} from './vegetable-menu-data.js?v=91';
 export const PARTNER_SHOP_NAME='TEPLO TEST · Шаурма та перекуси';
 export const PARTNER_DISPLAY_NAME='ЁLKIN Coffee';
 export const partnerShop=shop=>shop?.name===PARTNER_SHOP_NAME;

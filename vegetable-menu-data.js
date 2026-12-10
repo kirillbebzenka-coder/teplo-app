@@ -1,6 +1,6 @@
 export const VEGETABLE_SHOP_NAME='Овощи з базара (лучшие цены)';
 export const vegetableShop=shop=>shop?.name===VEGETABLE_SHOP_NAME;
-export const VEGETABLE_COVER='assets/vegetable-v89/tomato-cover.webp';
+export const VEGETABLE_COVER='assets/partner-covers-v91/vegetable.webp';
 export const vegetableMenu=[
   {
     "id": "potato",

@@ -86,33 +86,44 @@
 }
 
 
-/* Designed cover: extracted partner emblem, wordmark and black/green artwork. */
-.storefront-home .venue-elkin{background:#0b0e0c;border-color:#243f30}
-.storefront-home .venue-elkin:hover{border-color:#5acb92}
-.storefront-home .venue-elkin .venue-art{background:radial-gradient(ellipse at 50% 45%,#183b2970,transparent 67%),linear-gradient(135deg,#0d1410,#060807)}
-.storefront-home .venue-elkin .venue-art:before{content:'';position:absolute;inset:11px;border:1px solid #70b98d20;border-radius:8px;pointer-events:none}
-.storefront-home .venue-elkin .venue-art:after{background:none}
-.storefront-home .venue-elkin .venue-label{background:#0b1710e8;color:#b7dec7;border-color:#659a782e}
-.storefront-home .venue-brand{position:absolute;inset:30px 14px 12px;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px}
-.storefront-home .venue-emblem{display:block;flex:none;width:92px;height:92px;object-fit:contain;border:0;border-radius:50%;background:transparent;filter:drop-shadow(0 6px 18px #0008)}
-.storefront-home .venue-wordmark{display:flex;align-items:baseline;justify-content:center;gap:6px;line-height:1;white-space:nowrap}
-.storefront-home .venue-wordmark strong{font-size:34px;font-weight:850;letter-spacing:.01em;color:#57cb91}
-.storefront-home .venue-wordmark>span{font-size:23px;color:#f6faf7;font-weight:450;letter-spacing:-.04em}
-.storefront-home .venue-elkin .venue-copy{background:#0b0e0c;border-top:1px solid #71aa8426}
-.storefront-home .venue-elkin .venue-copy h3{color:#f2f7f4}
-.storefront-home .venue-elkin .venue-subtitle{color:#aabfb1}
-@media(max-width:600px){.storefront-home .venue-brand{inset:24px 8px 8px;gap:7px}.storefront-home .venue-emblem{width:52px;height:52px}.storefront-home .venue-wordmark{gap:4px}.storefront-home .venue-wordmark strong{font-size:22px}.storefront-home .venue-wordmark>span{font-size:16px}.storefront-home .venue-elkin .venue-subtitle{font-size:11px}}
-@media(max-width:350px){.storefront-home .venue-emblem{width:44px;height:44px}.storefront-home .venue-brand{gap:5px}.storefront-home .venue-wordmark strong{font-size:19px}.storefront-home .venue-wordmark>span{font-size:14px}}
-
-.storefront-home .venue-vegetable{border-color:#e8cdb0;background:#fff5e4}
-.storefront-home .venue-vegetable .venue-art{inset:0 0 32%;background:#fff2d9}
-.storefront-home .venue-vegetable .venue-art:after{background:none}
-.storefront-home .venue-vegetable .venue-photo{object-position:center}
-.storefront-home .venue-vegetable .venue-label{font-size:10px;top:9px;left:9px;background:#173d2b;color:#fff5dd;border:0}
-.storefront-home .vegetable-promo{position:absolute;z-index:3;inset:39px 10px auto 16px;width:58%;color:#21472d;pointer-events:none}
-.storefront-home .vegetable-promo strong{display:block;white-space:pre-line;font-size:clamp(23px,3vw,36px);font-weight:900;line-height:1;letter-spacing:-.055em}
-.storefront-home .vegetable-promo>span{display:inline-block;margin-top:10px;padding:5px 9px;border-radius:5px;background:#d92820;color:#fff8e7;font-size:12px;font-weight:800;transform:rotate(-4deg)}
-.storefront-home .venue-vegetable .venue-copy{background:#fff2dd;color:#21472d}
-.storefront-home .venue-vegetable .venue-copy h3{font-size:18px;-webkit-line-clamp:2;color:#21472d}
-.storefront-home .venue-vegetable .venue-subtitle{color:#6b684c}
-@media(max-width:600px){.storefront-home .vegetable-promo{inset:31px 7px auto 10px}.storefront-home .vegetable-promo strong{font-size:24px}.storefront-home .vegetable-promo>span{font-size:10px;padding:3px 6px;margin-top:6px}.storefront-home .venue-vegetable .venue-copy h3{font-size:13px}.storefront-home .venue-vegetable .venue-label{font-size:8px;padding:3px 5px;top:7px;left:7px}}
+/* Partner covers share the approved charcoal/emerald palette in both themes. */
+.storefront-home .venue-elkin,.storefront-home .venue-vegetable{background:#0b0e0c;border-color:#243f30}
+.storefront-home .venue-elkin:hover,.storefront-home .venue-vegetable:hover{border-color:#5acb92}
+.storefront-home .venue-elkin .venue-art,.storefront-home .venue-vegetable .venue-art{background:radial-gradient(ellipse at 50% 45%,#183b2970,transparent 67%),#0b0e0c}
+.storefront-home .venue-elkin .venue-art:before,.storefront-home .venue-vegetable .venue-art:before{content:'';position:absolute;inset:10px;z-index:2;border:1px solid #70b98d18;border-radius:8px;pointer-events:none}
+.storefront-home .venue-elkin .venue-art:after{background:linear-gradient(180deg,#0b0e0c20,transparent 45%,#0b0e0c10)}
+.storefront-home .venue-elkin .venue-photo,.storefront-home .venue-vegetable .venue-photo{object-position:center}
+.storefront-home .venue-elkin .venue-label,.storefront-home .venue-vegetable .venue-label{background:#0b1710e8;color:#b7dec7;border-color:#659a782e;font-size:10px;top:9px;left:10px}
+.storefront-home .venue-brand{position:absolute;inset:42px 16px auto;z-index:3;display:flex;align-items:center;justify-content:flex-start;gap:10px}
+.storefront-home .venue-emblem{display:block;flex:none;width:44px;height:44px;object-fit:contain;border:0;border-radius:50%;background:transparent;filter:drop-shadow(0 4px 12px #0008)}
+.storefront-home .venue-wordmark{display:flex;align-items:baseline;gap:5px;line-height:1;white-space:nowrap;text-shadow:0 2px 12px #0009}
+.storefront-home .venue-wordmark strong{font-size:30px;font-weight:850;letter-spacing:.01em;color:#57cb91}
+.storefront-home .venue-wordmark>span{font-size:20px;color:#f6faf7;font-weight:450;letter-spacing:-.04em}
+.storefront-home .venue-elkin .venue-copy,.storefront-home .venue-vegetable .venue-copy{background:#0b0e0c;border-top:1px solid #71aa8426;color:#f2f7f4}
+.storefront-home .venue-elkin .venue-copy h3,.storefront-home .venue-vegetable .venue-copy h3{color:#f2f7f4}
+.storefront-home .venue-elkin .venue-subtitle,.storefront-home .venue-vegetable .venue-subtitle{color:#aabfb1}
+.storefront-home .venue-vegetable .venue-art:after{background:linear-gradient(90deg,#0b0e0c45,transparent 70%)}
+.storefront-home .vegetable-promo{position:absolute;z-index:3;inset:43px 10px auto 16px;width:58%;color:#eff9f2;pointer-events:none;text-shadow:0 2px 12px #0008}
+.storefront-home .vegetable-promo strong{display:block;white-space:pre-line;font-size:clamp(23px,3vw,34px);font-weight:850;line-height:1.04;letter-spacing:-.045em}
+.storefront-home .vegetable-promo>span{display:inline-block;margin-top:12px;padding:5px 9px;border:1px solid #5acb9255;border-radius:6px;background:#163e2be8;color:#92edb9;font-size:12px;font-weight:750;transform:rotate(-3deg)}
+.storefront-home .venue-vegetable .venue-copy h3{font-size:18px;-webkit-line-clamp:2}
+@media(max-width:600px){
+ .storefront-home .venue-brand{inset:28px 9px auto;gap:6px}
+ .storefront-home .venue-emblem{width:26px;height:26px}
+ .storefront-home .venue-wordmark{gap:3px}
+ .storefront-home .venue-wordmark strong{font-size:19px}
+ .storefront-home .venue-wordmark>span{font-size:13px}
+ .storefront-home .venue-elkin .venue-subtitle{font-size:10px;line-height:1.35}
+ .storefront-home .venue-elkin .venue-label,.storefront-home .venue-vegetable .venue-label{font-size:8px;padding:3px 5px;top:7px;left:8px}
+ .storefront-home .vegetable-promo{inset:30px 7px auto 10px;width:62%}
+ .storefront-home .vegetable-promo strong{font-size:22px}
+ .storefront-home .vegetable-promo>span{font-size:9px;padding:3px 5px;margin-top:6px}
+ .storefront-home .venue-vegetable .venue-copy h3{font-size:13px}
+}
+@media(max-width:350px){
+ .storefront-home .venue-brand{gap:5px;left:8px;right:8px}
+ .storefront-home .venue-emblem{width:22px;height:22px}
+ .storefront-home .venue-wordmark strong{font-size:16px}
+ .storefront-home .venue-wordmark>span{font-size:11px}
+ .storefront-home .vegetable-promo strong{font-size:19px}
+}

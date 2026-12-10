@@ -1,4 +1,4 @@
-import {partnerMenu,partnerImage} from './partner-menu-data.js?v=90';
+import {partnerMenu,partnerImage} from './partner-menu-data.js?v=91';
 let searchController;
 export function renderPartnerMenu(root,products,shop,addToCart){
  const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};

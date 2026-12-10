@@ -1,4 +1,4 @@
-import {vegetableMenu} from './vegetable-menu-data.js?v=90';
+import {vegetableMenu} from './vegetable-menu-data.js?v=91';
 export function renderVegetableMenu(root){
  const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
  root.append(el('p','Изображения иллюстративные. Цены и наличие уточняются. Заказ пока недоступен.','vegetable-note'));

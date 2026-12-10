@@ -1,8 +1,8 @@
 /* Guest browsing uses public catalog reads only; checkout retains existing authentication. */
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
-import {venueFromShop,visibleVenues,savedCartUnits,quantityLabel} from './buyer-storefront-model.js?v=90';
+import {venueFromShop,visibleVenues,savedCartUnits,quantityLabel} from './buyer-storefront-model.js?v=91';
 import './buyer-storefront.js?v=77';
-import {publishedShop} from './partner-menu-data.js?v=90';
+import {publishedShop} from './partner-menu-data.js?v=91';
 const db=createClient('https://bgtegxdekqsajttkhhrj.supabase.co','sb_publishable_aSOKkJ_F47sGj9e8v8uJ3g_24rlQ8XG');
 const $=id=>document.getElementById(id),el=(tag,text='',className='')=>{const n=document.createElement(tag);n.textContent=text;if(className)n.className=className;return n};
 let venues=[],kind='all',loading=false;
@@ -13,7 +13,7 @@ const venuePhotos={
 function card(venue){
  const a=el('a','','venue-tile');a.href=venue.href;if(venue.brand)a.className+=' venue-'+venue.brand;a.dataset.venueId=venue.id;a.setAttribute('aria-label',venue.name+' · '+venue.mode);
  const art=el('div','','venue-art '+venue.art);const icon=el('span');icon.dataset.teploIcon=venue.art==='pizza'?'pizza':venue.art==='drink'?'cup':'bag';const monogram=el('span',venue.preview?'F':venue.name.replace(/^TEPLO\s*/i,'').slice(0,1),'venue-monogram');if(!venue.brand)art.append(icon,monogram);
- if(venue.brand!=='elkin'&&(venue.photo||venuePhotos[venue.art])){const photo=el('img','','venue-photo');photo.src=venue.photo||venuePhotos[venue.art];photo.alt=venue.brand==='elkin'?'Фото заведения ЁLKIN Coffee':'Иллюстративная фотография категории, не товар заведения';photo.loading='lazy';photo.decoding='async';photo.onerror=()=>{photo.hidden=true};art.append(photo);}
+ if(venue.photo||venuePhotos[venue.art]){const photo=el('img','','venue-photo');photo.src=venue.photo||venuePhotos[venue.art];photo.alt=venue.brand==='elkin'?'Бургер, французский хот-дог и шаурма — иллюстрация меню ЁLKIN Coffee':'Иллюстративная фотография категории, не товар заведения';photo.loading='lazy';photo.decoding='async';photo.onerror=()=>{photo.hidden=true};art.append(photo);}
  if(venue.brand==='elkin'){const brand=el('div','','venue-brand');const logo=el('img','','venue-emblem');logo.src=venue.logo;logo.alt='';logo.decoding='async';logo.setAttribute('aria-hidden','true');const wordmark=el('div','','venue-wordmark');wordmark.append(el('strong','ЁLKIN'),el('span','Coffee'));brand.append(logo,wordmark);art.append(brand);}
  if(venue.brand==='vegetable'){const promo=el('div','','vegetable-promo');promo.append(el('strong','Овощи\nз базара'),el('span','Лучшие цены'));art.append(promo);}
  art.append(el('span',venue.mode,'venue-label'));
