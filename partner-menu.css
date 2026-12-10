@@ -33,3 +33,7 @@
 #catalog .vegetable-products .vegetable-product{display:flex;flex-direction:column;align-items:stretch;margin:0;padding:18px;border:1px solid var(--customer-line,#dfdfcd);border-radius:17px;background:var(--customer-raised,#fff8e9);gap:8px}
 .vegetable-photo{height:auto;display:block;width:calc(100% + 36px);margin:-18px -18px 6px;aspect-ratio:1;object-fit:cover;background:var(--product-photo-bg,#fffdfa);border-radius:16px 16px 0 0}.vegetable-product strong{font-size:18px!important}.vegetable-product small{min-height:30px}.vegetable-product button{margin-top:auto;opacity:.65;cursor:default;font-size:12px}
 @media(max-width:420px){#catalog .vegetable-products .vegetable-product{padding:12px}.vegetable-photo{height:auto;display:block;width:calc(100% + 24px);margin:-12px -12px 4px}.vegetable-product strong{font-size:16px!important}}
+
+#catalog .bakery-menu .vegetable-photo{object-fit:contain;padding:14px}
+#catalog .bakery-menu .partner-composition{font-size:13px;margin:0 0 8px;color:var(--customer-muted,#786480)}
+#catalog .bakery-menu .partner-composition p{font-size:13px;line-height:1.5;margin:5px 0}

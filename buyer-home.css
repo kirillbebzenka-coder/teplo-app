@@ -127,3 +127,28 @@
  .storefront-home .venue-wordmark>span{font-size:11px}
  .storefront-home .vegetable-promo strong{font-size:19px}
 }
+
+/* Bakery joins the existing charcoal partner cards with a warm bread-colour mark. */
+.storefront-home .venue-bakery{background:#0b0e0c;border-color:#243f30}
+.storefront-home .venue-bakery:hover{border-color:#5acb92}
+.storefront-home .venue-bakery .venue-art{background:#0b0e0c}
+.storefront-home .venue-bakery .venue-art:after{background:linear-gradient(180deg,#0b0e0c10,transparent 50%)}
+.storefront-home .venue-bakery .venue-label{background:#0b1710e8;color:#b7dec7;border-color:#659a782e;font-size:10px;top:9px;left:10px}
+.storefront-home .bakery-brand{top:40px;gap:10px}
+.storefront-home .bakery-brand .venue-emblem{width:48px;height:48px;border-radius:0}
+.storefront-home .bakery-wordmark{display:flex;flex-direction:column;gap:2px;text-shadow:0 2px 10px #0009;line-height:1.05}
+.storefront-home .bakery-wordmark strong{font-size:30px;color:#e6be78;font-weight:800;letter-spacing:-.03em}
+.storefront-home .bakery-wordmark span{font-size:22px;color:#f2f7f4;font-weight:600}
+.storefront-home .venue-bakery .venue-copy{background:#0b0e0c;border-top:1px solid #71aa8426}
+.storefront-home .venue-bakery .venue-copy h3{color:#f2f7f4;font-size:19px}
+.storefront-home .venue-bakery .venue-subtitle{color:#aabfb1;font-size:13px}
+@media(max-width:600px){
+ .storefront-home .bakery-brand{top:27px;gap:6px}
+ .storefront-home .bakery-brand .venue-emblem{width:28px;height:28px}
+ .storefront-home .bakery-wordmark strong{font-size:19px}
+ .storefront-home .bakery-wordmark span{font-size:14px}
+ .storefront-home .venue-bakery .venue-copy h3{font-size:14px}
+ .storefront-home .venue-bakery .venue-subtitle{font-size:10px}
+ .storefront-home .venue-bakery .venue-label{font-size:8px;padding:3px 5px;top:7px;left:8px}
+}
+@media(max-width:350px){.storefront-home .bakery-brand .venue-emblem{width:23px;height:23px}.storefront-home .bakery-wordmark strong{font-size:16px}.storefront-home .bakery-wordmark span{font-size:12px}}
