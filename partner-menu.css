@@ -24,3 +24,10 @@
 #catalog .partner-menu .partner-product{--customer-surface:#111310;--customer-line:#2d3830;--customer-text:#f3f7f4;--customer-muted:#b4c0b7;color:#f3f7f4}
 
 #catalog .partner-menu .partner-product .partner-price{color:#f3faf6}
+
+#catalog .vegetable-menu{padding:0;border:0;background:none}
+.vegetable-note{font-size:14px;color:var(--customer-muted,#786480);line-height:1.6;margin:12px 0 20px}
+.vegetable-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#catalog .vegetable-products .vegetable-product{display:flex;flex-direction:column;align-items:stretch;margin:0;padding:18px;border:1px solid var(--customer-line,#dfdfcd);border-radius:17px;background:var(--customer-raised,#fff8e9);gap:8px}
+.vegetable-icon{font-size:48px;line-height:1.4}.vegetable-product strong{font-size:18px!important}.vegetable-product small{min-height:30px}.vegetable-product button{margin-top:auto;opacity:.65;cursor:default;font-size:12px}
+@media(max-width:420px){#catalog .vegetable-products .vegetable-product{padding:12px}.vegetable-product strong{font-size:16px!important}}

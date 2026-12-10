@@ -103,3 +103,16 @@
 .storefront-home .venue-elkin .venue-subtitle{color:#aabfb1}
 @media(max-width:600px){.storefront-home .venue-brand{inset:24px 8px 8px;gap:7px}.storefront-home .venue-emblem{width:52px;height:52px}.storefront-home .venue-wordmark{gap:4px}.storefront-home .venue-wordmark strong{font-size:22px}.storefront-home .venue-wordmark>span{font-size:16px}.storefront-home .venue-elkin .venue-subtitle{font-size:11px}}
 @media(max-width:350px){.storefront-home .venue-emblem{width:44px;height:44px}.storefront-home .venue-brand{gap:5px}.storefront-home .venue-wordmark strong{font-size:19px}.storefront-home .venue-wordmark>span{font-size:14px}}
+
+.storefront-home .venue-vegetable{border-color:#e8cdb0;background:#fff5e4}
+.storefront-home .venue-vegetable .venue-art{inset:0 0 32%;background:#fff2d9}
+.storefront-home .venue-vegetable .venue-art:after{background:none}
+.storefront-home .venue-vegetable .venue-photo{object-position:center}
+.storefront-home .venue-vegetable .venue-label{font-size:10px;top:9px;left:9px;background:#173d2b;color:#fff5dd;border:0}
+.storefront-home .vegetable-promo{position:absolute;z-index:3;inset:39px 10px auto 16px;width:58%;color:#21472d;pointer-events:none}
+.storefront-home .vegetable-promo strong{display:block;white-space:pre-line;font-size:clamp(23px,3vw,36px);font-weight:900;line-height:1;letter-spacing:-.055em}
+.storefront-home .vegetable-promo>span{display:inline-block;margin-top:10px;padding:5px 9px;border-radius:5px;background:#d92820;color:#fff8e7;font-size:12px;font-weight:800;transform:rotate(-4deg)}
+.storefront-home .venue-vegetable .venue-copy{background:#fff2dd;color:#21472d}
+.storefront-home .venue-vegetable .venue-copy h3{font-size:18px;-webkit-line-clamp:2;color:#21472d}
+.storefront-home .venue-vegetable .venue-subtitle{color:#6b684c}
+@media(max-width:600px){.storefront-home .vegetable-promo{inset:31px 7px auto 10px}.storefront-home .vegetable-promo strong{font-size:24px}.storefront-home .vegetable-promo>span{font-size:10px;padding:3px 6px;margin-top:6px}.storefront-home .venue-vegetable .venue-copy h3{font-size:13px}.storefront-home .venue-vegetable .venue-label{font-size:8px;padding:3px 5px;top:7px;left:7px}}
