@@ -1,4 +1,4 @@
-import {vegetableShop} from './vegetable-menu-data.js?v=91';
+import {vegetableShop} from './vegetable-menu-data.js?v=92';
 export const PARTNER_SHOP_NAME='TEPLO TEST · Шаурма та перекуси';
 export const PARTNER_DISPLAY_NAME='ЁLKIN Coffee';
 export const partnerShop=shop=>shop?.name===PARTNER_SHOP_NAME;
@@ -174,3 +174,5 @@ export const partnerMenu=[
 export const partnerItem=(product,shop)=>partnerShop(shop)?partnerMenu.find(p=>p.name===product.name):null;
 export const PARTNER_LOGO_IMAGE='assets/partner-menu-v87/elkin-logo.webp';
 export const partnerImage=id=>'assets/'+(id.startsWith('burger-')?'partner-menu-v88/':id.startsWith('hotdog-')?'partner-menu-v86/':'partner-menu-v87/')+id+'.webp';
+
+export const partnerLightImage=id=>'assets/'+(id.startsWith('burger-')||id.startsWith('hotdog-')?'product-light-v92/':'partner-menu-v84/')+id+'.webp';

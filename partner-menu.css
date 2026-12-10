@@ -1,3 +1,5 @@
+.buyer-menu{--product-photo-bg:#fffdfa}
+:root[data-buyer-theme=dark] .buyer-menu{--product-photo-bg:#111310}
 /* Scoped to the partner menu inside the existing customer application. */
 #catalog .partner-menu{padding:0;background:none;border:0}
 #catalog .partner-menu>.partner-note{margin:10px 0 18px;font-size:13px;color:var(--customer-muted,#786480)}
@@ -6,7 +8,7 @@
 .customer-light.buyer-menu .partner-categories button[aria-pressed=true]{background:var(--customer-accent,#ac2e76);color:var(--customer-on-accent,#fff)}
 .partner-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 #catalog .partner-menu .partner-product{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 16px 17px;border:1px solid var(--customer-line,#e7dce8);border-radius:19px;margin:0;overflow:hidden;background:var(--customer-surface,#fff)}
-.partner-photo{width:calc(100% + 32px);margin:0 -16px 15px;aspect-ratio:1.12;object-fit:contain;background:#111310}
+.partner-photo{width:calc(100% + 32px);margin:0 -16px 15px;aspect-ratio:1.12;object-fit:contain;background:var(--product-photo-bg,#fffdfa)}
 #catalog .partner-product>strong{font-size:20px;line-height:1.25;min-height:50px;letter-spacing:-.025em}
 #catalog .partner-product .partner-price{font-size:23px;font-weight:800;margin:11px 0 13px}
 .partner-composition{margin:0 0 16px;color:var(--customer-muted,#786480);font-size:14px}
@@ -18,16 +20,16 @@
 #catalog .partner-product>small{font-size:12px;line-height:1.5;margin-top:10px;color:var(--customer-muted,#786480)}
 @media(max-width:450px){.buyer-menu .partner-menu .partner-products{gap:11px 9px}#catalog .partner-menu .partner-product{padding:0 11px 13px;border-radius:15px}.partner-photo{width:calc(100% + 22px);margin:0 -11px 13px;aspect-ratio:1}#catalog .partner-product>strong{font-size:17px;min-height:43px}#catalog .partner-product .partner-price{font-size:21px}.partner-composition{font-size:13px}.buyer-menu .partner-categories button{font-size:13px;padding:8px 13px}#catalog .partner-product .add-btn{padding:10px 6px}}
 
-.partner-photo-hotdog{object-fit:cover;background:#171614}
+.partner-photo-hotdog{object-fit:cover;background:var(--product-photo-bg,#fffdfa)}
 
-/* Partner product tiles remain dark in both customer themes. */
-#catalog .partner-menu .partner-product{--customer-surface:#111310;--customer-line:#2d3830;--customer-text:#f3f7f4;--customer-muted:#b4c0b7;color:#f3f7f4}
+/* Preserve the approved dark product tiles only when dark mode is selected. */
+:root[data-buyer-theme=dark] #catalog .partner-menu .partner-product{--customer-surface:#111310;--customer-line:#2d3830;--customer-text:#f3f7f4;--customer-muted:#b4c0b7;color:#f3f7f4}
 
-#catalog .partner-menu .partner-product .partner-price{color:#f3faf6}
+:root[data-buyer-theme=dark] #catalog .partner-menu .partner-product .partner-price{color:#f3faf6}
 
 #catalog .vegetable-menu{padding:0;border:0;background:none}
 .vegetable-note{font-size:14px;color:var(--customer-muted,#786480);line-height:1.6;margin:12px 0 20px}
 .vegetable-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #catalog .vegetable-products .vegetable-product{display:flex;flex-direction:column;align-items:stretch;margin:0;padding:18px;border:1px solid var(--customer-line,#dfdfcd);border-radius:17px;background:var(--customer-raised,#fff8e9);gap:8px}
-.vegetable-photo{height:auto;display:block;width:calc(100% + 36px);margin:-18px -18px 6px;aspect-ratio:1;object-fit:cover;background:#111310;border-radius:16px 16px 0 0}.vegetable-product strong{font-size:18px!important}.vegetable-product small{min-height:30px}.vegetable-product button{margin-top:auto;opacity:.65;cursor:default;font-size:12px}
+.vegetable-photo{height:auto;display:block;width:calc(100% + 36px);margin:-18px -18px 6px;aspect-ratio:1;object-fit:cover;background:var(--product-photo-bg,#fffdfa);border-radius:16px 16px 0 0}.vegetable-product strong{font-size:18px!important}.vegetable-product small{min-height:30px}.vegetable-product button{margin-top:auto;opacity:.65;cursor:default;font-size:12px}
 @media(max-width:420px){#catalog .vegetable-products .vegetable-product{padding:12px}.vegetable-photo{height:auto;display:block;width:calc(100% + 24px);margin:-12px -12px 4px}.vegetable-product strong{font-size:16px!important}}

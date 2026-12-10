@@ -1,4 +1,5 @@
-import {partnerMenu,partnerImage} from './partner-menu-data.js?v=91';
+import {partnerMenu,partnerImage,partnerLightImage} from './partner-menu-data.js?v=92';
+import {setThemedProductImage} from './product-theme-images.js?v=92';
 let searchController;
 export function renderPartnerMenu(root,products,shop,addToCart){
  const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
@@ -9,7 +10,7 @@ export function renderPartnerMenu(root,products,shop,addToCart){
  for(const item of partnerMenu){
   const product=byName.get(item.name);if(!product)continue;
   const card=el('div','','product partner-product');card.dataset.category=item.category;card.dataset.search=[item.name,item.category,...item.ingredients].join(' ');
-  const img=el('img','','partner-photo');img.src=partnerImage(item.id);img.alt=item.name;img.loading='lazy';img.decoding='async';if(item.id.startsWith('hotdog-'))img.className+=' partner-photo-hotdog';
+  const img=el('img','','partner-photo');setThemedProductImage(img,partnerImage(item.id),partnerLightImage(item.id));img.alt=item.name;img.loading='lazy';img.decoding='async';if(item.id.startsWith('hotdog-'))img.className+=' partner-photo-hotdog';
   const name=el('strong',item.name),price=el('p',Number(product.price).toLocaleString('uk-UA')+' грн','partner-price');
   const details=el('details','','partner-composition');details.append(el('summary','Состав'),el('p',item.ingredients.join(', ')));
   const button=el('button','+ Добавить','add-btn');button.type='button';button.setAttribute('aria-label','Добавить '+item.name);
