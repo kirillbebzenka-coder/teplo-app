@@ -1,4 +1,4 @@
-import {partnerShop,shopDisplayName,PARTNER_LOGO_IMAGE} from './partner-menu-data.js?v=87';
+import {partnerShop,shopDisplayName,PARTNER_LOGO_IMAGE} from './partner-menu-data.js?v=88';
 /* Public catalogue metadata only. No availability, ETA or partner claims are invented. */
 export const normaliseSearch=value=>String(value??'').toLocaleLowerCase('ru').replaceAll('ё','е').trim();
 export function quantityLabel(count){const n=Math.abs(Number(count)||0),last=n%10,teen=n%100;return n+' '+(last===1&&teen!==11?'товар':last>=2&&last<=4&&(teen<12||teen>14)?'товара':'товаров');}
@@ -6,7 +6,7 @@ export function venueFromShop(shop,products=[]){
  const items=products.filter(p=>p.shop_id===shop.id&&p.is_available!==false),text=normaliseSearch([shop.name,shopDisplayName(shop),shop.description,...items.map(p=>p.name)].join(' '));
  const food=/пицц|pizza|суш|ролл|шаверм|шаурм|бургер|паст[аы]|ресторан|кафе/.test(text),drinks=!food&&/напит|вод[аы]|сок|cola|drink|кофе|чай/.test(text);
  const demo=/^TEPLO TEST/i.test(shop.name);
- return {id:shop.id,name:shopDisplayName(shop),photo:null,logo:partnerShop(shop)?PARTNER_LOGO_IMAGE:null,brand:partnerShop(shop)?'elkin':null,kind:food?'food':'stores',art:food?'pizza':drinks?'drink':'bag',subtitle:partnerShop(shop)?'Шаурма · хот-доги':food?'Еда':drinks?'Напитки':'Магазин',mode:demo?'Тестовое меню':'Каталог',demo,count:items.length,search:text,href:'order.html?v=87&shop='+encodeURIComponent(shop.id)};
+ return {id:shop.id,name:shopDisplayName(shop),photo:null,logo:partnerShop(shop)?PARTNER_LOGO_IMAGE:null,brand:partnerShop(shop)?'elkin':null,kind:food?'food':'stores',art:food?'pizza':drinks?'drink':'bag',subtitle:partnerShop(shop)?'Шаурма · хот-доги':food?'Еда':drinks?'Напитки':'Магазин',mode:demo?'Тестовое меню':'Каталог',demo,count:items.length,search:text,href:'order.html?v=88&shop='+encodeURIComponent(shop.id)};
 }
 export const previewVenue={id:'preview-felicita',name:'Фелічіта',kind:'food',art:'pizza',subtitle:'Пицца и паста',mode:'Превью меню',demo:false,preview:true,count:null,search:'фелічіта феличита felicita пицца паста бургеры салаты десерты',href:'felicita.html?v=81'};
 export function visibleVenues(venues,{kind='all',search=''}={}){const query=normaliseSearch(search);return venues.filter(v=>(kind==='all'||v.kind===kind)&&(!query||normaliseSearch(v.search).includes(query)));}

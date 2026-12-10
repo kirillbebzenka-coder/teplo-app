@@ -91,6 +91,36 @@ export const partnerMenu=[
     ]
   },
   {
+    "id": "burger-beef",
+    "category": "Бургери",
+    "name": "Гамбургер яловичий",
+    "price": 80,
+    "ingredients": [
+      "Булочка",
+      "Сир чедер",
+      "Яловича котлета",
+      "Помідор",
+      "Салат",
+      "Солоні огірки",
+      "Соус"
+    ]
+  },
+  {
+    "id": "burger-chicken",
+    "category": "Бургери",
+    "name": "Чікен бургер",
+    "price": 80,
+    "ingredients": [
+      "Булочка",
+      "Сир чедер",
+      "Куряча котлета",
+      "Помідор",
+      "Салат",
+      "Солоні огірки",
+      "Соус"
+    ]
+  },
+  {
     "id": "hotdog-milk",
     "category": "Хот-доги",
     "name": "Хот-дог з молочною сосискою",
@@ -141,4 +171,4 @@ export const partnerMenu=[
 ];
 export const partnerItem=(product,shop)=>partnerShop(shop)?partnerMenu.find(p=>p.name===product.name):null;
 export const PARTNER_LOGO_IMAGE='assets/partner-menu-v87/elkin-logo.webp';
-export const partnerImage=id=>'assets/'+(id.startsWith('hotdog-')?'partner-menu-v86/':'partner-menu-v87/')+id+'.webp';
+export const partnerImage=id=>'assets/'+(id.startsWith('burger-')?'partner-menu-v88/':id.startsWith('hotdog-')?'partner-menu-v86/':'partner-menu-v87/')+id+'.webp';

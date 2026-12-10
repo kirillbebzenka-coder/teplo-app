@@ -1,4 +1,4 @@
-import {partnerMenu,partnerImage} from './partner-menu-data.js?v=87';
+import {partnerMenu,partnerImage} from './partner-menu-data.js?v=88';
 let searchController;
 export function renderPartnerMenu(root,products,shop,addToCart){
  const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
@@ -19,6 +19,6 @@ export function renderPartnerMenu(root,products,shop,addToCart){
  }
  const search=document.getElementById('menuSearch');
  function apply(){const q=search.value.trim().toLocaleLowerCase('ru').replaceAll('ё','е');for(const p of grid.children)p.hidden=(category!=='Все'&&p.dataset.category!==category)||!p.dataset.search.toLocaleLowerCase('ru').replaceAll('ё','е').includes(q);document.getElementById('menuNoResults').hidden=[...grid.children].some(p=>!p.hidden);}
- for(const name of ['Все','Шаурма','Роли','Сулугуні','Хот-доги']){const b=el('button',name,'secondary');b.type='button';b.setAttribute('aria-pressed',String(name===category));b.onclick=()=>{category=name;for(const other of categories.children)other.setAttribute('aria-pressed',String(other===b));apply()};categories.append(b)}
+ for(const name of ['Все','Шаурма','Бургери','Роли','Сулугуні','Хот-доги']){const b=el('button',name,'secondary');b.type='button';b.setAttribute('aria-pressed',String(name===category));b.onclick=()=>{category=name;for(const other of categories.children)other.setAttribute('aria-pressed',String(other===b));apply()};categories.append(b)}
  searchController?.abort();searchController=new AbortController();search.addEventListener('input',apply,{signal:searchController.signal});window.addEventListener('teplo:buyer-ready',apply,{signal:searchController.signal});apply();
 }
