@@ -53,7 +53,7 @@ nav a.active{background:#37172f;color:#ffc0e7;border:1px solid #733865}
 <script src="./teplo-slot-picker.js?v=48" defer></script>
 <script src="./pilot-connectivity.js?v=31" defer></script>
 <script type="module" src="./role-portal.js?v=68"></script><script src="./pilot-ui-icons.js?v=45" defer></script>
-<link rel="stylesheet" href="./teplo-readability.css?v=97.1"></head>
+<link rel="stylesheet" href="./teplo-readability.css?v=98"></head>
 <body>
 <main>
 <header><div class="logo">TEPLO<span>PARTNER DELIVERY</span></div><a href="pilot-dispatch.html?v=68">Диспетчерская ↗</a></header>
@@ -235,6 +235,6 @@ let initializing=false;
 async function init(){if(initializing)return;initializing=true;try{await getIdentity();await loadJobs()}catch(e){window.dispatchEvent(new Event('teplo:sync-error'));$('accessMessage').textContent='Не удалось проверить аккаунт: '+(e?.message||String(e));if(navigator.onLine)$('requestForm').hidden=true}finally{initializing=false}}
 await init();
 </script>
-<script type="module" src="./venue-orders.js?v=97"></script>
+<script type="module" src="./venue-orders.js?v=98"></script>
 </body>
 </html>

@@ -27,3 +27,5 @@ Local syntax, buyer model/UI, checkout-network, comments, role navigation, couri
 An existing courier-issue fixture assumed automatic kitchen confirmation. It now explicitly confirms its disposable order and creates slot capacity inside the rollback transaction; production auto-confirm stays disabled. Supabase advisors found no new address-book issue; existing security-definer API/password-protection advisories are outside this change.
 
 CI, Pages and deployed assets must finish before availability is claimed. Live browser review covers public buyer flow and read-only staff previews. Physical phones and a signed-in UI walkthrough on the owner's devices remain to be checked.
+
+Release follow-up v98: page entrance uses opacity only so fixed navigation keeps the viewport as its containing block. All affected entry links/module/cache versions were advanced together to avoid re-entering cached v97 HTML through internal navigation.

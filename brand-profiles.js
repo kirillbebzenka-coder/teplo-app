@@ -4,5 +4,5 @@ export const brandProfiles=[{
  photo:'assets/dline-v96/logo.webp',subtitle:'Визуальная концепция бренда',
  mode:'Страница бренда',demo:false,informational:true,count:null,
  search:'d.line.hokah d line hokah д лине хоках страница бренда',
- href:'dline.html?v=97'
+ href:'dline.html?v=98'
 }];

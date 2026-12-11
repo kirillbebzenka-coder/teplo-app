@@ -1,4 +1,4 @@
-import {addressPayload,addressText,repeatPlan,buyerStage} from './buyer-convenience-model.js?v=97';
+import {addressPayload,addressText,repeatPlan,buyerStage} from './buyer-convenience-model.js?v=98';
 import {DELIVERY_AREAS} from './delivery-policy.js?v=85';
 import {shopDisplayName,publishedShop} from './partner-menu-data.js?v=95';
 const $=id=>document.getElementById(id),el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};

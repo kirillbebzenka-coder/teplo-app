@@ -1,7 +1,7 @@
 import {loadJobCustomerComments} from './customer-comment.js?v=74';
 import {loadJobOrderFinances} from './order-finances.js?v=85';
 import {syncDeliveryTiming,deliveryClock} from './delivery-timer.js?v=75';
-import {CourierView} from './courier-view.js?v=97';
+import {CourierView} from './courier-view.js?v=98';
 import {ACTIVE,canClaim} from './courier-model.js?v=68';
 const $=id=>document.getElementById(id);
 const preview=location.pathname.endsWith('/courier-preview.html')||new URLSearchParams(location.search).get('preview')==='1';
