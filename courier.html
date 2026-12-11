@@ -48,7 +48,7 @@ nav.teplo-tabs{position:fixed;z-index:200;bottom:0;left:0;right:0;display:grid;g
 .technical{background:transparent!important;border:0!important;box-shadow:none!important;padding:7px!important}
 .technical summary{font-size:12px}
 </style><style>.pilot-link{display:block;text-align:center;padding:14px;background:linear-gradient(105deg,#ff4fca,#985fff);border-radius:12px;color:#100914!important;font-weight:800;text-decoration:none}</style><link rel="stylesheet" href="./neon.css?v=26">
-<script type="module" src="./role-portal.js?v=68"></script></head>
+<script type="module" src="./role-portal.js?v=68"></script><link rel="stylesheet" href="./teplo-readability.css?v=97"></head>
 <body><main>
 <header><div class="brand">TEPLO</div></header>
 <h1>Мои доставки</h1><p class="muted">Здесь появляются заказы, назначенные тебе диспетчером.</p>
@@ -89,7 +89,7 @@ async function toggleShift(){
 $('shiftButton').addEventListener('click',toggleShift);
 
 function metric(label,value){const box=node('div','','stat');box.append(node('strong',value),node('span',label,'muted'));return box}
-function elementText(tag,label,value){const p=node('p');p.append(node('strong',label+' '),node('span',value));return p}
+function elementText(tag,label,value){const p=node('p');p.className=/Телефон/.test(label)?'key-phone':/Адрес|Куда/.test(label)?'key-address':/Сумма/.test(label)?'key-amount':'';p.append(node('strong',label+' '),node('span',value));return p}
 function stageTimeline(stage){
  const box=node('div','','steps'), index=stages.indexOf(stage);
  const labels=[['pending','Ожидает'],['confirmed','Подтверждён'],['preparing','Готовится'],['ready_for_pickup','Готов'],['assigned','Назначен'],['picked_up','Забран'],['delivered','Доставлен']];
@@ -111,7 +111,7 @@ function renderDemo(o){
  card.append(node('h3','🛵 Заказ №'+String(o.id).slice(0,8)),node('p','Тест · '+(o.shop_name_snapshot||'TEPLO'),'muted small'));
  const current=o.demo_status||'pending';
  card.append(node('p',stateNames[current]||current,'chip'),elementText('p','Сумма:',money(o.total)));
- (o.order_items||[]).forEach(item=>card.append(node('div',item.product_name_snapshot+' × '+item.quantity+' · '+money(item.unit_price_snapshot),'item')));
+ (o.order_items||[]).forEach(item=>card.append(node('div',item.product_name_snapshot+' × '+item.quantity+' · '+money(item.unit_price_snapshot),'item key-item')));
  card.append(elementText('p','Адрес (тест):',o.delivery_address||'—'));
  card.append(elementText('p','Оплата (тест):',o.payment_method==='card_on_delivery'?'Картой при получении':'Наличными'));
  card.append(node('p','Только тест — не выезжать.','warning'));
@@ -133,7 +133,7 @@ function renderDemo(o){
 function renderReal(o){
  const card=node('article');
  card.append(node('h3',o.shop_name_snapshot||'Заказ'),node('p','Заказ '+String(o.id).slice(0,8)+' · '+(stateNames[o.status]||o.status),'chip'),elementText('p','Куда доставить:',o.delivery_address||'—'),elementText('p','Получатель:',o.customer_name||'—'),elementText('p','Телефон:',o.customer_phone||'—'),elementText('p','Сумма:',money(o.total)));
- (o.order_items||[]).forEach(item=>card.append(node('div',item.product_name_snapshot+' × '+item.quantity,'item')));
+ (o.order_items||[]).forEach(item=>card.append(node('div',item.product_name_snapshot+' × '+item.quantity,'item key-item')));
  if(o.status==='assigned'||o.status==='picked_up'){
    const newStatus=o.status==='assigned'?'picked_up':'delivered';
    const button=node('button',newStatus==='picked_up'?'Забрал заказ':'Доставил заказ');

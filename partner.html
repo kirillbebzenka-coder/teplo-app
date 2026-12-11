@@ -53,7 +53,7 @@ nav a.active{background:#37172f;color:#ffc0e7;border:1px solid #733865}
 <script src="./teplo-slot-picker.js?v=48" defer></script>
 <script src="./pilot-connectivity.js?v=31" defer></script>
 <script type="module" src="./role-portal.js?v=68"></script><script src="./pilot-ui-icons.js?v=45" defer></script>
-</head>
+<link rel="stylesheet" href="./teplo-readability.css?v=97"></head>
 <body>
 <main>
 <header><div class="logo">TEPLO<span>PARTNER DELIVERY</span></div><a href="pilot-dispatch.html?v=68">Диспетчерская ↗</a></header>
@@ -185,7 +185,7 @@ async function loadJobs(){
    top.append(node('strong','№'+job.id.slice(0,8)),node('span',states[job.status]||job.status,'pill'));
    card.append(top,node('p',job.shop_name_snapshot+' · '+new Date(job.created_at).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})));
    card.append(node('p',job.slot_id?'Записан в выбранный слот':'Старая заявка · без слота','muted'));
-   card.append(node('p','Стоимость доставки: '+uah(job.delivery_fee_uah)+' (без оплаты)'),node('p','Состав: '+job.order_summary),node('p','Точка забора: '+(job.shop_address_snapshot||'Адрес забора не указан')),node('p','Адрес доставки: '+job.delivery_address),node('p','Получатель: '+job.customer_name),node('p','Телефон: '+job.customer_phone),node('p','Готовность: '+(job.ready_in_minutes===0?'сразу':job.ready_in_minutes+' мин')));
+   card.append(node('p','Стоимость доставки: '+uah(job.delivery_fee_uah)+' (без оплаты)'),node('p','Состав: '+job.order_summary,'key-item'),node('p','Точка забора: '+(job.shop_address_snapshot||'Адрес забора не указан')),node('p','Адрес доставки: '+job.delivery_address,'key-address'),node('p','Получатель: '+job.customer_name),node('p','Телефон: '+job.customer_phone,'key-phone'),node('p','Готовность: '+(job.ready_in_minutes===0?'сразу':job.ready_in_minutes+' мин')));
    if(['new','assigned'].includes(job.status)){
     const b=node('button','Отменить тестовую заявку','secondary');
     b.onclick=async()=>{if(!confirm('Отменить тестовую заявку?'))return;b.disabled=true;const {error}=await db.rpc('teplo_cancel_pilot_job',{p_job_id:job.id});if(error){alert(error.message);b.disabled=false}else await loadJobs()};
@@ -235,6 +235,6 @@ let initializing=false;
 async function init(){if(initializing)return;initializing=true;try{await getIdentity();await loadJobs()}catch(e){window.dispatchEvent(new Event('teplo:sync-error'));$('accessMessage').textContent='Не удалось проверить аккаунт: '+(e?.message||String(e));if(navigator.onLine)$('requestForm').hidden=true}finally{initializing=false}}
 await init();
 </script>
-<script type="module" src="./venue-orders.js?v=74"></script>
+<script type="module" src="./venue-orders.js?v=97"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@ function render(rows){
   const card=el('article'),title=el('h3',row.shop_name_snapshot+' · №'+row.order_id.slice(0,8).toUpperCase());
   card.append(title,el('p',row.delivery_status?(delivery[row.delivery_status]||row.delivery_status):(labels[row.state]||row.state)));
   appendCustomerComment(card,row.customer_comment);
-  for(const item of row.items||[])card.append(el('p',item.name+' × '+item.quantity+' · '+Number(item.total).toLocaleString('ru-RU')+' ₴'));
+  for(const item of row.items||[])card.append(el('p',item.name+' × '+item.quantity+' · '+Number(item.total).toLocaleString('ru-RU')+' ₴','key-item'));
   if(row.ready_at)card.append(el('p','Готовность: '+new Date(row.ready_at).toLocaleString('ru-RU',{timeZone:'Europe/Kyiv'}),'muted'));
   if(row.operator_note)card.append(el('p',row.operator_note,'muted'));
   if(!row.delivery_status){

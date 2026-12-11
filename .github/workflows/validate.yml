@@ -13,6 +13,10 @@ jobs:
       - run: node tests/delivery-timer.test.mjs
       - run: node tests/dispatcher-board.test.mjs
       - run: node tests/dispatcher-controller.test.mjs
+      - run: node tests/buyer-convenience.test.mjs
+      - run: node tests/buyer-convenience-ui.test.mjs
+      - run: node tests/buyer-orders.test.mjs
+      - run: node tests/buyer-theme.test.mjs
       - run: node tests/buyer-storefront.test.mjs
       - run: node tests/buyer-role-navigation.test.mjs
       - run: node tests/customer-comment.test.mjs

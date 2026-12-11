@@ -49,7 +49,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .technical{background:transparent!important;border:0!important;box-shadow:none!important;padding:6px!important}
 .technical summary{font-size:12px}
 </style><style>.pilot-link{display:block;text-align:center;padding:14px;background:linear-gradient(105deg,#ff4fca,#985fff);border-radius:12px;color:#100914!important;font-weight:800;text-decoration:none}</style><link rel="stylesheet" href="./neon.css?v=26">
-<script type="module" src="./role-portal.js?v=68"></script></head><body>
+<script type="module" src="./role-portal.js?v=68"></script><link rel="stylesheet" href="./teplo-readability.css?v=97"></head><body>
 <main>
 <header><div class="logo">TEPLO</div><span class="badge">Панель магазина</span></header>
 <h1>Заказы магазина</h1>
@@ -98,12 +98,12 @@ function display(order,isDemo){
  card.append(top,el('p','№'+String(order.id).slice(0,8),'muted'));
  const time=el('p',new Date(order.created_at).toLocaleString('ru-RU'),'muted');
  card.append(time);
- (order.order_items||[]).forEach(item=>card.append(el('div',item.product_name_snapshot+' × '+item.quantity+' · '+money(item.unit_price_snapshot),'line')));
+ (order.order_items||[]).forEach(item=>card.append(el('div',item.product_name_snapshot+' × '+item.quantity+' · '+money(item.unit_price_snapshot),'line key-item')));
  card.append(el('p','Итого: '+money(order.total),'amount'));
  if(!isDemo){
   card.append(el('p','Получатель: '+(order.customer_name||'—')),
-              el('p','Телефон: '+(order.customer_phone||'—')),
-              el('p','Адрес: '+(order.delivery_address||'—')));
+              el('p','Телефон: '+(order.customer_phone||'—'),'key-phone'),
+              el('p','Адрес: '+(order.delivery_address||'—'),'key-address'));
   const next=stage==='confirmed'?'preparing':stage==='preparing'?'ready_for_pickup':null;
   if(next){
    const b=el('button',next==='preparing'?'Начать приготовление':'Готов к выдаче');

@@ -1,0 +1,24 @@
+/* Shared emphasis only: retain each role's established layout and theme. */
+.key-address,.recipient-address,.pickup-address,.current-address,.dispatch-address{font-weight:800!important;line-height:1.4!important;overflow-wrap:anywhere;letter-spacing:.005em}
+.key-phone,a[href^="tel:"]{font-weight:800!important;font-variant-numeric:tabular-nums;letter-spacing:.025em;overflow-wrap:anywhere}
+.key-item,.order-content,.route-row strong,.queue-entry>span:not(.queue-top){font-weight:750!important;line-height:1.5;overflow-wrap:anywhere}
+.key-amount,.order-finances .place-title,.cart-line>span,.amount-preview{font-weight:800!important;font-variant-numeric:tabular-nums}
+.key-address{font-size:18px!important}.key-phone{font-size:17px!important}.key-item{font-size:17px!important}
+.buyer-menu :is(#demoName,#demoPhone,#demoStreet,#demoHouse,#demoApartment,#demoArea,#paymentMethod),.buyer-menu .address-editor :is(input,select){font-size:17px!important;font-weight:650;line-height:1.4}
+.buyer-menu :is(.product>strong,.cart-line>strong),.storefront-home .venue-copy h3{font-weight:800!important}
+.buyer-menu .order .key-address,.dispatch-app .dispatch-address{font-size:19px!important}
+.dispatch-app .recipient-name,.recipient-name{font-weight:700}.dispatch-card .key-item{white-space:pre-wrap}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-old(root){animation:teplo-out .16s ease-in both}
+ ::view-transition-new(root){animation:teplo-in .22s ease-out both}
+ button,a,summary{transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,opacity .16s ease}
+ button:active:not(:disabled),a.link-button:active,.venue-tile:active{scale:.98}
+ main{animation:teplo-in .2s ease-out both}
+ .buyer-menu main>section:not([hidden]),#app>section:not([hidden]),.dispatch-app>.workspace-panel:not([hidden]){animation:teplo-in .2s ease-out both}
+}
+@keyframes teplo-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes teplo-out{to{opacity:0;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}button,a,summary{transition:none!important}}
+
+.storefront-home #areaLabel{font-weight:750}.queue-entry strong{font-weight:800}.buyer-stage-detail{font-size:13px;line-height:1.6}

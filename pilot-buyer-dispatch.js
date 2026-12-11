@@ -71,8 +71,8 @@ function card(o,tasks,slots,links){
  const automatic=autoCache.find(x=>x.order_id===o.id);
  if(automatic&&!linked)c.append(el('p','Автопередача: '+automatic.reason,automatic.state==='error'?'warning':'muted'));
  c.append(top,el('p','Покупатель · '+new Date(o.created_at).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),'muted'));
- c.append(el('p','Получатель: '+o.customer_name+' · '+o.customer_phone));
- c.append(el('p','Адрес доставки: '+o.delivery_address));appendCustomerComment(c,o.customer_comment);
+ c.append(el('p','Получатель: '+o.customer_name+' · '+o.customer_phone,'key-phone'));
+ c.append(el('p','Адрес доставки: '+o.delivery_address,'key-address'));appendCustomerComment(c,o.customer_comment);
  c.append(el('p','Стоимость товаров: '+money(o.subtotal)+' · Доставка: '+money(o.delivery_fee)+' · Итого: '+money(o.total)));
  if(linked){
   c.append(el('p','Доставка №'+linked.id.slice(0,8).toUpperCase()+' · '+(deliveryStates[linked.status]||linked.status),'muted'));
@@ -84,7 +84,7 @@ function card(o,tasks,slots,links){
   const part=el('div','','route');part.append(el('strong',task.shop_name_snapshot+' · '+states[task.state]));
   part.append(el('p','Точка забора: '+(task.shop_address_snapshot||'Не указана'),'muted'));
   for(const item of o.order_items.filter(i=>i.shop_id===task.shop_id))
-   part.append(el('p',item.product_name_snapshot+' ×'+item.quantity+' · '+money(item.line_total)));
+   part.append(el('p',item.product_name_snapshot+' ×'+item.quantity+' · '+money(item.line_total),'key-item'));
   if(task.operator_note)part.append(el('p','Примечание: '+task.operator_note,'muted'));
   if(task.state==='confirmed')part.append(el('p',task.ready_at
    ?'Ориентир готовности: '+new Date(task.ready_at).toLocaleTimeString('ru-RU',{timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit'})

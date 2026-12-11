@@ -1,16 +1,23 @@
 begin;
+insert into public.teplo_pilot_slots(slot_start,slot_end,capacity,is_open) values(now()+interval '1 second',now()+interval '3 hours',30,true);
+update teplo_private.demo_venue_acceptance set auto_confirm_enabled=false;
 do $$
-declare owner_id uuid; first_rider uuid; second_rider uuid; oid uuid; jid uuid; items jsonb;
+declare owner_id uuid; first_rider uuid; second_rider uuid; oid uuid; jid uuid; items jsonb; shop uuid;
 begin
  select p.id into owner_id from public.profiles p join auth.users u on u.id=p.id where p.role='admin' and u.email_confirmed_at is not null limit 1;
  select jsonb_agg(jsonb_build_object('product_id',p.id,'quantity',1)) into items from public.products p join teplo_private.demo_venue_acceptance d on d.shop_id=p.shop_id where p.is_available;
- select p.id into first_rider from public.profiles p join auth.users u on u.id=p.id where p.role='courier' and u.email_confirmed_at is not null and exists(select 1 from public.courier_shifts where courier_id=p.id and ended_at is null) limit 1;
+ select p.id into first_rider from public.profiles p join auth.users u on u.id=p.id where p.role='courier' and u.email_confirmed_at is not null and exists(select 1 from public.courier_shifts where courier_id=p.id and ended_at is null) and (select count(*) from public.teplo_pilot_jobs where courier_id=p.id and status in ('assigned','accepted','picked_up'))<2 limit 1;
  select p.id into second_rider from public.profiles p join auth.users u on u.id=p.id where p.role='courier' and p.id<>first_rider and u.email_confirmed_at is not null limit 1;
  if owner_id is null or first_rider is null or second_rider is null then raise exception 'Requires administrator and two verified couriers';end if;
  update public.profiles set role='customer' where id=owner_id;
  perform set_config('request.jwt.claim.sub',owner_id::text,true);
  oid:=public.place_teplo_demo_combined_cart(items,'Тест доступа','0000000000','Тестовая улица','1','','cash_on_delivery',gen_random_uuid());
  set constraints all immediate;
+ update public.profiles set role='admin' where id=owner_id;
+ for shop in select shop_id from public.teplo_order_venue_tasks where order_id=oid loop
+  perform public.teplo_dispatch_phone_confirm(oid,shop,20,'Тест: подтверждение кухни для проверки сообщения курьера');
+ end loop;
+ update public.profiles set role='customer' where id=owner_id;
  select id into jid from public.teplo_pilot_jobs where source_order_id=oid;
  if jid is null then raise exception 'Fixture not dispatched';end if;
  if has_column_privilege('authenticated','public.profiles','role','UPDATE') then raise exception 'Customer can elevate profile role';end if;

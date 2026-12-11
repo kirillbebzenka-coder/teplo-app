@@ -19,7 +19,7 @@ assert.equal(buyerOrderFinished(order('real',{is_test:false,demo_status:'deliver
 assert.equal(buyerOrderStatus(cancel,null),'Отменён');
 let signedIn=true,fail=false,progressFail=false,rows=[done,cancel,waiting],timerCalls=0;
 const filters=[];
-const ctx=vm.createContext({$,el,buyerOrderFinished,buyerOrderStatus,session:async()=>signedIn?{id:'owner'}:null,
+const ctx=vm.createContext({$,el,buyerTools:{repeat(){}},appendBuyerProgress(){},buyerOrderFinished,buyerOrderStatus,session:async()=>signedIn?{id:'owner'}:null,
  db:{from(){return {select(){return this},eq(k,v){filters.push([k,v]);return this},order(){return this},limit(){return Promise.resolve(fail?{error:new Error('offline')}:{data:rows})}}},rpc:async()=>progressFail?{error:new Error('offline')}:{data:[{order_id:'done',state:'delivered',delivery_due_at:'old'},{order_id:'waiting',state:'accepted',message:'Курьер принял'}]}},
  money:n=>String(n),deliveryClock:{set(){}},deliveryTimer:()=>{timerCalls++;return el('timer')},appendCustomerComment:(card,text)=>{if(text)card.append(el('note',text))}});
 const html=fs.readFileSync('order.html','utf8');

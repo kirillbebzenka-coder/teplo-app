@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {addressPayload,addressText,repeatPlan,buyerStage} from '../buyer-convenience-model.js';
+const address={label:' Дом ',recipient_name:' Тест ',phone:'0000000000',area:'teplodar',street:'Тестовая улица',house:'1',apartment:'4'};
+assert.equal(addressPayload(address).label,'Дом');assert.match(addressText(address),/Теплодар.*Тестовая улица.*1.*4/);
+assert.throws(()=>addressPayload({...address,area:'unknown'}),/населённый/);assert.throws(()=>addressPayload({...address,street:'a'}),/улицу/);assert.throws(()=>addressPayload({...address,label:'x'.repeat(41)}),/длинное/);
+const items=[{product_id:'p',quantity:2,unit_price_snapshot:80,product_name_snapshot:'Бургер'},{product_id:'gone',quantity:1,product_name_snapshot:'Нет в продаже'}];
+const shops=[{id:'s',name:'TEPLO TEST · Кафе',is_active:true}],products=[{id:'p',shop_id:'s',name:'Бургер',price:90,is_available:true}];
+const plan=repeatPlan(items,products,shops);assert.equal(plan.lines.length,1);assert.equal(plan.total,180);assert.equal(plan.missing.length,1);assert.equal(plan.changes[0].before,80);assert.equal(plan.changes[0].after,90);assert.equal(items[0].unit_price_snapshot,80,'historical snapshot never changes');
+assert.equal(repeatPlan(items,products,[{...shops[0],name:'Реальное кафе'}]).lines.length,0,'real checkout remains disabled');
+assert.equal(repeatPlan(items,[{...products[0],is_available:false}],shops).lines.length,0);assert.equal(repeatPlan(items,products,[{...shops[0],is_active:false}]).lines.length,0);
+assert.equal(repeatPlan([{...items[0],quantity:21}],products,shops).lines.length,0);assert.equal(repeatPlan([items[0],items[0]],products,shops).lines.length,1);
+assert.equal(buyerStage({is_test:true,demo_status:'delivered'},null).index,4);assert.equal(buyerStage({status:'cancelled'},{state:'picked_up'}).cancelled,true);assert.equal(buyerStage({},null).index,0);assert.equal(buyerStage({},{state:'pending',kitchen_confirmed:true}).index,1);assert.equal(buyerStage({},{state:'accepted'}).index,2);assert.equal(buyerStage({},{state:'picked_up'}).index,3);
+console.log('PASS: address validation, explicit locality, live-price repeat, missing goods, limits, historical preservation and conservative order stages.');

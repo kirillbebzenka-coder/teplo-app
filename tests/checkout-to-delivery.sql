@@ -19,6 +19,7 @@ begin
  perform set_config('request.jwt.claim.sub',buyer::text,true);
  oid:=public.place_teplo_demo_combined_cart(items,'Тестовый покупатель','0000000000','Тестовая улица','1','','cash_on_delivery',req);
  set constraints all immediate;
+ if not exists(select 1 from jsonb_array_elements(public.teplo_buyer_order_progress()) x where x->>'order_id'=oid::text and x->>'kitchen_confirmed'='false') then raise exception 'Buyer kitchen wait missing';end if;
  if exists(select 1 from public.teplo_pilot_jobs where source_order_id=oid) then raise exception 'Unconfirmed checkout reached courier queue';end if;
  if exists(select 1 from public.teplo_order_venue_tasks where order_id=oid and (state<>'pending' or ready_at is not null)) then raise exception 'Kitchen was simulated without operator';end if;
  for shop in select shop_id from public.teplo_order_venue_tasks where order_id=oid order by shop_id loop
@@ -26,6 +27,7 @@ begin
  end loop;
  select id into jid from public.teplo_pilot_jobs where source_order_id=oid;
  if jid is null then raise exception 'Checkout did not reach courier queue';end if;
+ if not exists(select 1 from jsonb_array_elements(public.teplo_buyer_order_progress()) x where x->>'order_id'=oid::text and x->>'kitchen_confirmed'='true' and x->>'preparation_ready_at' is not null) then raise exception 'Buyer preparation time missing';end if;
  if not exists(select 1 from jsonb_array_elements(public.teplo_buyer_order_progress()) x where x->>'order_id'=oid::text and x->>'state'='new') then raise exception 'Buyer queue progress missing';end if;
  if (select count(*) from public.teplo_pilot_job_stops where job_id=jid)<>2 then raise exception 'Combined pickup stops missing';end if;
  if public.place_teplo_demo_combined_cart(items,'Тестовый покупатель','0000000000','Тестовая улица','1','','cash_on_delivery',req)<>oid then raise exception 'Checkout retry duplicated order';end if;
