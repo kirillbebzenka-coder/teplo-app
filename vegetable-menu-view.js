@@ -1,5 +1,5 @@
-import {vegetableMenu} from './vegetable-menu-data.js?v=94';
-import {setThemedProductImage} from './product-theme-images.js?v=94';
+import {vegetableMenu} from './vegetable-menu-data.js?v=95';
+import {setThemedProductImage} from './product-theme-images.js?v=95';
 export function renderVegetableMenu(root,items=vegetableMenu){
  const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
  root.append(el('p','Изображения иллюстративные. Цены и наличие уточняются. Заказ пока недоступен.','vegetable-note'));

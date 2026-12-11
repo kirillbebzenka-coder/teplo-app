@@ -1,5 +1,5 @@
 import {DELIVERY_AREAS} from './delivery-policy.js?v=85';
-import {waterQuote,WATER_SERVICE_POLICY} from './water-service-model.js?v=94';
+import {waterQuote,WATER_SERVICE_POLICY} from './water-service-model.js?v=95';
 export function renderWaterService(root){
  const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
  root.append(el('p','Предварительный расчёт · услуга готовится к запуску. Тару предоставляет покупатель.','vegetable-note'));

@@ -165,3 +165,19 @@
 .storefront-home .water-promo strong{display:block;white-space:pre-line;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.04em}
 .storefront-home .water-promo span{display:inline-block;margin-top:12px;color:#9edfe7;font-size:13px;font-weight:650}
 @media(max-width:600px){.storefront-home .water-promo{top:29px;left:10px}.storefront-home .water-promo strong{font-size:22px}.storefront-home .water-promo span{font-size:10px;margin-top:7px}.storefront-home .venue-water .venue-subtitle{font-size:10px}.storefront-home .venue-water .venue-label{font-size:8px;padding:3px 5px;top:7px;left:8px}}
+
+/* A friendly cat-and-dog emblem within the established dark partner palette. */
+.storefront-home .venue-petstore{background:#0b0e0c;border-color:#243f30}
+.storefront-home .venue-petstore:hover{border-color:#5acb92}
+.storefront-home .venue-petstore .venue-art{background:radial-gradient(ellipse at 70% 65%,#20463280,transparent 70%),#0b0e0c}
+.storefront-home .venue-petstore .venue-art:after{background:none}
+.storefront-home .venue-petstore .venue-label{background:#0b1710e8;color:#b7dec7;border-color:#659a782e;font-size:10px;top:9px;left:10px}
+.storefront-home .venue-petstore .venue-copy{background:#0b0e0c;border-top:1px solid #71aa8426}
+.storefront-home .venue-petstore .venue-copy h3{color:#f2f7f4}
+.storefront-home .venue-petstore .venue-subtitle{color:#aabfb1}
+.storefront-home .petstore-mascot{position:absolute;z-index:2;right:5px;bottom:5px;width:53%;height:78%;object-fit:contain;filter:drop-shadow(0 6px 10px #0007)}
+.storefront-home .petstore-wordmark{position:absolute;z-index:3;top:43px;left:16px;color:#eff9f2;width:62%;text-shadow:0 2px 10px #0008}
+.storefront-home .petstore-wordmark strong{display:block;white-space:pre-line;font-size:32px;font-weight:850;line-height:1.05;letter-spacing:-.04em}
+.storefront-home .petstore-wordmark span{display:block;max-width:130px;margin-top:12px;color:#94dcb2;font-size:12px;font-weight:650;line-height:1.3}
+@media(max-width:600px){.storefront-home .petstore-wordmark{top:29px;left:10px}.storefront-home .petstore-wordmark strong{font-size:20px}.storefront-home .petstore-wordmark span{font-size:8px;max-width:75px;margin-top:7px}.storefront-home .venue-petstore .venue-subtitle{font-size:10px}.storefront-home .venue-petstore .venue-label{font-size:8px;padding:3px 5px;top:7px;left:8px}}
+@media(max-width:350px){.storefront-home .petstore-wordmark strong{font-size:18px}}

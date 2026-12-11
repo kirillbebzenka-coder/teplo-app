@@ -1,8 +1,8 @@
 /* Guest browsing uses public catalog reads only; checkout retains existing authentication. */
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
-import {venueFromShop,visibleVenues,savedCartUnits,quantityLabel} from './buyer-storefront-model.js?v=94';
+import {venueFromShop,visibleVenues,savedCartUnits,quantityLabel} from './buyer-storefront-model.js?v=95';
 import './buyer-storefront.js?v=77';
-import {publishedShop} from './partner-menu-data.js?v=94';
+import {publishedShop} from './partner-menu-data.js?v=95';
 const db=createClient('https://bgtegxdekqsajttkhhrj.supabase.co','sb_publishable_aSOKkJ_F47sGj9e8v8uJ3g_24rlQ8XG');
 const $=id=>document.getElementById(id),el=(tag,text='',className='')=>{const n=document.createElement(tag);n.textContent=text;if(className)n.className=className;return n};
 let venues=[],kind='all',loading=false;
@@ -16,6 +16,7 @@ function card(venue){
  if(venue.photo||venuePhotos[venue.art]){const photo=el('img','','venue-photo');photo.src=venue.photo||venuePhotos[venue.art];photo.alt=venue.brand==='elkin'?'Бургер, французский хот-дог и шаурма — иллюстрация меню ЁLKIN Coffee':'Иллюстративная фотография категории, не товар заведения';photo.loading='lazy';photo.decoding='async';photo.onerror=()=>{photo.hidden=true};art.append(photo);}
  if(venue.brand==='elkin'){const brand=el('div','','venue-brand');const logo=el('img','','venue-emblem');logo.src=venue.logo;logo.alt='';logo.decoding='async';logo.setAttribute('aria-hidden','true');const wordmark=el('div','','venue-wordmark');wordmark.append(el('strong','ЁLKIN'),el('span','Coffee'));brand.append(logo,wordmark);art.append(brand);}
  if(venue.brand==='bakery'){const brand=el('div','','venue-brand bakery-brand');const logo=el('img','','venue-emblem');logo.src=venue.logo;logo.alt='';logo.setAttribute('aria-hidden','true');const wordmark=el('div','','bakery-wordmark');wordmark.append(el('strong','Выпечка'),el('span','возле Евы'));brand.append(logo,wordmark);art.append(brand);}
+ if(venue.brand==='petstore'){const mascot=el('img','','petstore-mascot');mascot.src=venue.logo;mascot.alt='';mascot.setAttribute('aria-hidden','true');mascot.decoding='async';const title=el('div','','petstore-wordmark');title.append(el('strong','Для\nТварынок'),el('span','Для любимых хвостиков'));art.append(mascot,title);}
  if(venue.brand==='water'){const promo=el('div','','water-promo');promo.append(el('strong','Питьевая\nвода'),el('span','В вашу тару'));art.append(promo);}
  if(venue.brand==='vegetable'){const promo=el('div','','vegetable-promo');promo.append(el('strong','Овощи\nз базара'),el('span','Лучшие цены'));art.append(promo);}
  art.append(el('span',venue.mode,'venue-label'));
