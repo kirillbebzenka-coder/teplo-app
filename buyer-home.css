@@ -181,3 +181,11 @@
 .storefront-home .petstore-wordmark span{display:block;max-width:130px;margin-top:12px;color:#94dcb2;font-size:12px;font-weight:650;line-height:1.3}
 @media(max-width:600px){.storefront-home .petstore-wordmark{top:29px;left:10px}.storefront-home .petstore-wordmark strong{font-size:20px}.storefront-home .petstore-wordmark span{font-size:8px;max-width:75px;margin-top:7px}.storefront-home .venue-petstore .venue-subtitle{font-size:10px}.storefront-home .venue-petstore .venue-label{font-size:8px;padding:3px 5px;top:7px;left:8px}}
 @media(max-width:350px){.storefront-home .petstore-wordmark strong{font-size:18px}}
+
+/* Neutral brand profile, outside shop/checkout data. */
+.storefront-home .venue-dline{border-color:#ff008c55}
+.storefront-home .venue-dline .venue-art{background:#000;padding:0}
+.storefront-home .venue-dline .venue-art:after{display:none}
+.storefront-home .venue-dline .venue-photo{object-fit:contain;background:#000}
+.storefront-home .venue-dline .venue-label{background:#080005e8;border-color:#ff008c66;color:#ffb6de}
+.storefront-home .venue-dline:hover{border-color:#ff008c;box-shadow:0 0 20px #ff008c18}
