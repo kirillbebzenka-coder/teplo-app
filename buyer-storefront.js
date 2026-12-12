@@ -1,4 +1,4 @@
-import {DELIVERY_AREAS} from './delivery-policy.js?v=68';
+import {DELIVERY_AREAS} from './delivery-policy.js?v=99';
 export function initBuyerArea(){
  const selector=document.getElementById('areaSelect'),label=document.getElementById('areaLabel'),dialog=document.getElementById('areaDialog'),open=document.getElementById('areaOpen'),checkout=document.getElementById('demoArea');
  const stored=()=>{try{return sessionStorage.getItem('teplo:buyer-area')||''}catch{return ''}};
@@ -13,7 +13,7 @@ export function initBuyerNavigation(){
   const view=hash==='#accountSection'?'profile':hash==='#orders-section'?'orders':hash==='#cart-section'?'cart':hash==='#delivery-form'?'checkout':hash==='#orderSuccess'?'success':'menu';
   if(document.body)document.body.dataset.buyerView=view;
   const title=document.getElementById('menuTitle');
-  if(title)title.textContent=({profile:'Профиль',orders:'Мои заказы',cart:'Корзина',checkout:'Оформление',success:'Заказ оформлен'})[view]||title.dataset.venueName||'Меню';
+  if(title)title.textContent=({profile:"Профіль",orders:"Мої замовлення",cart:"Кошик",checkout:"Оформлення",success:"Замовлення оформлено"})[view]||title.dataset.venueName||'Меню';
   for(const a of document.querySelectorAll('[data-buyer-navigation] a')){
    const current=view==='profile'?a.getAttribute('href').includes('#accountSection'):view==='orders'?a.getAttribute('href').includes('#orders-section'):['cart','checkout','success'].includes(view)?a.getAttribute('href').includes('#cart-section'):false;
    a.classList.toggle('active',current);if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
@@ -28,4 +28,4 @@ export function initBuyerNavigation(){
 }
 initBuyerArea();if(document.getElementById('market'))initBuyerNavigation();
 const menuSearch=document.getElementById('menuSearch');
-if(menuSearch){const filter=()=>{const query=menuSearch.value.trim().toLocaleLowerCase('ru').replaceAll('ё','е');let found=0;for(const product of document.querySelectorAll('#catalog .product')){product.hidden=!String(product.dataset.search||'').toLocaleLowerCase('ru').replaceAll('ё','е').includes(query);if(!product.hidden)found++;}document.getElementById('menuNoResults').hidden=!query||found>0;};menuSearch.addEventListener('input',filter);window.addEventListener('teplo:buyer-ready',filter);}
+if(menuSearch){const filter=()=>{const query=menuSearch.value.trim().toLocaleLowerCase('uk').replaceAll('ё','е');let found=0;for(const product of document.querySelectorAll('#catalog .product')){product.hidden=!String(product.dataset.search||'').toLocaleLowerCase('uk').replaceAll('ё','е').includes(query);if(!product.hidden)found++;}document.getElementById('menuNoResults').hidden=!query||found>0;};menuSearch.addEventListener('input',filter);window.addEventListener('teplo:buyer-ready',filter);}

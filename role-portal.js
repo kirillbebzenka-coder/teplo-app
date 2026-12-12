@@ -13,24 +13,24 @@ const permissions={
  'courier.html':['admin','courier']
 };
 const destinations={
- admin:'team.html?v=35',
- dispatcher:'pilot-dispatch.html?v=75',
- venue:'partner.html?v=35',
- courier:'pilot-courier.html?v=75',
- customer:'courier-start.html?v=35'
+ admin:'team.html?v=99',
+ dispatcher:'pilot-dispatch.html?v=99',
+ venue:'partner.html?v=99',
+ courier:'pilot-courier.html?v=99',
+ customer:'courier-start.html?v=99'
 };
 function applyRoleNavigation(role){
  const teamLinks=document.querySelector('footer details');
  if(teamLinks&&role!=='admin')teamLinks.hidden=true;
- const legacy=document.querySelector('nav[data-buyer-navigation],nav.teplo-tabs,nav.nav-bottom,nav.buyer-nav,nav[aria-label="Рабочие разделы"],nav[aria-label="Разделы TEPLO"]');
+ const legacy=document.querySelector("nav[data-buyer-navigation],nav.teplo-tabs,nav.nav-bottom,nav.buyer-nav,nav[aria-label=\"Робочі розділи\"],nav[aria-label=\"Розділи TEPLO\"]");
  if(!legacy||legacy.hasAttribute('data-buyer-navigation'))return;
  legacy.replaceChildren();
  const pages=role==='admin'?
- [['store','Ресторан','partner.html?v=55'],['clipboard','Диспетчер','pilot-dispatch.html?v=75'],['bike','Курьер · тест','pilot-courier.html?v=75'],['users','Команда','team.html?v=55']]:
- role==='dispatcher'? [['clipboard','Заявки','pilot-dispatch.html?v=75']]:
- role==='venue'? [['store','Мои заявки','partner.html?v=55']]:
- role==='courier'? [['bike','Мои заказы','pilot-courier.html?v=75']]:
- role==='customer'? [['store','Магазины','./?v=55'],['history','Мои заказы','order.html?v=68#orders-section']]: [];
+ [['store','Ресторан','partner.html?v=99'],['clipboard','Диспетчер','pilot-dispatch.html?v=99'],['bike',"Кур’єр · тест",'pilot-courier.html?v=99'],['users','Команда','team.html?v=99']]:
+ role==='dispatcher'? [['clipboard','Заявки','pilot-dispatch.html?v=99']]:
+ role==='venue'? [['store',"Мої заявки",'partner.html?v=99']]:
+ role==='courier'? [['bike',"Мої замовлення",'pilot-courier.html?v=99']]:
+ role==='customer'? [['store',"Магазини",'./?v=99'],['history',"Мої замовлення",'order.html?v=99#orders-section']]: [];
  if(!pages.length){legacy.hidden=true;return}
  legacy.hidden=false;
  legacy.style.gridTemplateColumns='repeat('+pages.length+',minmax(0,1fr))';
@@ -48,7 +48,7 @@ function applyRoleNavigation(role){
  }
  if(window.TEPLOIcons)window.TEPLOIcons.mount(legacy);
  else if(!document.querySelector('script[data-teplo-icons-loader]')){
-  const script=document.createElement('script');script.src='./pilot-ui-icons.js?v=55';script.defer=true;
+  const script=document.createElement('script');script.src='./pilot-ui-icons.js?v=99';script.defer=true;
   script.dataset.teploIconsLoader='true';script.onload=()=>window.TEPLOIcons?.mount(legacy);
   document.head.append(script);
  }
@@ -61,13 +61,13 @@ async function check(){
   if(pe)throw pe;
   const role=profile?.role||'customer';
   if(permissions[page]&&!permissions[page].includes(role)){
-   location.replace(destinations[role]||'courier-start.html?v=35');return;
+   location.replace(destinations[role]||'courier-start.html?v=99');return;
   }
   applyRoleNavigation(role);
  }catch(e){
   // When connection drops, don't misidentify the person or redirect.
   const target=document.getElementById('notice')||document.getElementById('message');
-  if(target)target.textContent='Не удалось проверить роль. Обнови страницу после восстановления сети.';
+  if(target)target.textContent="Не вдалося перевірити роль. Онови сторінку після відновлення мережі.";
  }
 }
 await check();

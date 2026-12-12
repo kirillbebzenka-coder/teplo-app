@@ -7,7 +7,7 @@
   theme=value==='dark'?'dark':'light';root.dataset.buyerTheme=theme;
   const button=document.getElementById('buyerThemeToggle');
   if(button){
-   const label=theme==='dark'?'Включить светлый режим':'Включить тёмный режим';
+   const label=theme==='dark'?"Увімкнути світлий режим":"Увімкнути темний режим";
    button.textContent=theme==='dark'?'☀':'☾';button.setAttribute('aria-label',label);button.setAttribute('title',label);button.setAttribute('aria-pressed',String(theme==='dark'));
   }
   const color=document.querySelector('meta[name="theme-color"]'),scheme=document.querySelector('meta[name="color-scheme"]');

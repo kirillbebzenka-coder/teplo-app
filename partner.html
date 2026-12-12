@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uk">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050507"><meta name="color-scheme" content="dark">
-<title>TEPLO Partner · Нужен курьер</title>
-<link rel="stylesheet" href="./theme.css?v=25">
+<title>TEPLO Partner · Потрібен кур’єр</title>
+<link rel="stylesheet" href="./theme.css?v=99">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#050507;color:#f5f7fb;min-width:300px}
@@ -46,70 +46,72 @@ nav a{display:flex;align-items:center;justify-content:center;gap:5px;padding:12p
 nav a.active{background:#37172f;color:#ffc0e7;border:1px solid #733865}
 @media(min-width:700px){main{padding-top:20px}}
 </style>
-<link rel="stylesheet" href="./neon.css?v=26">
-<link rel="stylesheet" href="./pilot-touch.css?v=29">
-<link rel="stylesheet" href="./teplo-slot-picker.css?v=48">
-<script src="./pilot-touch.js?v=29" defer></script>
-<script src="./teplo-slot-picker.js?v=48" defer></script>
-<script src="./pilot-connectivity.js?v=31" defer></script>
-<script type="module" src="./role-portal.js?v=68"></script><script src="./pilot-ui-icons.js?v=45" defer></script>
-<link rel="stylesheet" href="./teplo-readability.css?v=98"></head>
+<link rel="stylesheet" href="./neon.css?v=99">
+<link rel="stylesheet" href="./pilot-touch.css?v=99">
+<link rel="stylesheet" href="./teplo-slot-picker.css?v=99">
+<script src="./pilot-touch.js?v=99" defer></script>
+<script src="./teplo-slot-picker.js?v=99" defer></script>
+<script src="./pilot-connectivity.js?v=99" defer></script>
+<script type="module" src="./role-portal.js?v=99"></script><script src="./pilot-ui-icons.js?v=99" defer></script>
+<link rel="stylesheet" href="./teplo-readability.css?v=99"></head>
 <body>
 <main>
-<header><div class="logo">TEPLO<span>PARTNER DELIVERY</span></div><a href="pilot-dispatch.html?v=68">Диспетчерская ↗</a></header>
-<span class="status-tag">● ТЕСТОВЫЙ РЕЖИМ</span>
-<h1>Кабинет заведения</h1>
-<p class="lead">Укажи данные заказа и выбери удобный интервал. Курьер сможет взять заявку из общей очереди.</p>
+<header><div class="logo">TEPLO<span>PARTNER DELIVERY</span></div><a href="pilot-dispatch.html?v=99">Диспетчерська ↗</a></header>
+<span class="status-tag">● ТЕСТОВИЙ РЕЖИМ</span>
+<h1>Кабінет закладу</h1>
+<p class="lead">Укажи дані замовлення та вибери зручний інтервал. Кур’єр зможе взяти заявку зі спільної черги.</p>
 <section id="venueOrders" hidden></section>
 <section>
- <div class="row"><h2>Создать заявку</h2><span id="identity" class="muted">Проверяем вход…</span></div>
- <p class="warn">Только симуляция! Нельзя передавать реальные заказы или данные клиентов. Вводи вымышленные контакты и адреса, не отправляй курьера в поездку.</p>
+ <div class="row"><h2>Створити заявку</h2><span id="identity" class="muted">Перевіряємо вхід…</span></div>
+ <p class="warn">Лише симуляція! Не можна передавати реальні замовлення або дані клієнтів. Вводь вигадані контакти й адреси, не надсилай кур’єра в поїздку.</p>
  <div id="accessMessage" class="muted"></div>
  <form id="requestForm" hidden>
-  <label for="shop">Заведение</label>
+  <label for="shop">Заклад</label>
   <select id="shop" required></select>
-  <p id="pickupAddress" class="muted" aria-live="polite">Точка забора: выбери заведение</p>
-  <label for="slot">Время доставки · слот (до 4 заказов)</label>
-  <select id="slot" hidden aria-label="Выбранный временной слот"><option value="">Загружаем слоты…</option></select><div id="slotPickerHost"></div>
-  <p id="slotHint" class="muted">Время по Киеву · доступные места обновляются автоматически.</p>
-  <p id="pilotFee" class="muted">Загружаем стоимость доставки…</p>
-  <label for="summary">Состав заказа</label>
-  <textarea id="summary" maxlength="400" placeholder="Например: 2 пиццы, готовность через 15 минут" required></textarea>
-  <label for="ready">Время готовности</label>
+  <p id="pickupAddress" class="muted" aria-live="polite">Точка отримання: вибери заклад</p>
+  <label for="slot">Час доставки · слот (до 4 замовлень)</label>
+  <select id="slot" hidden aria-label="Вибраний часовий слот"><option value="">Завантажуємо слоти…</option></select><div id="slotPickerHost"></div>
+  <p id="slotHint" class="muted">Час за Києвом · доступні місця оновлюються автоматично.</p>
+  <p id="pilotFee" class="muted">Завантажуємо вартість доставки…</p>
+  <label for="summary">Склад замовлення</label>
+  <textarea id="summary" maxlength="400" placeholder="Наприклад: 2 піци, готовність через 15 хвилин" required></textarea>
+  <label for="ready">Час готовності</label>
   <select id="ready">
    <option value="0">Уже готово</option>
-   <option value="10">Через 10 минут</option>
-   <option value="20" selected>Через 20 минут</option>
-   <option value="30">Через 30 минут</option>
-   <option value="45">Через 45 минут</option>
-   <option value="60">Через 60 минут</option>
+   <option value="10">Через 10 хвилин</option>
+   <option value="20" selected>Через 20 хвилин</option>
+   <option value="30">Через 30 хвилин</option>
+   <option value="45">Через 45 хвилин</option>
+   <option value="60">Через 60 хвилин</option>
   </select>
-  <label for="customer">Имя получателя</label>
-  <input id="customer" maxlength="90" placeholder="Тестовый клиент" value="Тестовый клиент" required>
-  <label for="phone">Телефон получателя</label>
+  <label for="customer">Ім’я отримувача</label>
+  <input id="customer" maxlength="90" placeholder="Тестовий клієнт" value="Тестовий клієнт" required>
+  <label for="phone">Телефон отримувача</label>
   <input id="phone" type="tel" inputmode="tel" maxlength="22" placeholder="+380000000000" value="+380000000000" required>
-  <label for="address">Адрес доставки</label>
-  <input id="address" maxlength="240" placeholder="Тестовая улица, дом 12" value="Тестовая улица, дом 12" required>
-  <button class="primary" type="submit" id="send">Создать заявку</button>
+  <label for="address">Адреса доставки</label>
+  <input id="address" maxlength="240" placeholder="Тестова вулиця, будинок 12" value="Тестова вулиця, будинок 12" required>
+  <button class="primary" type="submit" id="send">Створити заявку</button>
  </form>
  <p id="feedback" role="status" aria-live="polite"></p>
 </section>
 <section>
- <div class="row"><h2>Мои заявки</h2><button class="secondary" type="button" id="refresh"><span data-teplo-icon="refresh"></span> Обновить</button></div>
- <div id="jobs" aria-live="polite"><p class="muted">Подключаемся…</p></div>
+ <div class="row"><h2>Мої заявки</h2><button class="secondary" type="button" id="refresh"><span data-teplo-icon="refresh"></span> Оновити</button></div>
+ <div id="jobs" aria-live="polite"><p class="muted">Підключаємося…</p></div>
 </section>
 </main>
-<footer><nav aria-label="Рабочие разделы"><a class="active" href="partner.html?v=32"><span data-teplo-icon="store"></span> Заявки</a><a href="pilot-dispatch.html?v=68"><span data-teplo-icon="clipboard"></span> Диспетчер</a><a href="pilot-courier.html?v=68"><span data-teplo-icon="bike"></span> Курьер</a></nav></footer>
-<script type="module">
+<footer><nav aria-label="Робочі розділи"><a class="active" href="partner.html?v=99"><span data-teplo-icon="store"></span> Заявки</a><a href="pilot-dispatch.html?v=99"><span data-teplo-icon="clipboard"></span> Диспетчер</a><a href="pilot-courier.html?v=99"><span data-teplo-icon="bike"></span> Кур’єр</a></nav></footer>
+<script type="module">import {ukShopName} from './uk-system-text.js?v=99';
+import {ukError} from './uk-system-text.js?v=99';
+
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const db=createClient('https://bgtegxdekqsajttkhhrj.supabase.co','sb_publishable_aSOKkJ_F47sGj9e8v8uJ3g_24rlQ8XG');
 const $=id=>document.getElementById(id);
 const node=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=String(text??'');if(cls)e.className=cls;return e};
-const uah=n=>Number(n||0).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₴';
-const states={new:'Новая',assigned:'Курьер назначен',accepted:'Курьер принял',picked_up:'Забрал заказ',delivered:'Завершена',cancelled:'Отменена'};
+const uah=n=>Number(n||0).toLocaleString('uk-UA',{maximumFractionDigits:2})+' ₴';
+const states={new:"Нова",assigned:"Кур’єра призначено",accepted:"Кур’єр прийняв",picked_up:"Забрав замовлення",delivered:'Завершена',cancelled:"Скасована"};
 let activeUser=null,activeShopIds=[],shopAddresses=new Map(),draftId=null,processing=false,fetching=false,slotsBusy=false;
-const slotTime=t=>new Date(t).toLocaleTimeString('ru-RU',{timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit'});
-const slotDate=t=>new Date(t).toLocaleDateString('ru-RU',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',weekday:'short'});
+const slotTime=t=>new Date(t).toLocaleTimeString('uk-UA',{timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit'});
+const slotDate=t=>new Date(t).toLocaleDateString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',weekday:'short'});
 async function loadSlots(){
  if(slotsBusy||!activeShopIds.length||$('slotPickerHost').contains(document.activeElement))return;
  slotsBusy=true;
@@ -117,18 +119,18 @@ async function loadSlots(){
  try{
   const {data,error}=await db.rpc('teplo_pilot_list_slots');if(error)throw error;
   select.replaceChildren();
-  const placeholder=node('option','Выбери временной слот');placeholder.value='';select.append(placeholder);
+  const placeholder=node('option',"Вибери часовий слот");placeholder.value='';select.append(placeholder);
   const available=(data||[]).filter(s=>s.is_open&&Number(s.booked)<Number(s.capacity));
   for(const s of available){
-   const option=node('option',slotDate(s.slot_start)+' · '+slotTime(s.slot_start)+'–'+slotTime(s.slot_end)+' · '+s.booked+'/'+s.capacity+' заказов');
+   const option=node('option',slotDate(s.slot_start)+' · '+slotTime(s.slot_start)+'–'+slotTime(s.slot_end)+' · '+s.booked+'/'+s.capacity+" замовлень");
    option.value=s.id;select.append(option);
   }
   select.value=available.some(s=>s.id===old)?old:'';
   const picker=TEPLOSlotPicker.create(available,{value:select.value,onChange:id=>{select.value=id;select.dispatchEvent(new Event('change'))}});
   $('slotPickerHost').replaceChildren(picker.element);
-  if(!available.length){const option=node('option','Нет свободных слотов');option.value='';select.append(option)}
-  $('slotHint').textContent=available.length?'Выбери доступное время. Время по Киеву; занятость проверяется сервером.':'Свободных слотов сейчас нет. Обратись к диспетчеру.';
- }catch(e){$('slotHint').textContent='Не удалось обновить слоты: '+(e?.message||String(e))}
+  if(!available.length){const option=node('option',"Немає вільних слотів");option.value='';select.append(option)}
+  $('slotHint').textContent=available.length?"Вибери доступний час. Час за Києвом; зайнятість перевіряє сервер.":"Вільних слотів зараз немає. Звернися до диспетчера.";
+ }catch(e){$('slotHint').textContent="Не вдалося оновити слоти: "+(ukError(e)||String(e))}
  finally{slotsBusy=false}
 }
 async function getIdentity(){
@@ -136,13 +138,13 @@ async function getIdentity(){
  if(error)throw error;
  activeUser=data?.user||null;
  if(!activeUser){
-  $('identity').textContent='Нет входа';
-  $('accessMessage').textContent='Войди в аккаунт на странице оформления TEPLO, затем возвращайся сюда.';
+  $('identity').textContent="Немає входу";
+  $('accessMessage').textContent="Увійди в акаунт на сторінці оформлення TEPLO, потім повертайся сюди.";
   $('requestForm').hidden=true;return false;
  }
  const {data:profile,error:pe}=await db.from('profiles').select('role').eq('id',activeUser.id).single();
  if(pe)throw pe;
- $('identity').textContent=profile.role==='admin'?'Администратор':profile.role==='venue'?'Сотрудник магазина':'Нет доступа';
+ $('identity').textContent=profile.role==='admin'?"Адміністратор":profile.role==='venue'?"Працівник магазину":"Немає доступу";
  let ids=[];
  if(profile.role==='admin'){
   const {data,error:se}=await db.from('shops').select('id,name,address').eq('is_active',true).order('name');
@@ -157,13 +159,13 @@ async function getIdentity(){
   }
  }
  activeShopIds=ids.map(s=>s.id);
- shopAddresses=new Map(ids.map(s=>[s.id,s.address||'Адрес заведения не указан']));
-  if(ids.length){const {data:pricing,error:priceError}=await db.from('teplo_pilot_pricing').select('delivery_fee_uah').eq('id',1).single();if(priceError)throw priceError;$('pilotFee').textContent='Стоимость доставки: '+uah(pricing.delivery_fee_uah)+' · без оплаты';}
+ shopAddresses=new Map(ids.map(s=>[s.id,s.address||"Адресу закладу не вказано"]));
+  if(ids.length){const {data:pricing,error:priceError}=await db.from('teplo_pilot_pricing').select('delivery_fee_uah').eq('id',1).single();if(priceError)throw priceError;$('pilotFee').textContent="Вартість доставки: "+uah(pricing.delivery_fee_uah)+" · без оплати";}
  const sel=$('shop');sel.replaceChildren();
  ids.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.name;sel.append(o)});
  updatePickup();
  $('requestForm').hidden=!ids.length;
- $('accessMessage').textContent=ids.length?'Создавай только тестовые заявки, настоящий выезд запрещён.':'Требуется роль сотрудника подключённого магазина или администратора.';
+ $('accessMessage').textContent=ids.length?"Створюй лише тестові заявки, справжній виїзд заборонено.":"Потрібна роль працівника підключеного магазину або адміністратора.";
  if(ids.length)await loadSlots();
  return ids.length>0;
 }
@@ -171,41 +173,41 @@ async function loadJobs(){
  if(fetching)return;fetching=true;
  const root=$('jobs');
  try{
-  if(!activeUser){root.replaceChildren(node('p','Войди в аккаунт.','muted'));return}
+  if(!activeUser){root.replaceChildren(node('p',"Увійди в акаунт.",'muted'));return}
   let q=db.from('teplo_pilot_jobs')
     .select('id,slot_id,shop_name_snapshot,shop_address_snapshot,order_summary,ready_in_minutes,status,created_at,delivery_address,customer_name,customer_phone,delivery_fee_uah')
     .eq('created_by',activeUser.id).order('created_at',{ascending:false}).limit(30);
   const {data,error}=await q;if(error)throw error;
   window.dispatchEvent(new Event('teplo:sync-ok'));
   root.replaceChildren();
-  if(!data?.length){root.append(node('p','Новая база пока пуста. После отправки и подтверждения заявки она останется здесь.','muted'));return}
+  if(!data?.length){root.append(node('p',"Нова база поки порожня. Після надсилання та підтвердження заявки вона залишиться тут.",'muted'));return}
   for(const job of data){
    const card=node('article','','order-card');
    const top=node('div','','row');
    top.append(node('strong','№'+job.id.slice(0,8)),node('span',states[job.status]||job.status,'pill'));
-   card.append(top,node('p',job.shop_name_snapshot+' · '+new Date(job.created_at).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})));
-   card.append(node('p',job.slot_id?'Записан в выбранный слот':'Старая заявка · без слота','muted'));
-   card.append(node('p','Стоимость доставки: '+uah(job.delivery_fee_uah)+' (без оплаты)'),node('p','Состав: '+job.order_summary,'key-item'),node('p','Точка забора: '+(job.shop_address_snapshot||'Адрес забора не указан')),node('p','Адрес доставки: '+job.delivery_address,'key-address'),node('p','Получатель: '+job.customer_name),node('p','Телефон: '+job.customer_phone,'key-phone'),node('p','Готовность: '+(job.ready_in_minutes===0?'сразу':job.ready_in_minutes+' мин')));
+   card.append(top,node('p',ukShopName(job.shop_name_snapshot)+' · '+new Date(job.created_at).toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})));
+   card.append(node('p',job.slot_id?"Записано у вибраний слот":"Стара заявка · без слота",'muted'));
+   card.append(node('p',"Вартість доставки: "+uah(job.delivery_fee_uah)+" (без оплати)"),node('p',"Склад: "+job.order_summary,'key-item'),node('p',"Точка отримання: "+(job.shop_address_snapshot||"Адресу отримання не вказано")),node('p',"Адреса доставки: "+job.delivery_address,'key-address'),node('p',"Отримувач: "+job.customer_name),node('p','Телефон: '+job.customer_phone,'key-phone'),node('p',"Готовність: "+(job.ready_in_minutes===0?"одразу":job.ready_in_minutes+" хв")));
    if(['new','assigned'].includes(job.status)){
-    const b=node('button','Отменить тестовую заявку','secondary');
-    b.onclick=async()=>{if(!confirm('Отменить тестовую заявку?'))return;b.disabled=true;const {error}=await db.rpc('teplo_cancel_pilot_job',{p_job_id:job.id});if(error){alert(error.message);b.disabled=false}else await loadJobs()};
+    const b=node('button',"Скасувати тестову заявку",'secondary');
+    b.onclick=async()=>{if(!confirm("Скасувати тестову заявку?"))return;b.disabled=true;const {error}=await db.rpc('teplo_cancel_pilot_job',{p_job_id:job.id});if(error){alert(ukError(error));b.disabled=false}else await loadJobs()};
     card.append(b);
    }
    root.append(card);
   }
- }catch(e){window.dispatchEvent(new Event('teplo:sync-error'));if(!root.children.length)root.append(node('p','Не удалось загрузить список. Повтори после восстановления сети.','muted'));else root.prepend(node('p','⚠️ Нет обновления списка: последняя загруженная версия может быть устаревшей.','warn'))}
+ }catch(e){window.dispatchEvent(new Event('teplo:sync-error'));if(!root.children.length)root.append(node('p',"Не вдалося завантажити список. Повтори після відновлення мережі.",'muted'));else root.prepend(node('p',"⚠️ Немає оновлення списку: остання завантажена версія може бути застарілою.",'warn'))}
  finally{fetching=false}
 }
-function updatePickup(){const box=$('pickupAddress');if(box)box.textContent='Точка забора: '+(shopAddresses.get($('shop').value)||'Выбери заведение')}
+function updatePickup(){const box=$('pickupAddress');if(box)box.textContent="Точка отримання: "+(shopAddresses.get($('shop').value)||"Вибери заклад")}
 $('shop').addEventListener('change',updatePickup);
 $('requestForm').addEventListener('submit',async ev=>{
  ev.preventDefault();if(processing)return;
  const feedback=$('feedback');feedback.className='muted';
  const shop=$('shop').value;
- if(!activeShopIds.includes(shop)){feedback.textContent='Не выбрано доступное заведение';TEPLOTouch.notify('Выбери заведение','error');return}
- if(!$('slot').value){feedback.textContent='Выбери свободный временной слот';return}
+ if(!activeShopIds.includes(shop)){feedback.textContent="Не вибрано доступний заклад";TEPLOTouch.notify("Вибери заклад",'error');return}
+ if(!$('slot').value){feedback.textContent="Вибери вільний часовий слот";return}
  if(!draftId)draftId=crypto.randomUUID();
- processing=true;TEPLOTouch.busy($('send'),true,'Отправляем заявку');feedback.textContent='Передаём заявку диспетчеру…';TEPLOTouch.notify('Отправляем заявку диспетчеру…','progress');
+ processing=true;TEPLOTouch.busy($('send'),true,"Надсилаємо заявку");feedback.textContent="Передаємо заявку диспетчеру…";TEPLOTouch.notify("Надсилаємо заявку диспетчеру…",'progress');
  try{
   const {data,error}=await db.rpc('teplo_create_pilot_job',{
    p_shop_id:shop,p_customer_name:$('customer').value.trim(),
@@ -214,16 +216,16 @@ $('requestForm').addEventListener('submit',async ev=>{
    p_request_id:draftId,p_slot_id:$('slot').value
   });
   if(error)throw error;
-  if(!data)throw new Error('Сервер не вернул номер заявки');
+  if(!data)throw new Error("Сервер не повернув номер заявки");
   const {data:verified,error:verifyError}=await db.from('teplo_pilot_jobs').select('id').eq('id',data).maybeSingle();
   if(verifyError)throw verifyError;
-  if(!verified)throw new Error('Заявка не найдена в базе после сохранения');
+  if(!verified)throw new Error("Заявку не знайдено в базі після збереження");
   draftId=null;feedback.className='ok';
-  feedback.textContent='Заявка №'+String(data).slice(0,8)+' передана диспетчеру.';TEPLOTouch.notify('Заявка сохранена · №'+String(data).slice(0,8),'success');TEPLOTouch.done($('send'));
+  feedback.textContent='Заявка №'+String(data).slice(0,8)+' передана диспетчеру.';TEPLOTouch.notify("Заявку збережено · №"+String(data).slice(0,8),'success');TEPLOTouch.done($('send'));
   $('feedback').scrollIntoView({behavior:'smooth',block:'center'});
   $('summary').value='';
   await loadJobs();await loadSlots();
- }catch(e){feedback.className='err';feedback.textContent='Ошибка: '+(e?.message||String(e))+'. Повторная отправка не создаст дубль.';TEPLOTouch.notify('Не удалось сохранить. Причина указана под кнопкой.','error');feedback.scrollIntoView({behavior:'smooth',block:'center'})}
+ }catch(e){feedback.className='err';feedback.textContent="Помилка: "+(ukError(e)||String(e))+". Повторне надсилання не створить дубль.";TEPLOTouch.notify("Не вдалося зберегти. Причину вказано під кнопкою.",'error');feedback.scrollIntoView({behavior:'smooth',block:'center'})}
  finally{processing=false;TEPLOTouch.busy($('send'),false)}
 });
 $('refresh').onclick=loadJobs;
@@ -232,9 +234,9 @@ window.addEventListener('online',()=>{void init()});
 window.setInterval(()=>{if(!document.hidden&&navigator.onLine){void loadJobs();void loadSlots()}},8000);
 db.auth.onAuthStateChange(()=>setTimeout(()=>void init(),0));
 let initializing=false;
-async function init(){if(initializing)return;initializing=true;try{await getIdentity();await loadJobs()}catch(e){window.dispatchEvent(new Event('teplo:sync-error'));$('accessMessage').textContent='Не удалось проверить аккаунт: '+(e?.message||String(e));if(navigator.onLine)$('requestForm').hidden=true}finally{initializing=false}}
+async function init(){if(initializing)return;initializing=true;try{await getIdentity();await loadJobs()}catch(e){window.dispatchEvent(new Event('teplo:sync-error'));$('accessMessage').textContent="Не вдалося перевірити акаунт: "+(ukError(e)||String(e));if(navigator.onLine)$('requestForm').hidden=true}finally{initializing=false}}
 await init();
 </script>
-<script type="module" src="./venue-orders.js?v=98"></script>
+<script type="module" src="./venue-orders.js?v=99"></script>
 </body>
 </html>

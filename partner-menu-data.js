@@ -1,12 +1,13 @@
-import {petstoreShop} from './petstore-menu-data.js?v=95';
-import {waterShop} from './water-service-data.js?v=95';
-import {bakeryShop} from './bakery-menu-data.js?v=95';
-import {vegetableShop} from './vegetable-menu-data.js?v=95';
+import {ukShopName} from './uk-system-text.js?v=99';
+import {petstoreShop} from './petstore-menu-data.js?v=99';
+import {waterShop} from './water-service-data.js?v=99';
+import {bakeryShop} from './bakery-menu-data.js?v=99';
+import {vegetableShop} from './vegetable-menu-data.js?v=99';
 export const PARTNER_SHOP_NAME='TEPLO TEST · Шаурма та перекуси';
 export const PARTNER_DISPLAY_NAME='ЁLKIN Coffee';
 export const partnerShop=shop=>shop?.name===PARTNER_SHOP_NAME;
 export const publishedShop=shop=>partnerShop(shop)||vegetableShop(shop)||bakeryShop(shop)||waterShop(shop)||petstoreShop(shop);
-export const shopDisplayName=shop=>partnerShop(shop)?PARTNER_DISPLAY_NAME:shop.name;
+export const shopDisplayName=shop=>partnerShop(shop)?PARTNER_DISPLAY_NAME:ukShopName(shop.name);
 export const partnerMenu=[
   {
     "id": "classic",

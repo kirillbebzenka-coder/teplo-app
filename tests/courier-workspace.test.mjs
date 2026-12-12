@@ -3,7 +3,7 @@ import {nextAction,pickups,phoneLink,mapLink,canClaim,earningsForPeriod,earnings
 import {makePreview} from '../courier-preview.js';
 const preview=makePreview(),job=preview.active[0],stops=preview.stops.get(job.id);
 assert.equal(pickups(job,stops).length,2);
-assert.equal(nextAction({...job,status:'accepted'},2).label,'Все точки забраны');
+assert.equal(nextAction({...job,status:'accepted'},2).label,"Усі замовлення забрано");
 assert.equal(nextAction({...job,status:'assigned'}).action,'accepted');
 assert.equal(nextAction({...job,status:'picked_up'}).action,'delivered');
 for(const status of ['delivered','cancelled','new'])assert.equal(nextAction({...job,status}),null);

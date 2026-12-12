@@ -25,27 +25,27 @@
     el.style.color=kind==='error'?'#ffd3db':kind==='ok'?'#b9f5e6':'#dfc9f8';
   }
   function offline(){
-    const stamp=lastSync?' Последняя проверка: '+new Date(lastSync).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'.':'';
-    show('⚠️ Нет интернета — заявки сейчас не обновляются.'+stamp+' После восстановления сети обновим список автоматически.','error');
+    const stamp=lastSync?" Остання перевірка: "+new Date(lastSync).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})+'.':'';
+    show("⚠️ Немає інтернету — заявки зараз не оновлюються."+stamp+" Після відновлення мережі оновимо список автоматично.",'error');
   }
-  window.addEventListener('teplo:auth-required',()=>{show('Вход ещё не выполнен. Подтверди электронную почту, затем войди. Заказы не удалены.','checking')});
+  window.addEventListener('teplo:auth-required',()=>{show("Вхід ще не виконано. Підтвердь електронну пошту, потім увійди. Замовлення не видалено.",'checking')});
   window.addEventListener('teplo:sync-ok',()=>{
     lastSync=Date.now();
-    show('● Данные получены с сервера · '+new Date(lastSync).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),'ok');
+    show("● Дані отримано із сервера · "+new Date(lastSync).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}),'ok');
   });
   window.addEventListener('teplo:sync-error',()=>{
     if(!navigator.onLine){offline();return}
-    const stamp=lastSync?' Последняя успешная загрузка: '+new Date(lastSync).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'.':'';
-    show('⚠️ Не удалось получить данные с сервера. Это не означает, что заявки удалены.'+stamp+' Нажми «Обновить», когда соединение восстановится.','error');
+    const stamp=lastSync?" Останнє успішне завантаження: "+new Date(lastSync).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})+'.':'';
+    show("⚠️ Не вдалося отримати дані із сервера. Це не означає, що заявки видалено."+stamp+" Натисни «Оновити», коли з’єднання відновиться.",'error');
   });
   window.addEventListener('offline',offline);
   window.addEventListener('online',()=>{
-    show('↻ Интернет появился. Проверяем соединение с базой…','checking');
+    show("↻ Інтернет з’явився. Перевіряємо з’єднання з базою…",'checking');
     const b=document.getElementById('refresh');
     if(b)b.click();
   });
   document.addEventListener('DOMContentLoaded',()=>{
     if(!navigator.onLine)offline();
-    else if(!lastSync)show('↻ Проверяем соединение с базой…','checking');
+    else if(!lastSync)show("↻ Перевіряємо з’єднання з базою…",'checking');
   },{once:true});
 })();

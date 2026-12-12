@@ -1,4 +1,4 @@
-import {deliveryPriceForArea} from './delivery-policy.js?v=85';
+import {deliveryPriceForArea} from './delivery-policy.js?v=99';
 // Confirmed water cost and fixed TEPLO fee; not a percentage commission.
 export const WATER_PRICE_KOPECKS_PER_LITRE=200;
 export const WATER_SERVICE_KOPECKS_PER_LITRE=50;

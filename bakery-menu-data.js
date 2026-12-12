@@ -5,39 +5,39 @@ export const BAKERY_LOGO='assets/bakery-v93/logo.webp';
 export const bakeryMenu=[
   {
     "id": "pie-potato",
-    "name": "Пирожок с картошкой",
-    "category": "Пирожки",
+    "name": "Пиріжок з картоплею",
+    "category": "Пиріжки",
     "price": null,
     "image": "assets/bakery-v93/pie-potato.webp",
     "lightImage": "assets/bakery-v93/pie-potato.webp"
   },
   {
     "id": "pie-cabbage",
-    "name": "Пирожок с капустой",
-    "category": "Пирожки",
+    "name": "Пиріжок з капустою",
+    "category": "Пиріжки",
     "price": null,
     "image": "assets/bakery-v93/pie-cabbage.webp",
     "lightImage": "assets/bakery-v93/pie-cabbage.webp"
   },
   {
     "id": "pie-egg-greens",
-    "name": "Пирожок с яйцом и зеленью",
-    "category": "Пирожки",
+    "name": "Пиріжок з яйцем і зеленню",
+    "category": "Пиріжки",
     "price": null,
     "image": "assets/bakery-v93/pie-egg-greens.webp",
     "lightImage": "assets/bakery-v93/pie-egg-greens.webp"
   },
   {
     "id": "hotdog-classic",
-    "name": "Хот-дог классический",
+    "name": "Хот-дог класичний",
     "category": "Фастфуд",
     "price": null,
     "image": "assets/bakery-v93/hotdog-classic.webp",
     "lightImage": "assets/bakery-v93/hotdog-classic.webp",
     "ingredients": [
       "Булочка",
-      "Филейная сосиска",
-      "Корейская морковь",
+      "Філейна сосиска",
+      "Морква по-корейськи",
       "Кетчуп",
       "Майонез",
       "Петрушка"
@@ -45,32 +45,32 @@ export const bakeryMenu=[
   },
   {
     "id": "burger-classic",
-    "name": "Бургер классический",
+    "name": "Бургер класичний",
     "category": "Фастфуд",
     "price": null,
     "image": "assets/bakery-v93/burger-classic.webp",
     "lightImage": "assets/bakery-v93/burger-classic.webp",
-    "note": "Состав уточняется."
+    "note": "Склад уточнюється."
   },
   {
     "id": "eclair",
-    "name": "Эклер",
-    "category": "Десерты",
+    "name": "Еклер",
+    "category": "Десерти",
     "price": null,
     "image": "assets/bakery-v93/eclair.webp",
     "lightImage": "assets/bakery-v93/eclair.webp"
   },
   {
     "id": "condensed-roll",
-    "name": "Трубочка со сгущёнкой",
-    "category": "Десерты",
+    "name": "Трубочка зі згущеним молоком",
+    "category": "Десерти",
     "price": null,
     "image": "assets/bakery-v93/condensed-roll.webp",
     "lightImage": "assets/bakery-v93/condensed-roll.webp"
   },
   {
     "id": "cheburek-meat",
-    "name": "Чебурек с мясом",
+    "name": "Чебурек з м’ясом",
     "category": "Чебуреки",
     "price": null,
     "image": "assets/bakery-v93/cheburek-meat.webp",
@@ -78,24 +78,24 @@ export const bakeryMenu=[
   },
   {
     "id": "pie-apple",
-    "name": "Пирожок с яблоком",
-    "category": "Сладкая выпечка",
+    "name": "Пиріжок з яблуком",
+    "category": "Солодка випічка",
     "price": null,
     "image": "assets/bakery-v93/pie-apple.webp",
     "lightImage": "assets/bakery-v93/pie-apple.webp"
   },
   {
     "id": "pie-cherry",
-    "name": "Пирожок с вишней",
-    "category": "Сладкая выпечка",
+    "name": "Пиріжок з вишнею",
+    "category": "Солодка випічка",
     "price": null,
     "image": "assets/bakery-v93/pie-cherry.webp",
     "lightImage": "assets/bakery-v93/pie-cherry.webp"
   },
   {
     "id": "large-bagel-jam",
-    "name": "Большой рогалик с повидлом",
-    "category": "Сладкая выпечка",
+    "name": "Великий рогалик з повидлом",
+    "category": "Солодка випічка",
     "price": null,
     "image": "assets/bakery-v93/large-bagel-jam.webp",
     "lightImage": "assets/bakery-v93/large-bagel-jam.webp"

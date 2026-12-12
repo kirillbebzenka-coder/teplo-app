@@ -1,42 +1,44 @@
-<!doctype html><html lang="ru"><head><script src="./buyer-theme.js?v=81"></script><meta charset="utf-8"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TEPLO · Меню и заказ</title><link rel="stylesheet" href="./buyer-storefront.css?v=81"><link rel="stylesheet" href="./buyer-menu.css?v=81"><link rel="stylesheet" href="./pilot-touch.css?v=29"><script src="./pilot-touch.js?v=29" defer></script><script src="./pilot-ui-icons.js?v=81" defer></script><script type="module" src="./role-portal.js?v=81"></script><link rel="stylesheet" href="./buyer-light.css?v=81"><link rel="stylesheet" href="./buyer-theme.css?v=81"><link rel="stylesheet" href="./partner-menu.css?v=98"><link rel="stylesheet" href="./buyer-convenience.css?v=98"><link rel="stylesheet" href="./teplo-readability.css?v=98"></head><body class="buyer-menu customer-light"><main><header class="menu-header"><a class="buyer-brand" href="./?v=98">TEPLO</a><a class="menu-back" href="./?v=98">Все заведения</a><button id="buyerThemeToggle" type="button" aria-label="Включить тёмный режим" aria-pressed="false" title="Включить тёмный режим">☾</button><span id="connection" hidden></span></header><div class="menu-intro"><h1 id="menuTitle">Меню</h1><p>Тестовый режим · без оплат и реальных поездок</p></div>
-<nav class="buyer-bottom buyer-nav" data-buyer-navigation aria-label="Навигация покупателя"><a href="./?v=98"><span data-teplo-icon="store"></span><span>Главная</span></a><a href="order.html?v=98#cart-section"><span data-teplo-icon="bag"></span><span>Корзина</span></a><a href="order.html?v=98#orders-section"><span data-teplo-icon="history"></span><span>Заказы</span></a><a href="order.html?v=98#accountSection"><span data-teplo-icon="user"></span><span>Профиль</span></a></nav>
+<!doctype html><html lang="uk"><head><script src="./buyer-theme.js?v=99"></script><meta charset="utf-8"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TEPLO · Меню й замовлення</title><link rel="stylesheet" href="./buyer-storefront.css?v=99"><link rel="stylesheet" href="./buyer-menu.css?v=99"><link rel="stylesheet" href="./pilot-touch.css?v=99"><script src="./pilot-touch.js?v=99" defer></script><script src="./pilot-ui-icons.js?v=99" defer></script><script type="module" src="./role-portal.js?v=99"></script><link rel="stylesheet" href="./buyer-light.css?v=99"><link rel="stylesheet" href="./buyer-theme.css?v=99"><link rel="stylesheet" href="./partner-menu.css?v=99"><link rel="stylesheet" href="./buyer-convenience.css?v=99"><link rel="stylesheet" href="./teplo-readability.css?v=99"></head><body class="buyer-menu customer-light"><main><header class="menu-header"><a class="buyer-brand" href="./?v=99">TEPLO</a><a class="menu-back" href="./?v=99">Усі заклади</a><button id="buyerThemeToggle" type="button" aria-label="Увімкнути темний режим" aria-pressed="false" title="Увімкнути темний режим">☾</button><span id="connection" hidden></span></header><div class="menu-intro"><h1 id="menuTitle">Меню</h1><p>Тестовий режим · без оплати й реальних поїздок</p></div>
+<nav class="buyer-bottom buyer-nav" data-buyer-navigation aria-label="Навігація покупця"><a href="./?v=99"><span data-teplo-icon="store"></span><span>Головна</span></a><a href="order.html?v=99#cart-section"><span data-teplo-icon="bag"></span><span>Кошик</span></a><a href="order.html?v=99#orders-section"><span data-teplo-icon="history"></span><span>Замовлення</span></a><a href="order.html?v=99#accountSection"><span data-teplo-icon="user"></span><span>Профіль</span></a></nav>
 
-<section id="market"><div class="heading-row"><h2>Выбирай из меню</h2></div><label class="buyer-search menu-search"><span data-teplo-icon="search"></span><input id="menuSearch" type="search" placeholder="Найти в меню" aria-label="Поиск товаров в меню" autocomplete="off"></label><p id="menuNoResults" class="muted" hidden>Нет товаров по этому запросу.</p><button id="refresh">Обновить</button><div id="catalog"></div></section>
-<section id="cart-section" hidden><h2>Корзина</h2><button type="button" id="backToCatalog" class="secondary">К товарам</button><div id="cart"></div><button id="goCheckout">К оформлению</button></section>
-<section id="delivery-form" hidden><h2>Оформление</h2><button type="button" id="backToCart" class="secondary">Вернуться в корзину</button><p class="muted">Введи данные и подтверди тестовый заказ.</p><div class="amount-preview" id="checkoutSummary">Корзина пуста. Выбери товар ниже.</div><div>
+<section id="market"><div class="heading-row"><h2>Вибирай із меню</h2></div><label class="buyer-search menu-search"><span data-teplo-icon="search"></span><input id="menuSearch" type="search" placeholder="Знайти в меню" aria-label="Пошук товарів у меню" autocomplete="off"></label><p id="menuNoResults" class="muted" hidden>Немає товарів за цим запитом.</p><button id="refresh">Оновити</button><div id="catalog"></div></section>
+<section id="cart-section" hidden><h2>Кошик</h2><button type="button" id="backToCatalog" class="secondary">До товарів</button><div id="cart"></div><button id="goCheckout">До оформлення</button></section>
+<section id="delivery-form" hidden><h2>Оформлення</h2><button type="button" id="backToCart" class="secondary">Повернутися в кошик</button><p class="muted">Введи дані й підтвердь тестове замовлення.</p><div class="amount-preview" id="checkoutSummary">Кошик порожній. Вибери товар нижче.</div><div>
 
-<div id="savedAddressField" hidden><label for="savedAddressSelect" class="field">Сохранённый адрес</label><select id="savedAddressSelect"><option value="">Ввести другой адрес</option></select></div><p class="muted">Для теста используй вымышленные данные. Настоящей доставки и оплаты нет.</p><label class="field" for="demoName">Имя получателя</label><input id="demoName" maxlength="100" placeholder="Тестовый покупатель"><label class="field" for="demoPhone">Телефон получателя (тестовый)</label><input id="demoPhone" type="tel" maxlength="22" placeholder="+380000000000">
-<label class="field" for="demoArea">Населённый пункт</label><select id="demoArea"><option value="">Выбери населённый пункт</option value="teplodar">Теплодар · 20 мин после забора</option><option value="dachi">Дачи · 30 мин после забора</option><option value="shyroka_balka">Широкая Балка · 40 мин после забора</option><option value="myrne">Мирное · 40 мин после забора</option><option value="prom">Пром · 40 мин после забора</option></select><p class="muted">Это время доставки после забора. Приготовление и сбор по заведениям учитываются отдельно. Сроки пока тестовые.</p><label class="field" for="demoStreet">Улица / название дачного кооператива</label>
-<input id="demoStreet" maxlength="100" autocomplete="street-address" placeholder="Например, улица Центральная">
-<label class="field" for="demoHouse">Дом</label><input id="demoHouse" maxlength="20" placeholder="Например, 10">
-<label class="field" for="demoApartment">Квартира / подъезд (необязательно)</label><input id="demoApartment" maxlength="20" placeholder="Например, 4">
-<label class="field" for="demoComment">Комментарий к заказу (необязательно)</label><textarea id="demoComment" maxlength="500" rows="3" placeholder="Например: подъезд 2, домофон не работает"></textarea><p class="muted">Комментарий увидят заведение, диспетчер и курьер.</p><label class="field" for="paymentMethod">Способ оплаты</label>
+<div id="savedAddressField" hidden><label for="savedAddressSelect" class="field">Збережена адреса</label><select id="savedAddressSelect"><option value="">Ввести іншу адресу</option></select></div><p class="muted">Для тесту використовуй вигадані дані. Справжньої доставки й оплати немає.</p><label class="field" for="demoName">Ім’я отримувача</label><input id="demoName" maxlength="100" placeholder="Тестовий покупець"><label class="field" for="demoPhone">Телефон отримувача (тестовий)</label><input id="demoPhone" type="tel" maxlength="22" placeholder="+380000000000">
+<label class="field" for="demoArea">Населений пункт</label><select id="demoArea"><option value="">Вибери населений пункт</option value="teplodar">Теплодар · 20 хв після отримання замовлення</option><option value="dachi">Дачі · 30 хв після отримання замовлення</option><option value="shyroka_balka">Широка Балка · 40 хв після отримання замовлення</option><option value="myrne">Мирне · 40 хв після отримання замовлення</option><option value="prom">Пром · 40 хв після отримання замовлення</option></select><p class="muted">Це час доставки після отримання замовлення кур’єром. Приготування та збирання в закладах враховуються окремо. Строки поки тестові.</p><label class="field" for="demoStreet">Вулиця / назва дачного кооперативу</label>
+<input id="demoStreet" maxlength="100" autocomplete="street-address" placeholder="Наприклад, вулиця Центральна">
+<label class="field" for="demoHouse">Дім</label><input id="demoHouse" maxlength="20" placeholder="Наприклад, 10">
+<label class="field" for="demoApartment">Квартира / під’їзд (необов’язково)</label><input id="demoApartment" maxlength="20" placeholder="Наприклад, 4">
+<label class="field" for="demoComment">Коментар до замовлення (необов’язково)</label><textarea id="demoComment" maxlength="500" rows="3" placeholder="Наприклад: під’їзд 2, домофон не працює"></textarea><p class="muted">Коментар побачать заклад, диспетчер і кур’єр.</p><label class="field" for="paymentMethod">Спосіб оплати</label>
 <select id="paymentMethod">
-<option value="cash_on_delivery">Наличными при получении</option>
-<option value="card_on_delivery">Картой при получении (при наличии терминала)</option>
+<option value="cash_on_delivery">Готівкою при отриманні</option>
+<option value="card_on_delivery">Карткою при отриманні (за наявності термінала)</option>
 </select>
-<details class="save-checkout-address" id="saveAddressFromCheckout" hidden><summary>Сохранить этот адрес</summary><label for="checkoutAddressLabel">Название: например, Дом или Работа</label><input id="checkoutAddressLabel" maxlength="40" value="Дом"><button type="button" id="saveAddressCheckoutButton" class="secondary">Сохранить адрес</button><p id="checkoutAddressStatus" role="status"></p></details><button id="saveDemoCheckout">Подтвердить заказ (тест)</button>
+<details class="save-checkout-address" id="saveAddressFromCheckout" hidden><summary>Зберегти цю адресу</summary><label for="checkoutAddressLabel">Назва: наприклад, Дім або Робота</label><input id="checkoutAddressLabel" maxlength="40" value="Дом"><button type="button" id="saveAddressCheckoutButton" class="secondary">Зберегти адресу</button><p id="checkoutAddressStatus" role="status"></p></details><button id="saveDemoCheckout">Підтвердити замовлення (тест)</button>
 <p id="demoCheckoutStatus" role="status" aria-live="polite"></p></div></section>
-<section id="orderSuccess" hidden><h2>✓ Заказ оформлен!</h2><p id="successDetails">Диспетчер скоро увидит тестовый заказ.</p></section>
-<section id="orders-section"><h2>Мои заказы</h2><button id="refreshOrders">Обновить</button><p class="muted">Текущие заказы и история последних 30 заказов. Завершённые сохранены для сверки.</p><p id="ordersStatus" role="status" aria-live="polite"></p><p id="repeatStatus" role="status" aria-live="polite"></p><div id="orders" role="region" aria-live="polite" aria-label="Мои заказы"></div></section>
-<section id="accountSection" class="account-section"><details id="authDetails"><summary id="accountSummary">Аккаунт · Войти / регистрация</summary><div class="auth-content"><p class="muted">Вход нужен только для оформления заказа и просмотра его статуса.</p><input id="email" type="email" autocomplete="email" placeholder="Email"><input id="password" type="password" autocomplete="current-password" placeholder="Пароль (минимум 6 символов)"><button id="login">Войти</button> <button id="signup">Регистрация</button> <button id="resend">Повторить письмо</button> <button id="logout" hidden>Выйти</button><p id="authStatus" role="status" aria-live="polite" style="min-height:24px;color:#f279c4;font-weight:600"></p><p id="who"></p></div></details><details id="addressBook"><summary>Мои адреса</summary><p id="addressLoginHint" class="muted">Войди, чтобы сохранить адреса в аккаунте.</p><div id="addressControls" hidden><div id="savedAddresses"></div><button id="addressAdd" type="button" class="secondary">+ Добавить адрес</button><div id="addressEditor" class="address-editor" hidden><form id="addressForm"><label for="addrLabel">Название адреса</label><input id="addrLabel" type="text" maxlength="40"><label for="addrName">Имя получателя</label><input id="addrName" type="text" maxlength="100"><label for="addrPhone">Телефон</label><input id="addrPhone" type="tel" maxlength="22"><label for="addrArea">Населённый пункт</label><select id="addrArea"><option value="">Выбери населённый пункт</option></select><label for="addrStreet">Улица / кооператив</label><input id="addrStreet" type="text" maxlength="100"><label for="addrHouse">Дом</label><input id="addrHouse" type="text" maxlength="20"><label for="addrApartment">Квартира / подъезд</label><input id="addrApartment" type="text" maxlength="20"><div class="compact-actions"><button id="addressSave" type="submit">Сохранить</button><button id="addressCancel" type="button" class="secondary">Отмена</button></div></form></div></div><p id="addressStatus" role="status" aria-live="polite"></p></details></section><div hidden id="oldTechnical"><section><details><summary>Дополнительные технические проверки (необязательно)</summary><p class="muted">Настоящие заказы сейчас выключены.</p><button id="testCheckout">Создать демонстрационный заказ без адреса</button><p id="testStatus" role="status" aria-live="polite"></p><details><summary>Обычное оформление (пока выключено)</summary><p class="muted">Реальные заказы пока заблокированы на сервере.</p><select id="shopPick" style="width:100%;padding:12px;background:#0b1220;color:white"></select><div id="productPick"></div><input id="custName" placeholder="Имя"><input id="custPhone" placeholder="Телефон"><input id="custAddress" placeholder="Адрес доставки"><button id="checkout" disabled title="Доставка пока выключена">Оформить настоящий заказ (выключено)</button><p id="checkoutStatus"></p></details></details></section><section><h2>Состояние</h2><p id="msg">Подключаемся…</p><p class="muted">Реальные доставки пока отключены. Тестовые суммы вычисляет сервер.</p></section></div></main>
-<div id="cartBar" hidden><div class="cart-bar-inner"><div class="cart-bar-copy"><strong id="cartBarTotal">0 грн</strong><small id="cartBarCount">Корзина</small></div><button type="button" id="cartBarOpen">Открыть корзину</button></div></div>
-<dialog id="repeatDialog" aria-labelledby="repeatTitle"><h2 id="repeatTitle">Повторить заказ</h2><div id="repeatContents"></div><p id="repeatCartHint"></p><button id="repeatApply" type="button">Добавить в корзину</button><button id="repeatClose" class="secondary" type="button">Закрыть</button></dialog>
+<section id="orderSuccess" hidden><h2>✓ Замовлення оформлено!</h2><p id="successDetails">Диспетчер незабаром побачить тестове замовлення.</p></section>
+<section id="orders-section"><h2>Мої замовлення</h2><button id="refreshOrders">Оновити</button><p class="muted">Поточні замовлення та історія останніх 30 замовлень. Завершені збережено для звірки.</p><p id="ordersStatus" role="status" aria-live="polite"></p><p id="repeatStatus" role="status" aria-live="polite"></p><div id="orders" role="region" aria-live="polite" aria-label="Мої замовлення"></div></section>
+<section id="accountSection" class="account-section"><details id="authDetails"><summary id="accountSummary">Акаунт · Вхід / реєстрація</summary><div class="auth-content"><p class="muted">Вхід потрібен лише для оформлення замовлення та перегляду його статусу.</p><input id="email" type="email" autocomplete="email" placeholder="Email"><input id="password" type="password" autocomplete="current-password" placeholder="Пароль (щонайменше 6 символів)"><button id="login">Увійти</button> <button id="signup">Реєстрація</button> <button id="resend">Повторити лист</button> <button id="logout" hidden>Вийти</button><p id="authStatus" role="status" aria-live="polite" style="min-height:24px;color:#f279c4;font-weight:600"></p><p id="who"></p></div></details><details id="addressBook"><summary>Мої адреси</summary><p id="addressLoginHint" class="muted">Увійди, щоб зберегти адреси в акаунті.</p><div id="addressControls" hidden><div id="savedAddresses"></div><button id="addressAdd" type="button" class="secondary">+ Додати адресу</button><div id="addressEditor" class="address-editor" hidden><form id="addressForm"><label for="addrLabel">Назва адреси</label><input id="addrLabel" type="text" maxlength="40"><label for="addrName">Ім’я отримувача</label><input id="addrName" type="text" maxlength="100"><label for="addrPhone">Телефон</label><input id="addrPhone" type="tel" maxlength="22"><label for="addrArea">Населений пункт</label><select id="addrArea"><option value="">Вибери населений пункт</option></select><label for="addrStreet">Вулиця / кооператив</label><input id="addrStreet" type="text" maxlength="100"><label for="addrHouse">Дім</label><input id="addrHouse" type="text" maxlength="20"><label for="addrApartment">Квартира / під’їзд</label><input id="addrApartment" type="text" maxlength="20"><div class="compact-actions"><button id="addressSave" type="submit">Зберегти</button><button id="addressCancel" type="button" class="secondary">Скасувати</button></div></form></div></div><p id="addressStatus" role="status" aria-live="polite"></p></details></section><div hidden id="oldTechnical"><section><details><summary>Додаткові технічні перевірки (необов’язково)</summary><p class="muted">Справжні замовлення зараз вимкнено.</p><button id="testCheckout">Створити демонстраційне замовлення без адреси</button><p id="testStatus" role="status" aria-live="polite"></p><details><summary>Звичайне оформлення (поки вимкнено)</summary><p class="muted">Реальні замовлення поки заблоковано на сервері.</p><select id="shopPick" style="width:100%;padding:12px;background:#0b1220;color:white"></select><div id="productPick"></div><input id="custName" placeholder="Ім’я"><input id="custPhone" placeholder="Телефон"><input id="custAddress" placeholder="Адреса доставки"><button id="checkout" disabled title="Доставку поки вимкнено">Оформити справжнє замовлення (вимкнено)</button><p id="checkoutStatus"></p></details></details></section><section><h2>Стан</h2><p id="msg">Підключаємося…</p><p class="muted">Реальні доставки поки вимкнено. Тестові суми обчислює сервер.</p></section></div></main>
+<div id="cartBar" hidden><div class="cart-bar-inner"><div class="cart-bar-copy"><strong id="cartBarTotal">0 грн</strong><small id="cartBarCount">Кошик</small></div><button type="button" id="cartBarOpen">Відкрити кошик</button></div></div>
+<dialog id="repeatDialog" aria-labelledby="repeatTitle"><h2 id="repeatTitle">Повторити замовлення</h2><div id="repeatContents"></div><p id="repeatCartHint"></p><button id="repeatApply" type="button">Додати в кошик</button><button id="repeatClose" class="secondary" type="button">Закрити</button></dialog>
 <script type="module">
-import {initBuyerConvenience,appendBuyerProgress} from './buyer-convenience.js?v=98';
-import {deliveryTimer,deliveryClock} from './delivery-timer.js?v=81';
-import {appendCustomerComment,CUSTOMER_COMMENT_MAX} from './customer-comment.js?v=81';
-import {DELIVERY_AREAS,deliveryPriceForArea} from './delivery-policy.js?v=85';
-import './buyer-storefront.js?v=81';
-import {partnerShop,publishedShop,shopDisplayName} from './partner-menu-data.js?v=98';
-import {petstoreShop,petstoreMenu} from './petstore-menu-data.js?v=98';
-import {waterShop} from './water-service-data.js?v=98';
-import {renderWaterService} from './water-service-view.js?v=98';
-import {bakeryShop,bakeryMenu} from './bakery-menu-data.js?v=98';
-import {vegetableShop} from './vegetable-menu-data.js?v=98';
-import {renderVegetableMenu} from './vegetable-menu-view.js?v=98';
-import {renderPartnerMenu} from './partner-menu-view.js?v=98';
-import {buyerOrderFinished,buyerOrderStatus} from './buyer-orders-model.js?v=81';
+import {ukSystemText,ukShopName} from './uk-system-text.js?v=99';import {ukError} from './uk-system-text.js?v=99';
+
+import {initBuyerConvenience,appendBuyerProgress} from './buyer-convenience.js?v=99';
+import {deliveryTimer,deliveryClock} from './delivery-timer.js?v=99';
+import {appendCustomerComment,CUSTOMER_COMMENT_MAX} from './customer-comment.js?v=99';
+import {DELIVERY_AREAS,deliveryPriceForArea} from './delivery-policy.js?v=99';
+import './buyer-storefront.js?v=99';
+import {partnerShop,publishedShop,shopDisplayName} from './partner-menu-data.js?v=99';
+import {petstoreShop,petstoreMenu} from './petstore-menu-data.js?v=99';
+import {waterShop} from './water-service-data.js?v=99';
+import {renderWaterService} from './water-service-view.js?v=99';
+import {bakeryShop,bakeryMenu} from './bakery-menu-data.js?v=99';
+import {vegetableShop} from './vegetable-menu-data.js?v=99';
+import {renderVegetableMenu} from './vegetable-menu-view.js?v=99';
+import {renderPartnerMenu} from './partner-menu-view.js?v=99';
+import {buyerOrderFinished,buyerOrderStatus} from './buyer-orders-model.js?v=99';
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const db=createClient('https://bgtegxdekqsajttkhhrj.supabase.co','sb_publishable_aSOKkJ_F47sGj9e8v8uJ3g_24rlQ8XG');
 const $=id=>document.getElementById(id); const el=(tag,txt='',cls='')=>{const n=document.createElement(tag);n.textContent=String(txt??'');if(cls)n.className=cls;return n};
@@ -44,7 +46,7 @@ let checkoutBusy=false;let buyerTools=null;
 let loadedShops=[]; let loadedProducts=[]; let cartShopId=null; let cartItems=new Map(); let cartRequestId=null; let deliveryFeePreview=89;
 const money=n=>new Intl.NumberFormat('uk-UA',{style:'currency',currency:'UAH'}).format(Number(n||0));
 function message(t,error=false){$('msg').textContent=t;$('msg').className=error?'error':'ok'}
-async function session(){const {data,error}=await db.auth.getUser();if(error&&error.name!=='AuthSessionMissingError')message(error.message,true);const u=data?.user;buyerTools?.setUser(u);$('who').textContent=u?'Вы вошли: '+u.email:'Гость';$('logout').hidden=!u;$('accountSummary').textContent=u?'✓ Вошли как '+u.email:'Аккаунт · Войти / регистрация';return u}
+async function session(){const {data,error}=await db.auth.getUser();if(error&&error.name!=='AuthSessionMissingError')message(ukError(error),true);const u=data?.user;buyerTools?.setUser(u);$('who').textContent=u?"Ви увійшли: "+u.email:"Гість";$('logout').hidden=!u;$('accountSummary').textContent=u?"✓ Увійшли як "+u.email:"Акаунт · Вхід / реєстрація";return u}
 function renderCart(){
  const areaPrice=deliveryPriceForArea($('demoArea').value);deliveryFeePreview=areaPrice?.fee??89;
  const root=$('cart'),summary=$('checkoutSummary');
@@ -53,27 +55,27 @@ function renderCart(){
  const units=lines.reduce((n,x)=>n+x.quantity,0);
  $('cartBar').hidden=!units;
  $('cartBarTotal').textContent=money(total+(units?deliveryFeePreview:0));
- $('cartBarCount').textContent=units+' '+(units===1?'товар':units<5?'товара':'товаров')+(areaPrice?' · с доставкой':' · доставка от 89 грн');
- if(!lines.length){$('cart-section').hidden=true;$('delivery-form').hidden=true;root.append(el('p','Корзина пока пуста.','muted'));summary.textContent='Выбери товар в каталоге.';return}
+ $('cartBarCount').textContent=units+' '+(units===1?'товар':units<5?"товари":"товарів")+(areaPrice?" · з доставкою":" · доставка від 89 грн");
+ if(!lines.length){$('cart-section').hidden=true;$('delivery-form').hidden=true;root.append(el('p',"Кошик поки порожній.",'muted'));summary.textContent="Вибери товар у каталозі.";return}
  const shopIds=[...new Set(lines.map(x=>x.shopId))];
  for(const shopId of shopIds){
- root.append(el('h3',lines.find(x=>x.shopId===shopId).shopName||'Заведение'));
+ root.append(el('h3',lines.find(x=>x.shopId===shopId).shopName||"Заклад"));
  for(const item of lines.filter(x=>x.shopId===shopId)){
   const row=el('div','','cart-line');
   row.append(el('strong',(item.shopName?item.shopName+' · ':'')+item.name),el('span',money(item.price*item.quantity)));
   const controls=el('div','','qty-controls');
   const minus=el('button','−'),count=el('span',String(item.quantity)),plus=el('button','+');
-  minus.setAttribute('aria-label','Уменьшить количество '+item.name);
-  plus.setAttribute('aria-label','Увеличить количество '+item.name);
+  minus.setAttribute('aria-label',"Зменшити кількість "+item.name);
+  plus.setAttribute('aria-label',"Збільшити кількість "+item.name);
   minus.onclick=()=>adjustCart(item,-1);plus.onclick=()=>adjustCart(item,1);
   controls.append(minus,count,plus);row.append(controls);root.append(row);
  }
  }
- const more=el('a','+ Добавить из другого заведения');more.href='./?v=98';root.append(more);
+ const more=el('a',"+ Додати з іншого закладу");more.href='./?v=99';root.append(more);
  const grand=total+deliveryFeePreview;
- root.append(el('p','Товары: '+money(total)+' · Доставка (тест)'+(areaPrice?': ':' от ')+money(deliveryFeePreview)));
- root.append(el('h3',(areaPrice?'Итого: ':'Предварительно от ')+money(grand)));
- summary.textContent=lines.length+' позиций · '+new Set(lines.map(x=>x.shopId)).size+' заведений · Товары '+money(total)+' + доставка '+money(deliveryFeePreview)+' = '+money(grand)+(areaPrice?' (демо-расчёт)':' (предварительно; выбери населённый пункт)');
+ root.append(el('p',"Товари: "+money(total)+' · Доставка (тест)'+(areaPrice?': ':" від ")+money(deliveryFeePreview)));
+ root.append(el('h3',(areaPrice?"Разом: ":"Попередньо від ")+money(grand)));
+ summary.textContent=lines.length+" позицій · "+new Set(lines.map(x=>x.shopId)).size+" закладів · Товари "+money(total)+' + доставка '+money(deliveryFeePreview)+' = '+money(grand)+(areaPrice?" (демо-розрахунок)":" (попередньо; вибери населений пункт)");
 }
 function adjustCart(item,change){
  if(checkoutBusy)return;
@@ -86,17 +88,17 @@ function adjustCart(item,change){
 }
 function addToCart(product,shop){
  if(checkoutBusy)return;
- if(!/^TEPLO TEST/i.test(shop.name)){$('catalogStatus').textContent='Пока доступны только тестовые товары TEPLO TEST. Реальные заказы отключены.';return}
+ if(!/^TEPLO TEST/i.test(shop.name)){$('catalogStatus').textContent="Поки доступні лише тестові товари TEPLO TEST. Реальні замовлення вимкнено.";return}
  cartShopId=shop.id;
  adjustCart({id:product.id,name:product.name,shopId:shop.id,shopName:shopDisplayName(shop),price:Number(product.price),quantity:0},1);
- $('catalogStatus').textContent=product.name+' добавлено в корзину'+(new Set([...cartItems.values()].map(x=>x.shopId)).size>1?' · Сборная доставка из нескольких заведений':'');
+ $('catalogStatus').textContent=product.name+" додано в кошик"+(new Set([...cartItems.values()].map(x=>x.shopId)).size>1?" · Збірна доставка з кількох закладів":'');
 }
 let restoredDraft=false;
 const requestedShop=new URLSearchParams(location.search).get('shop');
 function saveCartDraft(){try{sessionStorage.setItem('teplo:buyer-cart',JSON.stringify({items:[...cartItems.values()].map(x=>({id:x.id,quantity:x.quantity})),requestId:cartRequestId}))}catch{}}
 async function catalog(){
  if(checkoutBusy)return;
- const root=$('catalog');root.replaceChildren(el('p','Загрузка меню…'));
+ const root=$('catalog');root.replaceChildren(el('p',"Завантаження меню…"));
  try{
   const [{data:shops,error},{data:products,error:pe}]=await Promise.all([
    db.from('shops').select('id,name,address,description,emoji,is_active').eq('is_active',true).order('name'),
@@ -105,21 +107,21 @@ async function catalog(){
   if(error||pe)throw error||pe;loadedShops=(shops||[]).filter(publishedShop);root.replaceChildren();
   const feedback=el('p','','muted');feedback.id='catalogStatus';feedback.setAttribute('role','status');root.append(feedback);
   const switcher=el('div','','row');
-  for(const shop of loadedShops){const link=el('a',shopDisplayName(shop));link.href='order.html?v=98&shop='+encodeURIComponent(shop.id);link.className='badge';if(shop.id===requestedShop)link.setAttribute('aria-current','page');switcher.append(link)}root.append(switcher);
-  $('shopPick').replaceChildren(...loadedShops.map(shop=>{const o=el('option',shop.name);o.value=shop.id;return o}));await pickProducts();
+  for(const shop of loadedShops){const link=el('a',shopDisplayName(shop));link.href='order.html?v=99&shop='+encodeURIComponent(shop.id);link.className='badge';if(shop.id===requestedShop)link.setAttribute('aria-current','page');switcher.append(link)}root.append(switcher);
+  $('shopPick').replaceChildren(...loadedShops.map(shop=>{const o=el('option',ukShopName(shop.name));o.value=shop.id;return o}));await pickProducts();
   const visible=requestedShop?loadedShops.filter(x=>x.id===requestedShop):loadedShops;
-  $('menuTitle').dataset.venueName=visible.length===1?shopDisplayName(visible[0]):'Меню заведений';
+  $('menuTitle').dataset.venueName=visible.length===1?shopDisplayName(visible[0]):"Меню закладів";
   if(visible.length===1)root.classList.add('single-venue');else root.classList.remove('single-venue');
-  const waterOnly=visible.length===1&&waterShop(visible[0]);$('menuSearch').closest('label').hidden=waterOnly;if(waterOnly)$('menuSearch').value='';document.querySelector('#market .heading-row h2').textContent=waterOnly?'Расчёт стоимости воды':'Выбирай из меню';
-  if(!visible.length)root.append(el('p','Заведение недоступно. Выбери другое в списке выше.','muted'));
+  const waterOnly=visible.length===1&&waterShop(visible[0]);$('menuSearch').closest('label').hidden=waterOnly;if(waterOnly)$('menuSearch').value='';document.querySelector('#market .heading-row h2').textContent=waterOnly?"Розрахунок вартості води":"Вибирай із меню";
+  if(!visible.length)root.append(el('p',"Заклад недоступний. Вибери інший зі списку вище.",'muted'));
   for(const shop of visible){
-   const card=el('article','',partnerShop(shop)?'shop partner-menu':'shop');card.append(el('h3',shopDisplayName(shop)),el('p',shop.description||''),el('p',shop.address||'','muted'));
+   const card=el('article','',partnerShop(shop)?'shop partner-menu':'shop');card.append(el('h3',shopDisplayName(shop)),el('p',ukSystemText(shop.description)||''),el('p',shop.address||'','muted'));
    const menu=(products||[]).filter(p=>p.shop_id===shop.id);
    if(waterShop(shop)){card.className='shop vegetable-menu water-service';renderWaterService(card);root.append(card);continue;}
    if(vegetableShop(shop)||bakeryShop(shop)||petstoreShop(shop)){card.className='shop vegetable-menu'+(bakeryShop(shop)?' bakery-menu':petstoreShop(shop)?' petstore-menu':'');renderVegetableMenu(card,bakeryShop(shop)?bakeryMenu:petstoreShop(shop)?petstoreMenu:undefined);root.append(card);continue;}
-   if(!menu.length)card.append(el('p','В меню пока нет доступных товаров.','muted'));
+   if(!menu.length)card.append(el('p',"У меню поки немає доступних товарів.",'muted'));
    if(partnerShop(shop))renderPartnerMenu(card,menu,shop,addToCart);
-   else for(const product of menu){const line=el('div','','product');line.dataset.search=[product.name,product.description].join(' ');line.append(el('strong',product.name),el('p',money(product.price)),el('small',product.description||''));const button=el('button','+ Добавить','add-btn');button.type='button';button.setAttribute('aria-label','Добавить '+product.name);button.disabled=!/^TEPLO TEST/i.test(shop.name);button.onclick=()=>addToCart(product,shop);line.append(button);card.append(line)}root.append(card);
+   else for(const product of menu){const line=el('div','','product');line.dataset.search=[product.name,product.description].join(' ');line.append(el('strong',product.name),el('p',money(product.price)),el('small',product.description||''));const button=el('button',"+ Додати",'add-btn');button.type='button';button.setAttribute('aria-label',"Додати "+product.name);button.disabled=!/^TEPLO TEST/i.test(shop.name);button.onclick=()=>addToCart(product,shop);line.append(button);card.append(line)}root.append(card);
   }
   if(!restoredDraft){
    restoredDraft=true;
@@ -128,15 +130,15 @@ async function catalog(){
     if(valid&&typeof draft.requestId==='string'&&/^[a-f0-9-]{36}$/i.test(draft.requestId))cartRequestId=draft.requestId;
    }catch{}
   }
-  renderCart();window.dispatchEvent(new Event('teplo:buyer-ready'));$('connection').textContent='База доступна';message('Меню загружено. Только тестовые заказы — без оплаты и поездок.');
- }catch(e){$('connection').textContent='Ошибка';root.replaceChildren(el('p','Не удалось загрузить меню. Нажми «Обновить».'));message(e.message,true)}
+  renderCart();window.dispatchEvent(new Event('teplo:buyer-ready'));$('connection').textContent='База доступна';message("Меню завантажено. Лише тестові замовлення — без оплати й поїздок.");
+ }catch(e){$('connection').textContent="Помилка";root.replaceChildren(el('p',"Не вдалося завантажити меню. Натисни «Оновити»."));message(ukError(e),true)}
 }
 let ordersBusy=false;
 let ordersEpoch=0,ordersIdentity=null;
 async function orders(){
  if(ordersBusy)return;ordersBusy=true;const root=$('orders');
  try{
-  const u=await session();const epoch=ordersEpoch;if(!u){root.replaceChildren(el('p','Войди, чтобы увидеть свои заказы.'));$('ordersStatus').textContent='';return}
+  const u=await session();const epoch=ordersEpoch;if(!u){root.replaceChildren(el('p',"Увійди, щоб побачити свої замовлення."));$('ordersStatus').textContent='';return}
   const [{data,error},{data:progress,error:progressError}]=await Promise.all([
    db.from('orders').select('id,shop_name_snapshot,is_test,status,demo_status,delivery_address,customer_comment,payment_method,subtotal,delivery_fee,total,created_at,customer_name,customer_phone,order_items(product_id,product_name_snapshot,quantity,unit_price_snapshot,shop_id)').eq('customer_id',u.id).order('created_at',{ascending:false}).limit(30),
    db.rpc('teplo_buyer_order_progress')
@@ -144,9 +146,9 @@ async function orders(){
   if(error)throw error;if(epoch!==ordersEpoch)return;
   const opened=new Set([...root.querySelectorAll('details[open]')].map(x=>x.dataset.orderId));
   root.replaceChildren();$('ordersStatus').textContent='';
-  if(!data?.length){root.append(el('p','Заказов пока нет.'));return}
+  if(!data?.length){root.append(el('p',"Замовлень поки немає."));return}
   const active=el('div','','current-orders'),history=el('div','','order-history');
-  active.append(el('h3','Текущие'));history.append(el('h3','Завершённые'));
+  active.append(el('h3',"Поточні"));history.append(el('h3',"Завершені"));
   let activeCount=0,historyCount=0;
   for(const order of data){
    const step=(progress||[]).find(x=>x.order_id===order.id),finished=buyerOrderFinished(order,step);
@@ -154,23 +156,23 @@ async function orders(){
    if(finished){
     historyCount++;card.dataset.orderId=order.id;card.open=opened.has(order.id);
     const summary=el('summary'),copy=el('span','','history-copy');
-    copy.append(el('strong',(order.is_test?'ТЕСТ · ':'')+(order.shop_name_snapshot||'Заказ')),el('small',new Date(order.created_at).toLocaleString('ru-UA')+' · №'+order.id.slice(0,8).toUpperCase()+' · '+buyerOrderStatus(order,step)));
+    copy.append(el('strong',(order.is_test?'ТЕСТ · ':'')+(ukShopName(order.shop_name_snapshot)||"Замовлення")),el('small',new Date(order.created_at).toLocaleString('uk-UA')+' · №'+order.id.slice(0,8).toUpperCase()+' · '+buyerOrderStatus(order,step)));
     summary.append(copy,el('strong',money(order.total),'history-total'));card.append(summary);
    }else activeCount++;
 
-   if(!finished)card.append(el('h3',(order.is_test?'ТЕСТ · ':'')+(order.shop_name_snapshot||'Заказ')+' · №'+order.id.slice(0,8).toUpperCase()));
+   if(!finished)card.append(el('h3',(order.is_test?'ТЕСТ · ':'')+(ukShopName(order.shop_name_snapshot)||"Замовлення")+' · №'+order.id.slice(0,8).toUpperCase()));
    if(!finished)appendBuyerProgress(card,order,progressError?null:step);
-   const state=el('p',finished?buyerOrderStatus(order,step):step?.message||(progressError?'Заказ сохранён. Статус временно недоступен — обновляем.':order.demo_status||order.status));state.setAttribute('role','status');if(finished)card.append(state);
+   const state=el('p',finished?buyerOrderStatus(order,step):ukSystemText(step?.message)||(progressError?"Замовлення збережено. Статус тимчасово недоступний — оновлюємо.":order.demo_status||order.status));state.setAttribute('role','status');if(finished)card.append(state);
    if(step?.server_now)deliveryClock.set(step.server_now);
    if(!finished&&step?.delivery_due_at)card.append(deliveryTimer({...step,status:step.state}));
-   card.append(el('p','Итого: '+money(order.total)+' (доставка '+money(order.delivery_fee)+')','key-amount'),el('p','Адрес: '+(order.delivery_address||'—'),'key-address'),el('p',[order.customer_name,order.customer_phone].filter(Boolean).join(' · '),'key-phone'),el('p','Способ оплаты: '+(order.payment_method==='card_on_delivery'?'Картой при получении':'Наличными при получении')+' · в тесте деньги не списываются'),el('small',new Date(order.created_at).toLocaleString('ru-UA')));
+   card.append(el('p',"Разом: "+money(order.total)+' (доставка '+money(order.delivery_fee)+')','key-amount'),el('p',"Адреса: "+(order.delivery_address||'—'),'key-address'),el('p',[order.customer_name,order.customer_phone].filter(Boolean).join(' · '),'key-phone'),el('p',"Спосіб оплати: "+(order.payment_method==='card_on_delivery'?"Карткою при отриманні":"Готівкою при отриманні")+" · у тесті гроші не списуються"),el('small',new Date(order.created_at).toLocaleString('uk-UA')));
    appendCustomerComment(card,order.customer_comment);
-   for(const item of order.order_items||[])card.append(el('p',item.product_name_snapshot+' × '+item.quantity+' · '+money(item.unit_price_snapshot),'key-item'));if(finished){const again=el('button','Повторить заказ','secondary repeat-button');again.type='button';again.onclick=()=>buyerTools?.repeat(order);card.append(again);}(finished?history:active).append(card);
+   for(const item of order.order_items||[])card.append(el('p',item.product_name_snapshot+' × '+item.quantity+' · '+money(item.unit_price_snapshot),'key-item'));if(finished){const again=el('button',"Повторити замовлення",'secondary repeat-button');again.type='button';again.onclick=()=>buyerTools?.repeat(order);card.append(again);}(finished?history:active).append(card);
   }
-  if(!activeCount)active.append(el('p','Текущих заказов нет.','muted'));
-  if(!historyCount)history.append(el('p','Завершённых заказов пока нет.','muted'));
+  if(!activeCount)active.append(el('p',"Поточних замовлень немає.",'muted'));
+  if(!historyCount)history.append(el('p',"Завершених замовлень поки немає.",'muted'));
   root.append(active,history);
- }catch(e){$('ordersStatus').textContent='Не удалось обновить заказы. Сохранённые на экране данные могут быть устаревшими. Нажми «Обновить». Ни один заказ не удалён.';}finally{ordersBusy=false}
+ }catch(e){$('ordersStatus').textContent="Не вдалося оновити замовлення. Збережені на екрані дані можуть бути застарілими. Натисни «Оновити». Жодного замовлення не видалено.";}finally{ordersBusy=false}
 }
 const EMAIL_COOLDOWN_MS=60000;
 function emailCooldown(kind,email){
@@ -179,51 +181,51 @@ function emailCooldown(kind,email){
  localStorage.setItem(key,String(Date.now()));return 0;
 }
 function readableAuthError(e){
- const m=String(e?.message||e||'Ошибка'),c=String(e?.code||'');
- if(c==='over_email_send_rate_limit'||/email rate limit|over_email_send_rate_limit|429/i.test(m))return 'На сервере исчерпан лимит писем подтверждения. Это общая проблема TEPLO, а не твоего телефона или почты. Повторные попытки не помогут; администратор настраивает почтовый сервис.';
- if(c==='over_request_rate_limit'||/for security purposes|only request this after|too many requests/i.test(m))return 'Слишком частые запросы. Подожди перед следующей попыткой и проверь уже полученные письма.';
- if(c==='email_not_confirmed'||/email not confirmed/i.test(m))return 'Подтверди почту по письму TEPLO, затем войди. Проверь папку «Спам».';
- if(c==='invalid_credentials'||/invalid login credentials/i.test(m))return 'Неверная почта или пароль. Если только зарегистрировался, сначала подтверди email.';
- return m;
+ const m=String(e?.message||e||"Помилка"),c=String(e?.code||'');
+ if(c==='over_email_send_rate_limit'||/email rate limit|over_email_send_rate_limit|429/i.test(m))return "На сервері вичерпано ліміт листів підтвердження. Це спільна проблема TEPLO, а не твого телефона чи пошти. Повторні спроби не допоможуть; адміністратор налаштовує поштовий сервіс.";
+ if(c==='over_request_rate_limit'||/for security purposes|only request this after|too many requests/i.test(m))return "Забагато запитів. Зачекай перед наступною спробою та перевір уже отримані листи.";
+ if(c==='email_not_confirmed'||/email not confirmed/i.test(m))return "Підтвердь пошту в листі TEPLO, потім увійди. Перевір папку «Спам».";
+ if(c==='invalid_credentials'||/invalid login credentials/i.test(m))return "Неправильна пошта або пароль. Якщо щойно зареєструвався, спочатку підтвердь email.";
+ return ukError(e);
 }
 async function auth(kind){
   const email=$('email').value.trim(), password=$('password').value;
   const status=$('authStatus'), login=$('login'), signup=$('signup');
   const show=(text,error=false)=>{status.textContent=text;status.style.color=error?'#ff9999':'#f279c4'};
-  if(!email||!password){$('authDetails').open=true;show('Введи email и пароль.',true);return}
-  if(kind==='signup'&&password.length<6){show('Пароль должен содержать минимум 6 символов.',true);return}
+  if(!email||!password){$('authDetails').open=true;show("Введи email і пароль.",true);return}
+  if(kind==='signup'&&password.length<6){show("Пароль має містити щонайменше 6 символів.",true);return}
   if(kind==='signup'){
     const wait=emailCooldown('signup',email);
-    if(wait){show('Запрос уже отправлялся. Подожди '+wait+' сек. и проверь почту. Повторная регистрация не нужна.',true);return}
+    if(wait){show("Запит уже надсилався. Зачекай "+wait+" с і перевір пошту. Повторна реєстрація не потрібна.",true);return}
   }
-  login.disabled=true;signup.disabled=true;show(kind==='signup'?'Отправляем запрос на регистрацию…':'Проверяем данные для входа…');
-  const slow=setTimeout(()=>show('Сервер отвечает дольше обычного. Не нажимай кнопку повторно.'),12000);
+  login.disabled=true;signup.disabled=true;show(kind==='signup'?"Надсилаємо запит на реєстрацію…":"Перевіряємо дані для входу…");
+  const slow=setTimeout(()=>show("Сервер відповідає довше, ніж зазвичай. Не натискай кнопку повторно."),12000);
   try{
     const result=kind==='signup'?await db.auth.signUp({email,password,options:{emailRedirectTo:'https://kirillbebzenka-coder.github.io/teplo-app/'}}):await db.auth.signInWithPassword({email,password});
     if(result.error)throw result.error;
     if(kind==='signup'){
-      show(result.data?.session?'Аккаунт создан, вход выполнен.':'Запрос принят. Проверь письмо для подтверждения email (включая Спам).');
-    }else{show('Вход выполнен.')}
+      show(result.data?.session?"Акаунт створено, вхід виконано.":"Запит прийнято. Перевір лист для підтвердження email (включно зі спамом).");
+    }else{show("Вхід виконано.")}
     await session();if(result.data?.session){$('authDetails').open=false}await orders();
-  }catch(e){show('Ошибка: '+readableAuthError(e),true)}
+  }catch(e){show("Помилка: "+readableAuthError(e),true)}
   finally{clearTimeout(slow);login.disabled=false;signup.disabled=false}
 }
 async function resendConfirmation(){
   const status=$('authStatus'), btn=$('resend'), email=$('email').value.trim();
   const show=(s,bad=false)=>{status.textContent=s;status.style.color=bad?'#ff9999':'#f279c4'};
-  if(!email){show('Сначала введи email.',true);return}
+  if(!email){show("Спочатку введи email.",true);return}
   const wait=emailCooldown('resend',email);
-  if(wait){show('Подожди '+wait+' сек. перед повторным запросом письма.',true);return}
+  if(wait){show("Зачекай "+wait+" с перед повторним запитом листа.",true);return}
   btn.disabled=true;
-  show('Запрашиваем новое письмо подтверждения…');
+  show("Запитуємо новий лист підтвердження…");
   try{
     const {error}=await db.auth.resend({type:'signup',email,options:{emailRedirectTo:'https://kirillbebzenka-coder.github.io/teplo-app/'}});
     if(error)throw error;
-    show('Если аккаунт ожидает подтверждения, письмо отправлено. Проверь входящие и спам.');
+    show("Якщо акаунт очікує на підтвердження, лист надіслано. Перевір вхідні та спам.");
   }catch(e){
-    if(/rate limit|429|too many/i.test(String(e?.message||e))){
-      show('Лимит писем Supabase пока исчерпан. Не отправляй запросы повторно — попробуй позднее.',true);
-    }else{show('Ошибка: '+readableAuthError(e),true)}
+    if(/rate limit|429|too many/i.test(String(ukError(e)||e))){
+      show("Ліміт листів Supabase поки вичерпано. Не надсилай запити повторно — спробуй пізніше.",true);
+    }else{show("Помилка: "+readableAuthError(e),true)}
   }finally{btn.disabled=false}
 }
 function lockCheckout(busy){
@@ -237,55 +239,55 @@ async function saveDemoCheckout(){
        street=$('demoStreet').value.trim(),house=$('demoHouse').value.trim(),
        apartment=$('demoApartment').value.trim(),payment=$('paymentMethod').value;
  const area=$('demoArea').value,comment=$('demoComment').value.trim();
- if(comment.length>CUSTOMER_COMMENT_MAX){status.textContent='Комментарий: максимум 500 символов.';return}
+ if(comment.length>CUSTOMER_COMMENT_MAX){status.textContent="Коментар: щонайбільше 500 символів.";return}
  const lines=[...cartItems.values()];
- if(!DELIVERY_AREAS[area]){status.textContent='Выбери населённый пункт — по нему определим время доставки.';return}
- if(!lines.length){status.style.color='#ff9999';status.textContent='Выбери товар в каталоге и добавь его в корзину.';return}
- if(name.length<2||phone.length<7||street.length<3||!house){status.style.color='#ff9999';status.textContent='Заполни имя, тестовый телефон, улицу и дом.';return}
- if(!navigator.onLine){status.textContent='Нет интернета. Корзина сохранена. Отправь заказ после восстановления связи.';return}
- lockCheckout(true);btn.disabled=true;status.style.color='#f279c4';status.textContent='Отправляем демо-заказ на сервер…';
+ if(!DELIVERY_AREAS[area]){status.textContent="Вибери населений пункт — за ним визначимо час доставки.";return}
+ if(!lines.length){status.style.color='#ff9999';status.textContent="Вибери товар у каталозі та додай його в кошик.";return}
+ if(name.length<2||phone.length<7||street.length<3||!house){status.style.color='#ff9999';status.textContent="Заповни ім’я, тестовий телефон, вулицю й будинок.";return}
+ if(!navigator.onLine){status.textContent="Немає інтернету. Кошик збережено. Надішли замовлення після відновлення зв’язку.";return}
+ lockCheckout(true);btn.disabled=true;status.style.color='#f279c4';status.textContent="Надсилаємо демо-замовлення на сервер…";
  if(!cartRequestId)cartRequestId=crypto.randomUUID();saveCartDraft();
  try{
   const {data:{user},error:authError}=await db.auth.getUser();
-  if(authError||!user){$('authDetails').open=true;location.hash='accountSection';throw Error('Войди в аккаунт выше и повтори оформление.');}
+  if(authError||!user){$('authDetails').open=true;location.hash='accountSection';throw Error("Увійди в акаунт вище й повтори оформлення.");}
   const {data,error}=await db.rpc('place_teplo_demo_commented_cart',{
    p_items:lines.map(x=>({product_id:x.id,quantity:x.quantity})),
    p_customer_name:name,p_customer_phone:phone,p_street:street,p_house:house,
    p_apartment:apartment,p_payment_method:payment,p_request_id:cartRequestId,p_area:area,p_customer_comment:comment
   });
   if(error)throw error;
-  status.textContent='✓ Заказ оформлен!';$('successDetails').textContent='Тестовый заказ №'+String(data).slice(0,8)+' сохранён. Диспетчер увидит его в своей панели.';$('orderSuccess').hidden=false;
+  status.textContent="✓ Замовлення оформлено!";$('successDetails').textContent="Тестове замовлення №"+String(data).slice(0,8)+" збережено. Диспетчер побачить його у своїй панелі.";$('orderSuccess').hidden=false;
   cartItems.clear();cartShopId=null;cartRequestId=null;saveCartDraft();renderCart();await orders();location.hash='orderSuccess';
- }catch(e){status.style.color='#ff9999';const reason=e?.message||String(e);status.textContent='Отправка не подтверждена: '+reason+'. Если ответ потерялся, заказ мог сохраниться. Корзина и номер оформления сохранены. Проверь «Мои заказы» или повтори отправку — тот же номер защищает от дубля.'}
+ }catch(e){status.style.color='#ff9999';const reason=ukError(e)||String(e);status.textContent="Надсилання не підтверджено: "+reason+". Якщо відповідь загубилася, замовлення могло зберегтися. Кошик і номер оформлення збережено. Перевір «Мої замовлення» або повтори надсилання — той самий номер захищає від дублювання."}
  finally{lockCheckout(false);btn.disabled=false}
 }
 async function createDemoOrder(){
   const btn=$('testCheckout'), status=$('testStatus');
   btn.disabled=true;
   status.style.color='#f279c4';
-  status.textContent='Создаём тестовую запись…';
+  status.textContent="Створюємо тестовий запис…";
   try{
     const user=await session();
-    if(!user)throw Error('Сначала войди в тестовый аккаунт.');
+    if(!user)throw Error("Спочатку увійди в тестовий акаунт.");
     const {data,error}=await db.rpc('create_teplo_test_order');
     if(error)throw error;
-    status.textContent='Тестовый заказ сохранён (или уже существовал). ID: '+data+'. Никакая доставка не оформлена.';
+    status.textContent="Тестове замовлення збережено (або вже існувало). ID: "+data+". Жодної доставки не оформлено.";
     await orders();
   }catch(e){
     status.style.color='#ff9999';
-    status.textContent='Ошибка: '+(e?.message||String(e));
+    status.textContent="Помилка: "+(ukError(e)||String(e));
   }finally{btn.disabled=false}
 }
-async function pickProducts(){const id=$('shopPick').value;const root=$('productPick');root.replaceChildren();loadedProducts=[];if(!id)return;const {data,error}=await db.from('products').select('id,name,price').eq('shop_id',id).eq('is_available',true);if(error){message(error.message,true);return}loadedProducts=data||[];for(const p of loadedProducts){const row=el('label',p.name+' · '+money(p.price)+' — кол-во: ');row.style.display='block';const inp=document.createElement('input');inp.type='number';inp.min='0';inp.max='50';inp.value='0';inp.dataset.product=p.id;row.append(inp);root.append(row)}}
-async function checkout(){try{const u=await session();if(!u)throw Error('Сначала войди');const items=[...$('productPick').querySelectorAll('input')].map(x=>({product_id:x.dataset.product,quantity:Number(x.value)})).filter(x=>Number.isInteger(x.quantity)&&x.quantity>0&&x.quantity<=50);if(!items.length)throw Error('Выбери хотя бы один товар');const name=$('custName').value.trim(),phone=$('custPhone').value.trim(),address=$('custAddress').value.trim();if(!name||!phone||!address)throw Error('Заполни имя, телефон и адрес');$('checkout').disabled=true;const {data,error}=await db.rpc('create_order',{p_shop_id:$('shopPick').value,p_items:items,p_customer_name:name,p_customer_phone:phone,p_delivery_address:address,p_customer_comment:'Тестовый заказ TEPLO'});if(error)throw error;$('checkoutStatus').textContent='Заказ создан: '+data;await orders()}catch(e){$('checkoutStatus').textContent='Ошибка: '+e.message}finally{$('checkout').disabled=false}}
+async function pickProducts(){const id=$('shopPick').value;const root=$('productPick');root.replaceChildren();loadedProducts=[];if(!id)return;const {data,error}=await db.from('products').select('id,name,price').eq('shop_id',id).eq('is_available',true);if(error){message(ukError(error),true);return}loadedProducts=data||[];for(const p of loadedProducts){const row=el('label',p.name+' · '+money(p.price)+" — кількість: ");row.style.display='block';const inp=document.createElement('input');inp.type='number';inp.min='0';inp.max='50';inp.value='0';inp.dataset.product=p.id;row.append(inp);root.append(row)}}
+async function checkout(){try{const u=await session();if(!u)throw Error("Спочатку увійди");const items=[...$('productPick').querySelectorAll('input')].map(x=>({product_id:x.dataset.product,quantity:Number(x.value)})).filter(x=>Number.isInteger(x.quantity)&&x.quantity>0&&x.quantity<=50);if(!items.length)throw Error("Вибери хоча б один товар");const name=$('custName').value.trim(),phone=$('custPhone').value.trim(),address=$('custAddress').value.trim();if(!name||!phone||!address)throw Error("Заповни ім’я, телефон та адресу");$('checkout').disabled=true;const {data,error}=await db.rpc('create_order',{p_shop_id:$('shopPick').value,p_items:items,p_customer_name:name,p_customer_phone:phone,p_delivery_address:address,p_customer_comment:"Тестове замовлення TEPLO"});if(error)throw error;$('checkoutStatus').textContent="Замовлення створено: "+data;await orders()}catch(e){$('checkoutStatus').textContent="Помилка: "+ukError(e)}finally{$('checkout').disabled=false}}
 $('cartBarOpen').onclick=()=>{location.hash='cart-section'};
 $('backToCatalog').onclick=()=>{location.hash='market'};
 $('backToCart').onclick=()=>{location.hash='cart-section'};
 $('demoArea').addEventListener('change',()=>{cartRequestId=null;saveCartDraft();renderCart()});
 $('goCheckout').onclick=()=>{location.hash='delivery-form'};renderCart();$('shopPick').onchange=pickProducts;$('checkout').onclick=checkout;$('testCheckout').onclick=createDemoOrder;$('saveDemoCheckout').onclick=saveDemoCheckout;
-$('login').onclick=()=>auth('login');$('signup').onclick=()=>auth('signup');$('resend').onclick=resendConfirmation;$('logout').onclick=async()=>{await db.auth.signOut();await session();await orders();message('Вы вышли')};$('refresh').onclick=catalog;$('refreshOrders').onclick=orders;
+$('login').onclick=()=>auth('login');$('signup').onclick=()=>auth('signup');$('resend').onclick=resendConfirmation;$('logout').onclick=async()=>{await db.auth.signOut();await session();await orders();message("Ви вийшли")};$('refresh').onclick=catalog;$('refreshOrders').onclick=orders;
 buyerTools=initBuyerConvenience({db,isBusy:()=>checkoutBusy,getCart:()=>[...cartItems.values()],replaceCart:lines=>{cartItems=new Map(lines.map(x=>[x.id,x]));cartShopId=lines[0]?.shopId||null;cartRequestId=null;saveCartDraft();renderCart();window.dispatchEvent(new Event('teplo:buyer-ready'));},money,onAddress:()=>{cartRequestId=null;saveCartDraft();renderCart();}});
-db.auth.onAuthStateChange((_event,nextSession)=>{const identity=nextSession?.user?.id||null;if(identity!==ordersIdentity){ordersIdentity=identity;ordersEpoch++;$('orders').replaceChildren();buyerTools?.setUser(nextSession?.user);}setTimeout(()=>{void session().catch(e=>message('Сессия: '+e.message,true))},0)});await session();await catalog();await orders();
+db.auth.onAuthStateChange((_event,nextSession)=>{const identity=nextSession?.user?.id||null;if(identity!==ordersIdentity){ordersIdentity=identity;ordersEpoch++;$('orders').replaceChildren();buyerTools?.setUser(nextSession?.user);}setTimeout(()=>{void session().catch(e=>message("Сесія: "+ukError(e),true))},0)});await session();await catalog();await orders();
 setInterval(()=>{if(!document.hidden&&navigator.onLine)void orders()},8000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void orders()});
 </script></body></html>

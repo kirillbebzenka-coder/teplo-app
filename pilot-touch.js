@@ -22,7 +22,7 @@
     if(state){
       if(!button.dataset.tapLabel)button.dataset.tapLabel=button.textContent;
       button.classList.remove('is-done');button.classList.add('is-busy');
-      button.textContent=label||'Обрабатываем…';button.disabled=true;
+      button.textContent=label||"Обробляємо…";button.disabled=true;
       button.setAttribute('aria-busy','true');
     }else{
       button.classList.remove('is-busy');
@@ -60,7 +60,7 @@
   document.addEventListener('invalid',e=>{
     const el=e.target;if(!el.matches('input,textarea,select'))return;
     el.setAttribute('aria-invalid','true');
-    notify('Заполни поле «'+(document.querySelector('label[for="'+el.id+'"]')?.textContent||el.getAttribute('placeholder')||'обязательное поле')+'»','error');
+    notify("Заповни поле «"+(document.querySelector('label[for="'+el.id+'"]')?.textContent||el.getAttribute('placeholder')||"обов’язкове поле")+'»','error');
   },true);
   document.addEventListener('input',e=>{if(e.target.matches('input,textarea,select'))e.target.removeAttribute('aria-invalid')},true);
   window.TEPLOTouch={notify,busy,done};

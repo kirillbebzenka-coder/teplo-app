@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8">
+<html lang="uk"><head><meta charset="utf-8">
 <meta name="theme-color" content="#050507"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>TEPLO · Курьер</title>
+<title>TEPLO · Кур’єр</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--card:#142035;--line:#30415d;--white:#f3f6fb;--muted:#afbdd0;--accent:#d89a45}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.48 system-ui,-apple-system,Arial,sans-serif}
@@ -29,7 +29,7 @@ button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}
 .step.active{border-color:var(--accent);color:var(--white);font-weight:750}
 #notice{white-space:pre-wrap}
 @media(max-width:420px){main{padding:12px}section,article{padding:14px}.brand{font-size:26px}}
-nav.teplo-tabs{position:fixed;z-index:200;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#101b2d;border-top:1px solid #435569;padding:8px 10px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -6px 25px #050b15dd}nav.teplo-tabs a{min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:3px;border:1px solid transparent;border-radius:12px;padding:8px 3px;color:#d4dfea;text-decoration:none;font-weight:700;font-size:15px;line-height:1.25}nav.teplo-tabs a span{font-size:clamp(10px,2.65vw,13px)}nav.teplo-tabs a[aria-current="page"]{background:#281d2a;border-color:#79516b;color:#d89a45}main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}body{min-width:300px}</style><link rel="stylesheet" href="./theme.css?v=24">
+nav.teplo-tabs{position:fixed;z-index:200;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#101b2d;border-top:1px solid #435569;padding:8px 10px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -6px 25px #050b15dd}nav.teplo-tabs a{min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:3px;border:1px solid transparent;border-radius:12px;padding:8px 3px;color:#d4dfea;text-decoration:none;font-weight:700;font-size:15px;line-height:1.25}nav.teplo-tabs a span{font-size:clamp(10px,2.65vw,13px)}nav.teplo-tabs a[aria-current="page"]{background:#281d2a;border-color:#79516b;color:#d89a45}main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}body{min-width:300px}</style><link rel="stylesheet" href="./theme.css?v=99">
 <style>
 .courier-top{padding:12px!important}
 .courier-top .row{gap:8px}
@@ -47,43 +47,45 @@ nav.teplo-tabs{position:fixed;z-index:200;bottom:0;left:0;right:0;display:grid;g
 #shiftButton{width:100%;min-height:49px}
 .technical{background:transparent!important;border:0!important;box-shadow:none!important;padding:7px!important}
 .technical summary{font-size:12px}
-</style><style>.pilot-link{display:block;text-align:center;padding:14px;background:linear-gradient(105deg,#ff4fca,#985fff);border-radius:12px;color:#100914!important;font-weight:800;text-decoration:none}</style><link rel="stylesheet" href="./neon.css?v=26">
-<script type="module" src="./role-portal.js?v=68"></script><link rel="stylesheet" href="./teplo-readability.css?v=98"></head>
+</style><style>.pilot-link{display:block;text-align:center;padding:14px;background:linear-gradient(105deg,#ff4fca,#985fff);border-radius:12px;color:#100914!important;font-weight:800;text-decoration:none}</style><link rel="stylesheet" href="./neon.css?v=99">
+<script type="module" src="./role-portal.js?v=99"></script><link rel="stylesheet" href="./teplo-readability.css?v=99"></head>
 <body><main>
 <header><div class="brand">TEPLO</div></header>
-<h1>Мои доставки</h1><p class="muted">Здесь появляются заказы, назначенные тебе диспетчером.</p>
-<section class="courier-top"><div class="row"><span id="access" class="chip">Проверяем вход…</span><button id="refresh" class="secondary">↻ Обновить</button></div>
-<p id="notice" class="muted" role="status" aria-live="polite">Подключаемся…</p></section>
-<section><h2>🛵 Заявки ресторанов</h2><p class="muted">Новый пилот: принять, забрать, завершить.</p><a class="pilot-link" href="pilot-courier.html?v=68">Открыть мои задания →</a></section>
+<h1>Мої доставки</h1><p class="muted">Тут з’являються замовлення, призначені тобі диспетчером.</p>
+<section class="courier-top"><div class="row"><span id="access" class="chip">Перевіряємо вхід…</span><button id="refresh" class="secondary">↻ Оновити</button></div>
+<p id="notice" class="muted" role="status" aria-live="polite">Підключаємося…</p></section>
+<section><h2>🛵 Заявки ресторанів</h2><p class="muted">Новий пілот: прийняти, забрати, завершити.</p><a class="pilot-link" href="pilot-courier.html?v=99">Відкрити мої завдання →</a></section>
 <div id="stats" class="grid"></div>
 <section id="courierShift" hidden>
-<h2>Моя смена</h2>
-<p id="shiftStatus" class="muted">Проверяем смену…</p>
-<button id="shiftButton" disabled>Начать смену</button>
-<p class="muted small">Заявки могут назначать только диспетчер и администратор. Смена не включает реальную доставку.</p>
+<h2>Моя зміна</h2>
+<p id="shiftStatus" class="muted">Перевіряємо зміну…</p>
+<button id="shiftButton" disabled>Почати зміну</button>
+<p class="muted small">Заявки можуть призначати лише диспетчер та адміністратор. Зміна не вмикає реальну доставку.</p>
 </section>
-<section class="jobs-section"><h2>Заказы</h2><p id="arrivalAlert" role="status" aria-live="polite" hidden style="border:1px solid #79516b;padding:12px;border-radius:12px;color:#f0b5d0;background:#281d2a;font-weight:700"></p><div id="jobs"></div></section>
-<details class="technical"><summary>Что означает тестовый режим?</summary><p class="muted">Настоящая доставка выключена. Тестовые заказы не нужно забирать, оплачивать или отвозить.</p></details>
-</main><nav class="teplo-tabs" aria-label="Разделы TEPLO"><a href="./?v=15">🛍<span>Покупатель</span></a><a href="dispatcher.html?v=15">📋<span>Диспетчер</span></a><a href="shop.html?v=17">🏪<span>Магазин</span></a><a href="courier.html?v=15" aria-current="page">🛵<span>Курьер</span></a></nav>
-<script type="module">
+<section class="jobs-section"><h2>Замовлення</h2><p id="arrivalAlert" role="status" aria-live="polite" hidden style="border:1px solid #79516b;padding:12px;border-radius:12px;color:#f0b5d0;background:#281d2a;font-weight:700"></p><div id="jobs"></div></section>
+<details class="technical"><summary>Що означає тестовий режим?</summary><p class="muted">Справжню доставку вимкнено. Тестові замовлення не потрібно забирати, оплачувати або відвозити.</p></details>
+</main><nav class="teplo-tabs" aria-label="Розділи TEPLO"><a href="./?v=99">🛍<span>Покупець</span></a><a href="dispatcher.html?v=99">📋<span>Диспетчер</span></a><a href="shop.html?v=99">🏪<span>Магазин</span></a><a href="courier.html?v=99" aria-current="page">🛵<span>Кур’єр</span></a></nav>
+<script type="module">import {ukShopName} from './uk-system-text.js?v=99';
+import {ukError} from './uk-system-text.js?v=99';
+
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const db=createClient('https://bgtegxdekqsajttkhhrj.supabase.co','sb_publishable_aSOKkJ_F47sGj9e8v8uJ3g_24rlQ8XG');
 const $=id=>document.getElementById(id);
 const node=(tag,value='',cls='')=>{const el=document.createElement(tag);el.textContent=String(value??'');if(cls)el.className=cls;return el};
 const money=x=>new Intl.NumberFormat('uk-UA',{style:'currency',currency:'UAH'}).format(Number(x||0));
-const stateNames={pending:'Ожидает подтверждения',confirmed:'Подтверждён',preparing:'Готовится',ready_for_pickup:'Готов к выдаче',assigned:'Назначен курьер',picked_up:'Забран курьером',delivered:'Доставлен',cancelled:'Отменён'};
+const stateNames={pending:"Очікує на підтвердження",confirmed:"Підтверджено",preparing:"Готується",ready_for_pickup:"Готове до видачі",assigned:"Призначено кур’єра",picked_up:"Забрано кур’єром",delivered:"Доставлено",cancelled:"Скасовано"};
 const stages=['pending','confirmed','preparing','ready_for_pickup','assigned','picked_up','delivered'];
 let loading=false;let shiftActive=false;
 let knownDemoAssignments=null;
 let lastSync=0;
 async function toggleShift(){
  const b=$('shiftButton'),msg=$('shiftStatus');
- b.disabled=true;msg.className='muted';msg.textContent='Сохраняем состояние смены…';
+ b.disabled=true;msg.className='muted';msg.textContent="Зберігаємо стан зміни…";
  try{
   const {error}=await db.rpc('teplo_toggle_courier_shift',{p_start:!shiftActive});
   if(error)throw error;
   await load();
- }catch(e){msg.className='error';msg.textContent='Ошибка: '+(e?.message||String(e))}
+ }catch(e){msg.className='error';msg.textContent="Помилка: "+(ukError(e)||String(e))}
  finally{b.disabled=false}
 }
 $('shiftButton').addEventListener('click',toggleShift);
@@ -92,64 +94,64 @@ function metric(label,value){const box=node('div','','stat');box.append(node('st
 function elementText(tag,label,value){const p=node('p');p.className=/Телефон/.test(label)?'key-phone':/Адрес|Куда/.test(label)?'key-address':/Сумма/.test(label)?'key-amount':'';p.append(node('strong',label+' '),node('span',value));return p}
 function stageTimeline(stage){
  const box=node('div','','steps'), index=stages.indexOf(stage);
- const labels=[['pending','Ожидает'],['confirmed','Подтверждён'],['preparing','Готовится'],['ready_for_pickup','Готов'],['assigned','Назначен'],['picked_up','Забран'],['delivered','Доставлен']];
+ const labels=[['pending',"Очікує"],['confirmed',"Підтверджено"],['preparing',"Готується"],['ready_for_pickup',"Готово"],['assigned',"Призначено"],['picked_up',"Забрано"],['delivered',"Доставлено"]];
  labels.forEach(([key,label],i)=>box.append(node('span',label,'step '+(i<index?'done':i===index?'active':''))));
  return box;
 }
 async function moveDemo(o,next,button,msg){
- button.disabled=true;msg.className='muted';msg.textContent='Сохраняем этап в базе…';
+ button.disabled=true;msg.className='muted';msg.textContent="Зберігаємо етап у базі…";
  try{
   const {data,error}=await db.rpc('teplo_demo_courier_step',{p_order_id:o.id,p_next_status:next});
   if(error)throw error;
-  msg.className='ok';msg.textContent='Тестовый этап: '+(stateNames[data]||data);
+  msg.className='ok';msg.textContent="Тестовий етап: "+(stateNames[data]||data);
   await load();
- }catch(e){msg.className='error';msg.textContent='Ошибка: '+(e?.message||String(e))}
+ }catch(e){msg.className='error';msg.textContent="Помилка: "+(ukError(e)||String(e))}
  finally{button.disabled=false}
 }
 function renderDemo(o){
  const card=node('article');
- card.append(node('h3','🛵 Заказ №'+String(o.id).slice(0,8)),node('p','Тест · '+(o.shop_name_snapshot||'TEPLO'),'muted small'));
+ card.append(node('h3',"🛵 Замовлення №"+String(o.id).slice(0,8)),node('p','Тест · '+(ukShopName(o.shop_name_snapshot)||'TEPLO'),'muted small'));
  const current=o.demo_status||'pending';
- card.append(node('p',stateNames[current]||current,'chip'),elementText('p','Сумма:',money(o.total)));
+ card.append(node('p',stateNames[current]||current,'chip'),elementText('p',"Сума:",money(o.total)));
  (o.order_items||[]).forEach(item=>card.append(node('div',item.product_name_snapshot+' × '+item.quantity+' · '+money(item.unit_price_snapshot),'item key-item')));
- card.append(elementText('p','Адрес (тест):',o.delivery_address||'—'));
- card.append(elementText('p','Оплата (тест):',o.payment_method==='card_on_delivery'?'Картой при получении':'Наличными'));
- card.append(node('p','Только тест — не выезжать.','warning'));
+ card.append(elementText('p',"Адреса (тест):",o.delivery_address||'—'));
+ card.append(elementText('p','Оплата (тест):',o.payment_method==='card_on_delivery'?"Карткою при отриманні":"Готівкою"));
+ card.append(node('p',"Лише тест — не виїжджати.",'warning'));
  const feedback=node('p','','muted');
  if(current==='assigned'||current==='picked_up'){
   const next=current==='assigned'?'picked_up':'delivered';
-  const b=node('button',current==='assigned'?'Забрал заказ (тест)':'Доставил (тест)');
+  const b=node('button',current==='assigned'?"Забрав замовлення (тест)":"Доставив (тест)");
   b.addEventListener('click',()=>moveDemo(o,next,b,feedback));
   card.append(b);
  }else if(current==='delivered'){
-  card.append(node('p','✅ Демонстрационная доставка завершена.','ok'));
+  card.append(node('p',"✅ Демонстраційну доставку завершено.",'ok'));
  }else{
-  card.append(node('p','Ожидаем назначения курьера.','muted'));
-  const a=node('a','Открыть диспетчерскую');a.href='dispatcher.html';card.append(a);
+  card.append(node('p',"Очікуємо на призначення кур’єра.",'muted'));
+  const a=node('a',"Відкрити диспетчерську");a.href='dispatcher.html';card.append(a);
  }
  card.append(feedback);
  return card;
 }
 function renderReal(o){
  const card=node('article');
- card.append(node('h3',o.shop_name_snapshot||'Заказ'),node('p','Заказ '+String(o.id).slice(0,8)+' · '+(stateNames[o.status]||o.status),'chip'),elementText('p','Куда доставить:',o.delivery_address||'—'),elementText('p','Получатель:',o.customer_name||'—'),elementText('p','Телефон:',o.customer_phone||'—'),elementText('p','Сумма:',money(o.total)));
+ card.append(node('h3',ukShopName(o.shop_name_snapshot)||"Замовлення"),node('p',"Замовлення "+String(o.id).slice(0,8)+' · '+(stateNames[o.status]||o.status),'chip'),elementText('p',"Куди доставити:",o.delivery_address||'—'),elementText('p',"Отримувач:",o.customer_name||'—'),elementText('p','Телефон:',o.customer_phone||'—'),elementText('p',"Сума:",money(o.total)));
  (o.order_items||[]).forEach(item=>card.append(node('div',item.product_name_snapshot+' × '+item.quantity,'item key-item')));
  if(o.status==='assigned'||o.status==='picked_up'){
    const newStatus=o.status==='assigned'?'picked_up':'delivered';
-   const button=node('button',newStatus==='picked_up'?'Забрал заказ':'Доставил заказ');
+   const button=node('button',newStatus==='picked_up'?"Забрав замовлення":"Доставив замовлення");
    const feedback=node('p','','muted');
    button.addEventListener('click',async()=>{
-     if(!window.confirm('Подтвердить действие с настоящим заказом?'))return;
-     button.disabled=true;feedback.textContent='Сохраняем…';
+     if(!window.confirm("Підтвердити дію зі справжнім замовленням?"))return;
+     button.disabled=true;feedback.textContent="Зберігаємо…";
      try{
        const {error}=await db.rpc('set_order_status',{p_order_id:o.id,p_new_status:newStatus,p_note:''});
        if(error)throw error;
        feedback.className='ok';feedback.textContent='Готово';await load();
-     }catch(e){feedback.className='error';feedback.textContent=e?.message||String(e)}
+     }catch(e){feedback.className='error';feedback.textContent=ukError(e)||String(e)}
      finally{button.disabled=false}
    });
    card.append(button,feedback);
- }else card.append(node('p','Действия доступны после назначения заказа диспетчером.','muted'));
+ }else card.append(node('p',"Дії доступні після призначення замовлення диспетчером.",'muted'));
  return card;
 }
 async function load(){
@@ -157,17 +159,17 @@ async function load(){
  loading=true;
  $('refresh').disabled=true;
  const notice=$('notice'),jobs=$('jobs'),stats=$('stats');
- notice.className='muted';notice.textContent='Проверяем назначения…';
+ notice.className='muted';notice.textContent="Перевіряємо призначення…";
  try{
   const {data:auth,error:authError}=await db.auth.getUser();
   if(authError)throw authError;
   const user=auth?.user;
   if(!user){
-    $('access').textContent='Нужен вход';
+    $('access').textContent="Потрібен вхід";
     $('courierShift').hidden=true;
     knownDemoAssignments=null;
     jobs.replaceChildren();stats.replaceChildren();
-    notice.textContent='Войди в свой аккаунт на странице покупателя, затем вернись сюда.';
+    notice.textContent="Увійди у свій акаунт на сторінці покупця, потім повернись сюди.";
     return;
   }
   const {data:profile,error:profileError}=await db.from('profiles')
@@ -175,7 +177,7 @@ async function load(){
   if(profileError)throw profileError;
   const isCourier=profile?.role==='courier';
   $('courierShift').hidden=!isCourier;
-  $('access').textContent=isCourier?'Курьер':'Тестовое курьерское задание';
+  $('access').textContent=isCourier?"Кур’єр":"Тестове кур’єрське завдання";
 
   // Assignments are scoped to this account by RLS, even if an order belongs to another buyer.
   const {data:demoAssignments,error:demoError}=await db.from('demo_courier_assignments')
@@ -197,7 +199,7 @@ async function load(){
     const arrivals=demoOrders.filter(o=>current.has(o.id)&&!knownDemoAssignments.has(o.id));
     if(arrivals.length){
       const alert=$('arrivalAlert');alert.hidden=false;
-      alert.textContent='🔔 Новое тестовое назначение: заказ '+arrivals[0].id.slice(0,8)+' · '+money(arrivals[0].total);
+      alert.textContent="🔔 Нове тестове призначення: замовлення "+arrivals[0].id.slice(0,8)+' · '+money(arrivals[0].total);
     }
   }
   knownDemoAssignments=current;
@@ -209,8 +211,8 @@ async function load(){
     if(shiftError)throw shiftError;
     shiftActive=Boolean(shifts?.length);
     $('shiftStatus').className=shiftActive?'ok':'muted';
-    $('shiftStatus').textContent=shiftActive?'🟢 Смена открыта':'⚪ Смена закрыта';
-    $('shiftButton').textContent=shiftActive?'Завершить смену':'Начать смену';
+    $('shiftStatus').textContent=shiftActive?"🟢 Зміну відкрито":"⚪ Зміну закрито";
+    $('shiftButton').textContent=shiftActive?"Завершити зміну":"Почати зміну";
     $('shiftButton').disabled=false;
     const {data:assignments,error:assignmentError}=await db.from('courier_assignments')
       .select('order_id').eq('courier_id',user.id).is('released_at',null).limit(50);
@@ -225,18 +227,18 @@ async function load(){
     }
   }
   stats.replaceChildren(
-    metric('Демо назначений',demoOrders.length),
-    metric('Ждут курьера',demoOrders.filter(o=>['assigned','picked_up'].includes(o.demo_status)).length),
-    metric('Завершены (тест)',demoOrders.filter(o=>o.demo_status==='delivered').length)
+    metric("Демо призначень",demoOrders.length),
+    metric("Чекають на кур’єра",demoOrders.filter(o=>['assigned','picked_up'].includes(o.demo_status)).length),
+    metric("Завершені (тест)",demoOrders.filter(o=>o.demo_status==='delivered').length)
   );
   jobs.replaceChildren();
   for(const o of demoOrders)jobs.append(renderDemo(o));
   for(const o of realOrders)jobs.append(renderReal(o));
-  if(!demoOrders.length&&!realOrders.length)jobs.append(node('p','Пока назначенных тебе заказов нет. Диспетчер должен назначить тебя на тестовый заказ.','muted'));
+  if(!demoOrders.length&&!realOrders.length)jobs.append(node('p',"Поки призначених тобі замовлень немає. Диспетчер має призначити тебе на тестове замовлення.",'muted'));
   lastSync=Date.now();
-  notice.textContent='● Автообновление · '+new Date(lastSync).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  notice.textContent="● Автооновлення · "+new Date(lastSync).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
  }catch(e){
-  notice.className='error';notice.textContent='Ошибка загрузки: '+(e?.message||String(e));
+  notice.className='error';notice.textContent="Помилка завантаження: "+(ukError(e)||String(e));
  }finally{
   loading=false;$('refresh').disabled=false;
  }

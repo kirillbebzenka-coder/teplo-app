@@ -1,3 +1,4 @@
+import {ukError} from './uk-system-text.js?v=99';
 /* TEPLO opt-in Web Push. Never asks for permission automatically. */
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const db=createClient('https://bgtegxdekqsajttkhhrj.supabase.co','sb_publishable_aSOKkJ_F47sGj9e8v8uJ3g_24rlQ8XG');
@@ -5,7 +6,7 @@ const endpoint='https://bgtegxdekqsajttkhhrj.supabase.co/functions/v1/teplo-push
 const root=document.createElement('section');
 root.id='pushSettings';
 root.className='push-settings';
-root.innerHTML='<div class="row"><strong>Уведомления на телефон</strong><span class="pill" id="pushStatus">Не подключено</span></div><p class="muted">Новые заказы и назначения, даже когда TEPLO закрыт. Разрешение даётся один раз для этого телефона.</p><div class="push-actions"><button id="pushEnable" type="button">Подключить телефон</button><button id="pushTest" type="button" class="secondary" hidden>Проверить</button><button id="pushResync" type="button" class="secondary" hidden>Переподключить</button><button id="pushDisable" type="button" class="secondary" hidden>Отключить</button></div><p id="pushFeedback" class="muted" role="status"></p>';
+root.innerHTML="<div class=\"row\"><strong>Сповіщення на телефон</strong><span class=\"pill\" id=\"pushStatus\">Не підключено</span></div><p class=\"muted\">Нові замовлення та призначення, навіть коли TEPLO закритий. Дозвіл надається один раз для цього телефона.</p><div class=\"push-actions\"><button id=\"pushEnable\" type=\"button\">Підключити телефон</button><button id=\"pushTest\" type=\"button\" class=\"secondary\" hidden>Перевірити</button><button id=\"pushResync\" type=\"button\" class=\"secondary\" hidden>Перепідключити</button><button id=\"pushDisable\" type=\"button\" class=\"secondary\" hidden>Відключити</button></div><p id=\"pushFeedback\" class=\"muted\" role=\"status\"></p>";
 const css=document.createElement('style');
 css.textContent='#pushSettings{margin:12px 0;background:#101118;border:1px solid #403447;border-radius:16px;padding:14px}#pushSettings strong{font-size:16px}#pushSettings .push-actions{display:flex;gap:8px;flex-wrap:wrap}#pushSettings .push-actions button{flex:1 1 125px;min-height:48px}#pushSettings .muted{margin:9px 0;font-size:13px}';
 document.head.append(css);
@@ -20,9 +21,9 @@ function state(text,connected=false){$('pushStatus').textContent=text;$('pushEna
 function info(text){$('pushFeedback').textContent=text}
 async function auth(){
  const {data:{user},error:userError}=await db.auth.getUser();
- if(userError||!user)throw new Error('Сначала войди в рабочий аккаунт TEPLO');
+ if(userError||!user)throw new Error("Спочатку увійди в робочий акаунт TEPLO");
  const {data:{session},error}=await db.auth.getSession();
- if(error||!session?.access_token)throw new Error('Сессия закончилась, войди ещё раз');
+ if(error||!session?.access_token)throw new Error("Сесію закінчено, увійди ще раз");
  return session.access_token;
 }
 async function invoke(path,token,body){
@@ -30,16 +31,16 @@ async function invoke(path,token,body){
   headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},
   ...(body?{body:JSON.stringify(body)}:{})});
  const data=await response.json().catch(()=>({}));
- if(!response.ok)throw new Error(data.error||'Сервер push недоступен');
+ if(!response.ok)throw new Error(data.error||"Сервер сповіщень недоступний");
  return data;
 }
 async function registration(){
- if(!worker)worker=await navigator.serviceWorker.register('./teplo-sw.js?v=55',{scope:'./',updateViaCache:'none'});
+ if(!worker)worker=await navigator.serviceWorker.register('./teplo-sw.js?v=99',{scope:'./',updateViaCache:'none'});
  return worker;
 }
 async function status(){
- if(!available()){state('Не поддерживается');info('Открой сайт в Chrome на Android или установи веб-приложение на экран iPhone.');$('pushEnable').disabled=true;return}
- if(Notification.permission==='denied'){state('Запрещено');info('Разреши уведомления для этого сайта в настройках браузера.');$('pushEnable').disabled=true;return}
+ if(!available()){state("Не підтримується");info("Відкрий сайт у Chrome на Android або встанови вебзастосунок на екран iPhone.");$('pushEnable').disabled=true;return}
+ if(Notification.permission==='denied'){state("Заборонено");info("Дозволь сповіщення для цього сайту в налаштуваннях браузера.");$('pushEnable').disabled=true;return}
  try{
   const reg=await registration();
   const subscription=await reg.pushManager.getSubscription();
@@ -48,21 +49,21 @@ async function status(){
     await auth();
     const {error}=await db.rpc('teplo_push_save_subscription',{p_subscription:subscription.toJSON()});
     if(error)throw error;
-    state('Нужна проверка',true);info('Телефон зарегистрирован в TEPLO. Проверь тестовым уведомлением, затем создай заявку из ресторана.');
+    state("Потрібна перевірка",true);info("Телефон зареєстровано в TEPLO. Перевір тестовим сповіщенням, потім створи заявку з ресторану.");
    }catch(e){
-    state('Требуется вход');info('Не удалось привязать подписку: '+(e?.message||String(e)));
+    state("Потрібен вхід");info("Не вдалося прив’язати підписку: "+(ukError(e)||String(e)));
    }
   }
-  else {state('Не подключено');info('Нажми «Подключить телефон», затем разреши уведомления Chrome. Без подписки сервер не может доставить push.');}
- }catch(e){state('Ошибка');info(e?.message||String(e))}
+  else {state("Не підключено");info("Натисни «Підключити телефон», потім дозволь сповіщення Chrome. Без підписки сервер не може доставити сповіщення.");}
+ }catch(e){state("Помилка");info(ukError(e)||String(e))}
 }
 $('pushEnable').onclick=async()=>{
- if(pending)return;pending=true;$('pushEnable').disabled=true;info('Подключаем уведомления…');
+ if(pending)return;pending=true;$('pushEnable').disabled=true;info("Підключаємо сповіщення…");
  try{
-  if(!available())throw new Error('Браузер не поддерживает фоновый push');
+  if(!available())throw new Error("Браузер не підтримує фонові сповіщення");
   // MUST occur in a user-initiated click.
   const permission=await Notification.requestPermission();
-  if(permission!=='granted')throw new Error('Уведомления не разрешены в браузере');
+  if(permission!=='granted')throw new Error("Сповіщення не дозволені в браузері");
   const token=await auth();
   const {publicKey}=await invoke('/config',token);
   const b64=publicKey.replace(/-/g,'+').replace(/_/g,'/');
@@ -73,20 +74,20 @@ $('pushEnable').onclick=async()=>{
   const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
   const {error}=await db.rpc('teplo_push_save_subscription',{p_subscription:sub.toJSON()});
   if(error)throw error;
-  state('Нужна проверка',true);info('Телефон подключён. Нажми «Проверить», затем отправь тестовый заказ магазина.');
- }catch(e){info('Не удалось включить: '+(e?.message||String(e)))}
+  state("Потрібна перевірка",true);info("Телефон підключено. Натисни «Перевірити», потім надішли тестове замовлення магазину.");
+ }catch(e){info("Не вдалося ввімкнути: "+(ukError(e)||String(e)))}
  finally{pending=false;$('pushEnable').disabled=false}
 };
 $('pushTest').onclick=async()=>{
  if(pending)return;pending=true;$('pushTest').disabled=true;
- try{const token=await auth();const result=await invoke('/test',token,{});info(result.sent?'Сервер передал тестовый push в службу уведомлений телефона. Если он не отображается, проверь разрешения Chrome и уведомления Android.':(result.failures?.['410']||result.failures?.['404']?'Подписка устарела. Нажми «Переподключить», затем «Проверить».':'Push не отправлен: нет действующих устройств или служба недоступна. Нажми «Переподключить».'))}
- catch(e){info('Ошибка теста: '+(e?.message||String(e)))}
+ try{const token=await auth();const result=await invoke('/test',token,{});info(result.sent?"Сервер передав тестове сповіщення в службу сповіщень телефона. Якщо воно не відображається, перевір дозволи Chrome та сповіщення Android.":(result.failures?.['410']||result.failures?.['404']?"Підписка застаріла. Натисни «Перепідключити», потім «Перевірити».":"Сповіщення не надіслано: немає чинних пристроїв або служба недоступна. Натисни «Перепідключити»."))}
+ catch(e){info("Помилка тесту: "+(ukError(e)||String(e)))}
  finally{pending=false;$('pushTest').disabled=false}
 };
 $('pushResync').onclick=async()=>{
- if(pending)return;pending=true;$('pushResync').disabled=true;info('Обновляем подписку…');
+ if(pending)return;pending=true;$('pushResync').disabled=true;info("Оновлюємо підписку…");
  try{
-  if(Notification.permission!=='granted')throw new Error('Включи уведомления в настройках Chrome');
+  if(Notification.permission!=='granted')throw new Error("Увімкни сповіщення в налаштуваннях Chrome");
   const token=await auth(),{publicKey}=await invoke('/config',token);
   const reg=await registration();
   const existing=await reg.pushManager.getSubscription();
@@ -100,8 +101,8 @@ $('pushResync').onclick=async()=>{
   const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
   const {error}=await db.rpc('teplo_push_save_subscription',{p_subscription:sub.toJSON()});
   if(error)throw error;
-  state('Нужна проверка',true);info('Подписка обновлена. Нажми «Проверить».');
- }catch(e){info('Не удалось переподключить: '+(e?.message||String(e)))}
+  state("Потрібна перевірка",true);info("Підписку оновлено. Натисни «Перевірити».");
+ }catch(e){info("Не вдалося перепідключити: "+(ukError(e)||String(e)))}
  finally{pending=false;$('pushResync').disabled=false}
 };
 $('pushDisable').onclick=async()=>{
@@ -113,8 +114,8 @@ $('pushDisable').onclick=async()=>{
    if(error)throw error;
    await sub.unsubscribe();
   }
-  state('Выключено');info('Подписка этого телефона отключена.');
- }catch(e){info('Не удалось отключить: '+(e?.message||String(e)))}
+  state("Вимкнено");info("Підписку цього телефона відключено.");
+ }catch(e){info("Не вдалося відключити: "+(ukError(e)||String(e)))}
  finally{pending=false;$('pushDisable').disabled=false}
 };
 void status();

@@ -1,5 +1,5 @@
 /* Order totals are snapshots, not proof of payment or courier settlement. */
-import {money} from './courier-model.js?v=68';
+import {money} from './courier-model.js?v=99';
 export async function loadJobOrderFinances(db,jobs=[]){
  const ids=[...new Set(jobs.map(job=>job.id))],rows=new Map();
  for(let start=0;start<ids.length;start+=200){
@@ -11,20 +11,20 @@ export async function loadJobOrderFinances(db,jobs=[]){
  return rows;
 }
 export function appendOrderFinances(root,job){
- const box=document.createElement('section');box.className='order-finances';box.setAttribute('aria-label','Суммы заказа');
+ const box=document.createElement('section');box.className='order-finances';box.setAttribute('aria-label',"Суми замовлення");
  const add=(text,cls='')=>{const line=document.createElement('p');line.textContent=text;if(cls)line.className=cls;box.append(line);};
  const order=job.order_finances;
  if(order){
-  add('Товары: '+money(order.subtotal));
-  add('Стоимость доставки: '+money(order.delivery_fee));
-  add('Итого по заказу: '+money(order.total),'place-title');
-  const method={cash_on_delivery:'Наличными при получении',card_on_delivery:'Картой при получении',online:'Онлайн'}[order.payment_method]||'Уточнить у диспетчера';
-  add('Способ оплаты: '+method,'muted');
-  add(order.is_test?'Тестовый заказ — без реальных расчётов.':'Факт оплаты и взаиморасчёты здесь не подтверждены.','muted');
+  add("Товари: "+money(order.subtotal));
+  add("Вартість доставки: "+money(order.delivery_fee));
+  add("Разом за замовленням: "+money(order.total),'place-title');
+  const method={cash_on_delivery:"Готівкою при отриманні",card_on_delivery:"Карткою при отриманні",online:'Онлайн'}[order.payment_method]||"Уточнити в диспетчера";
+  add("Спосіб оплати: "+method,'muted');
+  add(order.is_test?"Тестове замовлення — без реальних розрахунків.":"Факт оплати та взаєморозрахунки тут не підтверджені.",'muted');
  }else{
-  add('Стоимость доставки: '+money(job.delivery_fee_uah));
-  add('Сумма товаров и итог заказа не получены. Уточни у диспетчера.','muted');
+  add("Вартість доставки: "+money(job.delivery_fee_uah));
+  add("Суму товарів і підсумок замовлення не отримано. Уточни в диспетчера.",'muted');
  }
- add('Твой доход: '+money(job.courier_reward_uah),'reward');
+ add("Твій дохід: "+money(job.courier_reward_uah),'reward');
  root.append(box);return box;
 }

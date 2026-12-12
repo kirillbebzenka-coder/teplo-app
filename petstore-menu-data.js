@@ -4,23 +4,23 @@ export const PETSTORE_LOGO='assets/petstore-v95/logo.webp';
 export const petstoreMenu=[
   {
     "id": "cat-dry",
-    "name": "Сухой корм для кошек",
-    "category": "Кошки",
+    "name": "Сухий корм для котів",
+    "category": "Коти",
     "price": null,
     "image": "assets/petstore-v95/cat-dry.webp",
     "lightImage": "assets/petstore-v95/cat-dry.webp"
   },
   {
     "id": "cat-wet",
-    "name": "Влажный корм для кошек",
-    "category": "Кошки",
+    "name": "Вологий корм для котів",
+    "category": "Коти",
     "price": null,
     "image": "assets/petstore-v95/cat-wet.webp",
     "lightImage": "assets/petstore-v95/cat-wet.webp"
   },
   {
     "id": "dog-dry",
-    "name": "Сухой корм для собак",
+    "name": "Сухий корм для собак",
     "category": "Собаки",
     "price": null,
     "image": "assets/petstore-v95/dog-dry.webp",
@@ -28,7 +28,7 @@ export const petstoreMenu=[
   },
   {
     "id": "dog-wet",
-    "name": "Влажный корм для собак",
+    "name": "Вологий корм для собак",
     "category": "Собаки",
     "price": null,
     "image": "assets/petstore-v95/dog-wet.webp",
@@ -36,7 +36,7 @@ export const petstoreMenu=[
   },
   {
     "id": "dog-treats",
-    "name": "Лакомства для собак",
+    "name": "Ласощі для собак",
     "category": "Собаки",
     "price": null,
     "image": "assets/petstore-v95/dog-treats.webp",
@@ -44,80 +44,80 @@ export const petstoreMenu=[
   },
   {
     "id": "cat-litter",
-    "name": "Наполнитель для кошачьего туалета",
-    "category": "Кошки",
+    "name": "Наповнювач для котячого туалету",
+    "category": "Коти",
     "price": null,
     "image": "assets/petstore-v95/cat-litter.webp",
     "lightImage": "assets/petstore-v95/cat-litter.webp"
   },
   {
     "id": "cat-tray",
-    "name": "Лоток для кошек",
-    "category": "Кошки",
+    "name": "Лоток для котів",
+    "category": "Коти",
     "price": null,
     "image": "assets/petstore-v95/cat-tray.webp",
     "lightImage": "assets/petstore-v95/cat-tray.webp"
   },
   {
     "id": "litter-scoop",
-    "name": "Совок для наполнителя",
-    "category": "Кошки",
+    "name": "Совок для наповнювача",
+    "category": "Коти",
     "price": null,
     "image": "assets/petstore-v95/litter-scoop.webp",
     "lightImage": "assets/petstore-v95/litter-scoop.webp"
   },
   {
     "id": "scratcher",
-    "name": "Когтеточка",
-    "category": "Кошки",
+    "name": "Кігтеточка",
+    "category": "Коти",
     "price": null,
     "image": "assets/petstore-v95/scratcher.webp",
     "lightImage": "assets/petstore-v95/scratcher.webp"
   },
   {
     "id": "cat-toy",
-    "name": "Игрушка для кошек",
-    "category": "Игрушки",
+    "name": "Іграшка для котів",
+    "category": "Іграшки",
     "price": null,
     "image": "assets/petstore-v95/cat-toy.webp",
     "lightImage": "assets/petstore-v95/cat-toy.webp"
   },
   {
     "id": "dog-toy",
-    "name": "Игрушка для собак",
-    "category": "Игрушки",
+    "name": "Іграшка для собак",
+    "category": "Іграшки",
     "price": null,
     "image": "assets/petstore-v95/dog-toy.webp",
     "lightImage": "assets/petstore-v95/dog-toy.webp"
   },
   {
     "id": "leash",
-    "name": "Поводок",
-    "category": "Прогулка",
+    "name": "Повідець",
+    "category": "Прогулянка",
     "price": null,
     "image": "assets/petstore-v95/leash.webp",
     "lightImage": "assets/petstore-v95/leash.webp"
   },
   {
     "id": "collar",
-    "name": "Ошейник",
-    "category": "Прогулка",
+    "name": "Нашийник",
+    "category": "Прогулянка",
     "price": null,
     "image": "assets/petstore-v95/collar.webp",
     "lightImage": "assets/petstore-v95/collar.webp"
   },
   {
     "id": "poop-bags",
-    "name": "Пакеты для уборки за собакой",
-    "category": "Прогулка",
+    "name": "Пакети для прибирання за собакою",
+    "category": "Прогулянка",
     "price": null,
     "image": "assets/petstore-v95/poop-bags.webp",
     "lightImage": "assets/petstore-v95/poop-bags.webp"
   },
   {
     "id": "bowl",
-    "name": "Миска для корма и воды",
-    "category": "Аксессуары",
+    "name": "Миска для корму та води",
+    "category": "Аксесуари",
     "price": null,
     "image": "assets/petstore-v95/bowl.webp",
     "lightImage": "assets/petstore-v95/bowl.webp"
@@ -125,39 +125,39 @@ export const petstoreMenu=[
   {
     "id": "bed",
     "name": "Лежанка",
-    "category": "Аксессуары",
+    "category": "Аксесуари",
     "price": null,
     "image": "assets/petstore-v95/bed.webp",
     "lightImage": "assets/petstore-v95/bed.webp"
   },
   {
     "id": "carrier",
-    "name": "Переноска для животных",
-    "category": "Аксессуары",
+    "name": "Переноска для тварин",
+    "category": "Аксесуари",
     "price": null,
     "image": "assets/petstore-v95/carrier.webp",
     "lightImage": "assets/petstore-v95/carrier.webp"
   },
   {
     "id": "bird-food",
-    "name": "Корм для попугаев",
-    "category": "Маленькие питомцы",
+    "name": "Корм для папуг",
+    "category": "Маленькі улюбленці",
     "price": null,
     "image": "assets/petstore-v95/bird-food.webp",
     "lightImage": "assets/petstore-v95/bird-food.webp"
   },
   {
     "id": "hamster-food",
-    "name": "Корм для хомяков",
-    "category": "Маленькие питомцы",
+    "name": "Корм для хом’яків",
+    "category": "Маленькі улюбленці",
     "price": null,
     "image": "assets/petstore-v95/hamster-food.webp",
     "lightImage": "assets/petstore-v95/hamster-food.webp"
   },
   {
     "id": "bedding",
-    "name": "Подстилка для мелких животных",
-    "category": "Маленькие питомцы",
+    "name": "Підстилка для дрібних тварин",
+    "category": "Маленькі улюбленці",
     "price": null,
     "image": "assets/petstore-v95/bedding.webp",
     "lightImage": "assets/petstore-v95/bedding.webp"

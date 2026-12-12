@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050507"><meta name="color-scheme" content="dark">
-<title>TEPLO · Вход для курьеров</title><link rel="stylesheet" href="./theme.css?v=25">
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050507"><meta name="color-scheme" content="dark">
+<title>TEPLO · Вхід для кур’єрів</title><link rel="stylesheet" href="./theme.css?v=99">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{background:#050507;color:#f4f2f8;margin:0;min-width:300px;font:15px/1.55 system-ui,-apple-system,Arial,sans-serif}
@@ -32,51 +32,52 @@ a.action{display:flex;justify-content:center;align-items:center;min-height:53px;
 [hidden]{display:none!important}
 nav{position:fixed;bottom:0;left:0;right:0;padding:11px 16px calc(11px + env(safe-area-inset-bottom));background:#08070d;border-top:1px solid #43324c;display:flex;gap:8px;justify-content:center}
 nav a{flex:1;max-width:300px;text-align:center;border-radius:12px;padding:11px 6px;text-decoration:none;background:#241a2b;color:#eac9e5;font-weight:800;font-size:13px}
-</style><link rel="stylesheet" href="./neon.css?v=26"><link rel="stylesheet" href="./pilot-touch.css?v=29">
-<script src="./pilot-touch.js?v=29" defer></script><script src="./pilot-connectivity.js?v=58" defer></script></head>
+</style><link rel="stylesheet" href="./neon.css?v=99"><link rel="stylesheet" href="./pilot-touch.css?v=99">
+<script src="./pilot-touch.js?v=99" defer></script><script src="./pilot-connectivity.js?v=99" defer></script></head>
 <body><main>
-<header><div class="logo">TEPLO<small>COURIER TEAM</small></div><span class="pill">🧪 Тестовый доступ</span></header>
-<h1>Твой вход в команду TEPLO</h1>
-<p class="sub">Для первого входа подтверди электронную почту по письму TEPLO. Затем администратор назначит роль курьера.</p>
+<header><div class="logo">TEPLO<small>COURIER TEAM</small></div><span class="pill">🧪 Тестовий доступ</span></header>
+<h1>Твій вхід до команди TEPLO</h1>
+<p class="sub">Для першого входу підтвердь електронну пошту в листі TEPLO. Потім адміністратор призначить роль кур’єра.</p>
 <section id="authBox">
-<h2>Аккаунт курьера</h2>
+<h2>Акаунт кур’єра</h2>
 <form id="loginForm">
-<label for="email">Электронная почта</label><input type="email" id="email" required maxlength="254" autocomplete="email" placeholder="your@email.com">
-<label for="password">Пароль</label><input type="password" id="password" required minlength="6" autocomplete="current-password" placeholder="Минимум 6 символов">
-<button class="primary" id="login" type="submit">Войти</button>
+<label for="email">Електронна пошта</label><input type="email" id="email" required maxlength="254" autocomplete="email" placeholder="your@email.com">
+<label for="password">Пароль</label><input type="password" id="password" required minlength="6" autocomplete="current-password" placeholder="Щонайменше 6 символів">
+<button class="primary" id="login" type="submit">Увійти</button>
 </form>
 <div class="row" style="margin-top:10px">
-<button class="secondary" id="signup" type="button">Создать аккаунт</button>
-<button class="secondary" id="resend" type="button">Повторить письмо</button>
+<button class="secondary" id="signup" type="button">Створити акаунт</button>
+<button class="secondary" id="resend" type="button">Повторити лист</button>
 </div>
-<p id="authMessage" class="mini" role="status" aria-live="polite">Если аккаунт уже создан, не регистрируйся снова. Открой письмо подтверждения в почте и только потом нажимай «Войти». Пароль администратору не отправляй.</p>
+<p id="authMessage" class="mini" role="status" aria-live="polite">Якщо акаунт уже створено, не реєструйся знову. Відкрий лист підтвердження в пошті й лише потім натискай «Увійти». Пароль адміністратору не надсилай.</p>
 </section>
 <section id="accountBox" hidden>
-<h2>Мой статус</h2><p id="accountEmail" class="mini"></p>
+<h2>Мій статус</h2><p id="accountEmail" class="mini"></p>
 <p id="accountRole" role="status" aria-live="polite"></p>
 <div id="nameArea" hidden>
-  <label for="courierName">Как тебя видит диспетчер</label>
-  <div class="row"><input id="courierName" maxlength="80" placeholder="Имя курьера" autocomplete="name"><button type="button" class="secondary" id="saveName">Сохранить имя</button></div>
-  <p id="nameMessage" role="status" aria-live="polite" class="mini">Можно указать имя без фамилии. Пока имя не задано, будет показан email.</p>
+  <label for="courierName">Як тебе бачить диспетчер</label>
+  <div class="row"><input id="courierName" maxlength="80" placeholder="Ім’я кур’єра" autocomplete="name"><button type="button" class="secondary" id="saveName">Зберегти ім’я</button></div>
+  <p id="nameMessage" role="status" aria-live="polite" class="mini">Можна вказати ім’я без прізвища. Поки ім’я не задане, буде показано email.</p>
 </div>
-<div id="readyBox" hidden><a class="action" href="pilot-courier.html?v=68">🛵 Перейти в рабочий кабинет</a><p class="mini">Открой смену, чтобы диспетчер мог назначить тебе тестовую заявку.</p></div>
+<div id="readyBox" hidden><a class="action" href="pilot-courier.html?v=99">🛵 Перейти в робочий кабінет</a><p class="mini">Відкрий зміну, щоб диспетчер міг призначити тобі тестову заявку.</p></div>
 <div id="pendingBox" hidden>
-<p>Аккаунт готов. Теперь администратор TEPLO должен назначить ему роль <strong>«Курьер»</strong> в управлении командой.</p>
-<button id="copyEmail" class="secondary" type="button">Скопировать мой email</button>
-<p class="mini">После назначения роли нажми «Проверить права».</p></div>
-<div class="row" style="margin-top:14px"><button type="button" class="secondary" id="check">↻ Проверить права</button><button type="button" class="secondary" id="signout">Выйти</button></div>
+<p>Акаунт готовий. Тепер адміністратор TEPLO має призначити йому роль <strong>«Кур’єр»</strong> у керуванні командою.</p>
+<button id="copyEmail" class="secondary" type="button">Скопіювати мій email</button>
+<p class="mini">Після призначення ролі натисни «Перевірити права».</p></div>
+<div class="row" style="margin-top:14px"><button type="button" class="secondary" id="check">↻ Перевірити права</button><button type="button" class="secondary" id="signout">Вийти</button></div>
 </section>
-<section><h2>Как начать работать</h2>
+<section><h2>Як почати працювати</h2>
 <ol class="steps">
-<li>Создай отдельный аккаунт на своём телефоне и подтверди почту.</li>
-<li>Передай администратору только свой email. Пароль не передавай.</li>
-<li>После назначения роли открой смену в личном кабинете курьера.</li>
-<li>Диспетчер назначит тестовую заявку. Ты увидишь адрес забора и адрес доставки.</li>
+<li>Створи окремий акаунт на своєму телефоні та підтвердь пошту.</li>
+<li>Передай адміністратору лише свій email. Пароль не передавай.</li>
+<li>Після призначення ролі відкрий зміну в особистому кабінеті кур’єра.</li>
+<li>Диспетчер призначить тестову заявку. Ти побачиш адресу отримання та адресу доставки.</li>
 </ol>
-<p class="mini">Это учебная симуляция: никаких реальных поездок, контактов клиентов или оплаты.</p></section>
+<p class="mini">Це навчальна симуляція: жодних реальних поїздок, контактів клієнтів або оплати.</p></section>
 </main>
-<nav aria-label="Рабочие страницы"><a href="pilot-courier.html?v=68">🛵 Мой рабочий кабинет</a></nav>
-<script type="module">
+<nav aria-label="Робочі сторінки"><a href="pilot-courier.html?v=99">🛵 Мій робочий кабінет</a></nav>
+<script type="module">import {ukError} from './uk-system-text.js?v=99';
+
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const db=createClient('https://bgtegxdekqsajttkhhrj.supabase.co','sb_publishable_aSOKkJ_F47sGj9e8v8uJ3g_24rlQ8XG');
 const $=id=>document.getElementById(id);
@@ -89,18 +90,18 @@ function emailCooldown(kind,email){
  localStorage.setItem(key,String(Date.now()));return 0;
 }
 function readableError(err){
- const text=String(err?.message||err||'Неизвестная ошибка'),code=String(err?.code||'');
+ const text=String(err?.message||err||"Невідома помилка"),code=String(err?.code||'');
  if(code==='email_not_confirmed'||/email not confirmed/i.test(text))
-  return 'Почта ещё не подтверждена. Открой письмо TEPLO в Gmail (проверь «Спам») и перейди по ссылке, затем вернись сюда и нажми «Войти».';
+  return "Пошту ще не підтверджено. Відкрий лист TEPLO у Gmail (перевір «Спам») і перейди за посиланням, потім повернись сюди й натисни «Увійти».";
  if(code==='over_email_send_rate_limit'||/email rate limit|429/i.test(text))
-  return 'В TEPLO исчерпан общий лимит отправки писем подтверждения. Это проблема почтового сервиса, а не твоего телефона. Администратор настраивает отправку писем; не повторяй регистрацию.';
+  return "У TEPLO вичерпано спільний ліміт надсилання листів підтвердження. Це проблема поштового сервісу, а не твого телефона. Адміністратор налаштовує надсилання листів; не повторюй реєстрацію.";
  if(code==='over_request_rate_limit'||/for security purposes|only request this after|rate limit|too many requests/i.test(text))
-  return 'Слишком частые запросы. Проверь уже отправленное письмо в почте. Подожди перед повтором.';
+  return "Забагато запитів. Перевір уже надісланий лист у пошті. Зачекай перед повтором.";
  if(code==='invalid_credentials'||/invalid login credentials/i.test(text))
-  return 'Неправильная почта или пароль. Если только зарегистрировался, сначала подтверди почту.';
+  return "Неправильна пошта або пароль. Якщо щойно зареєструвався, спочатку підтвердь пошту.";
  if(/failed to fetch|network|fetch error/i.test(text))
-  return 'Нет соединения с сервером. Проверь интернет и открой страницу через Safari или Chrome, а не встроенный браузер Telegram.';
- return text;
+  return "Немає з’єднання із сервером. Перевір інтернет і відкрий сторінку через Safari або Chrome, а не вбудований браузер Telegram.";
+ return ukError(err);
 }
 function message(msg,kind=''){const e=$('authMessage');e.className=kind||'mini';e.textContent=msg}
 function notify(msg,kind='info'){window.TEPLOTouch?.notify?.(msg,kind)}
@@ -134,43 +135,43 @@ async function current(){
   $('nameArea').hidden=!isCourier;
   if(isCourier)$('courierName').value=profile.full_name||'';
   $('accountRole').className=isCourier||isAdmin?'success':'sub';
-  $('accountRole').textContent=isCourier?'✅ Роль «Курьер» подключена. Можно начинать тестовую смену.':isAdmin?'✅ Администратор: доступен тестовый режим курьера.':'⏳ Ожидает назначения роли «Курьер».';
+  $('accountRole').textContent=isCourier?"✅ Роль «Кур’єр» підключена. Можна починати тестову зміну.":isAdmin?"✅ Адміністратор: доступний тестовий режим кур’єра.":"⏳ Очікує на призначення ролі «Кур’єр».";
   window.dispatchEvent(new Event('teplo:sync-ok'));
  }catch(e){
   window.dispatchEvent(new Event('teplo:sync-error'));
-  message('Не удалось проверить аккаунт: '+readableError(e),'error');
+  message("Не вдалося перевірити акаунт: "+readableError(e),'error');
  }finally{checking=false}
 }
 async function auth(kind){
  if(working)return;
  const email=$('email').value.trim(),password=$('password').value;
  if(!email){message('Введи email.','error');return}
- if(kind!=='resend'&&password.length<6){message('Пароль должен содержать минимум 6 символов.','error');return}
+ if(kind!=='resend'&&password.length<6){message("Пароль має містити щонайменше 6 символів.",'error');return}
  if(kind==='signup'||kind==='resend'){
   const wait=emailCooldown(kind,email);
-  if(wait){message('Подожди '+wait+' сек. перед повторным запросом. Проверь ранее отправленное письмо.','error');return}
+  if(wait){message("Зачекай "+wait+" с перед повторним запитом. Перевір раніше надісланий лист.",'error');return}
  }
  setBusy(true);
- message(kind==='signup'?'Создаём аккаунт…':kind==='login'?'Проверяем данные…':'Отправляем письмо…');
+ message(kind==='signup'?"Створюємо акаунт…":kind==='login'?"Перевіряємо дані…":"Надсилаємо лист…");
  const btn=$(kind==='signup'?'signup':kind==='resend'?'resend':'login');
- window.TEPLOTouch?.busy?.(btn,true,kind==='signup'?'Регистрация…':kind==='resend'?'Отправляем…':'Входим…');
+ window.TEPLOTouch?.busy?.(btn,true,kind==='signup'?"Реєстрація…":kind==='resend'?"Надсилаємо…":"Входимо…");
  try{
   if(kind==='signup'){
    const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:REDIRECT}});
    if(error)throw error;
-   message(data?.session?'Аккаунт создан, вход выполнен.':'Регистрация принята. Подтверди почту по ссылке из письма, затем вернись и войди. Не создавай аккаунт повторно.','success');
-   notify('Проверь почту для подтверждения','success');
+   message(data?.session?"Акаунт створено, вхід виконано.":"Реєстрацію прийнято. Підтвердь пошту за посиланням із листа, потім повернись та увійди. Не створюй акаунт повторно.",'success');
+   notify("Перевір пошту для підтвердження",'success');
   }else if(kind==='login'){
    const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-   message('Вход выполнен.','success');notify('Добро пожаловать в TEPLO','success');
+   message("Вхід виконано.",'success');notify("Ласкаво просимо до TEPLO",'success');
   }else{
    const {error}=await db.auth.resend({type:'signup',email,options:{emailRedirectTo:REDIRECT}});
    if(error)throw error;
-   message('Если email ожидает подтверждения, письмо отправлено. Проверь входящие и спам.','success');
+   message("Якщо email очікує на підтвердження, лист надіслано. Перевір вхідні та спам.",'success');
   }
   await current();
  }catch(e){
-  message('Ошибка: '+readableError(e),'error');notify('Действие не выполнено','error');
+  message("Помилка: "+readableError(e),'error');notify("Дію не виконано",'error');
  }finally{window.TEPLOTouch?.busy?.(btn,false);setBusy(false)}
 }
 $('loginForm').addEventListener('submit',event=>{event.preventDefault();void auth('login')});
@@ -181,27 +182,27 @@ $('saveName').onclick=async()=>{
  if(!account)return;
  const name=$('courierName').value.trim().replace(/\s+/g,' ');
  const msg=$('nameMessage');const b=$('saveName');
- if(name.length<2||name.length>80){msg.textContent='Укажи имя от 2 до 80 символов.';msg.className='error';return}
- b.disabled=true;msg.className='mini';msg.textContent='Сохраняем имя…';
+ if(name.length<2||name.length>80){msg.textContent="Укажи ім’я від 2 до 80 символів.";msg.className='error';return}
+ b.disabled=true;msg.className='mini';msg.textContent="Зберігаємо ім’я…";
  try{
   const {data,error}=await db.from('profiles').update({full_name:name}).eq('id',account.id).select('full_name').single();
   if(error)throw error;
-  if(data?.full_name!==name)throw new Error('Имя не подтвердилось в базе');
-  msg.textContent='✓ Имя сохранено. Теперь диспетчер увидит его.';msg.className='success';
-  notify('Имя курьера обновлено','success');
- }catch(err){msg.textContent='Не получилось сохранить имя: '+(err?.message||String(err));msg.className='error'}
+  if(data?.full_name!==name)throw new Error("Ім’я не підтвердилося в базі");
+  msg.textContent="✓ Ім’я збережено. Тепер диспетчер побачить його.";msg.className='success';
+  notify("Ім’я кур’єра оновлено",'success');
+ }catch(err){msg.textContent="Не вдалося зберегти ім’я: "+(ukError(err)||String(err));msg.className='error'}
  finally{b.disabled=false}
 };
 $('copyEmail').onclick=async()=>{
  if(!account)return;
- try{await navigator.clipboard.writeText(account.email||'');notify('Email скопирован','success')}
- catch{window.prompt('Скопируй email:',account.email||'')}
+ try{await navigator.clipboard.writeText(account.email||'');notify("Email скопійовано",'success')}
+ catch{window.prompt("Скопіюй email:",account.email||'')}
 };
 $('signout').onclick=async()=>{
- if(!window.confirm('Выйти из аккаунта на этом устройстве?'))return;
+ if(!window.confirm("Вийти з акаунта на цьому пристрої?"))return;
  const b=$('signout');b.disabled=true;
- try{const {error}=await db.auth.signOut();if(error)throw error;account=null;await current();notify('Вы вышли из аккаунта','success')}
- catch(e){notify('Ошибка выхода: '+(e?.message||String(e)),'error')}
+ try{const {error}=await db.auth.signOut();if(error)throw error;account=null;await current();notify("Ви вийшли з акаунта",'success')}
+ catch(e){notify("Помилка виходу: "+(ukError(e)||String(e)),'error')}
  finally{b.disabled=false}
 };
 db.auth.onAuthStateChange(()=>{setTimeout(()=>void current(),0)});
