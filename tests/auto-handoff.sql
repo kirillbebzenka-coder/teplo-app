@@ -1,5 +1,6 @@
 -- Isolated disposable fixture; no updates to existing orders or slots. Nothing commits.
 begin;
+update teplo_private.demo_venue_acceptance set auto_confirm_enabled=false;
 do $$
 declare uid uuid; template_id uuid; oid uuid:=gen_random_uuid(); sid uuid; jid uuid; part record;
 begin
@@ -15,7 +16,12 @@ begin
  set constraints teplo_auto_handoff_after_confirmation immediate;
  if exists(select 1 from public.teplo_pilot_jobs where source_order_id=oid) then raise exception 'Premature handoff';end if;
  set constraints teplo_auto_handoff_after_confirmation deferred;
- update public.teplo_order_venue_tasks set state='confirmed',ready_at=now()+interval '100 years' where order_id=oid;
+ -- Each kitchen acknowledgement has an authenticated actor; only the future
+ -- readiness timestamp is synthetic, to exercise the no-slot path.
+ for part in select shop_id from public.teplo_order_venue_tasks where order_id=oid and state<>'confirmed' loop
+  perform public.teplo_venue_respond(oid,part.shop_id,'confirmed',180,'Ізольоване підтвердження кухні');
+ end loop;
+ update public.teplo_order_venue_tasks set ready_at=now()+interval '100 years' where order_id=oid;
  set constraints teplo_auto_handoff_after_confirmation immediate;
  if not exists(select 1 from public.teplo_auto_dispatch_state where order_id=oid and state='waiting' and job_id is null) then raise exception 'No-slot wait missing';end if;
  set constraints teplo_auto_handoff_after_confirmation deferred;

@@ -1,8 +1,10 @@
 -- Regression: a courier places a personal demo order, without changing their role.
 -- Disposable transaction: no persistent orders, role updates or notifications.
 begin;
+insert into public.teplo_pilot_slots(slot_start,slot_end,capacity,is_open) values(now(),now()+interval '3 hours',30,true);
+update teplo_private.demo_venue_acceptance set auto_confirm_enabled=false;
 do $$
-declare buyer uuid; rider uuid; other_owner uuid; oid uuid; foreign_oid uuid; jid uuid; req uuid:=gen_random_uuid(); items jsonb;
+declare buyer uuid; rider uuid; other_owner uuid; oid uuid; foreign_oid uuid; jid uuid; req uuid:=gen_random_uuid(); items jsonb; shop uuid;
 begin
  select p.id into buyer from public.profiles p join auth.users u on u.id=p.id where p.role='courier' and u.email_confirmed_at is not null order by p.id limit 1;
  select p.id into rider from public.profiles p join auth.users u on u.id=p.id where p.role='courier' and p.id<>buyer and u.email_confirmed_at is not null
@@ -24,10 +26,15 @@ begin
  if (select role from public.profiles where id=buyer)<>'courier' then raise exception 'Buying changed courier role';end if;
  if exists(select 1 from public.orders where id=foreign_oid) then raise exception 'Courier can read unrelated buyer order';end if;
  if exists(select 1 from jsonb_array_elements(public.teplo_buyer_order_progress()) x where x->>'order_id'=foreign_oid::text) then raise exception 'Foreign buyer progress exposed';end if;
- if not exists(select 1 from jsonb_array_elements(public.teplo_buyer_order_progress()) x where x->>'order_id'=oid::text and x->>'state'='new') then raise exception 'Own courier-buyer progress missing';end if;
+ if not exists(select 1 from jsonb_array_elements(public.teplo_buyer_order_progress()) x where x->>'order_id'=oid::text and x->>'kitchen_confirmed'='false') then raise exception 'Own courier-buyer kitchen wait missing';end if;
  if public.place_teplo_demo_zoned_cart(items,'Тест курьера-покупателя','0000000000','Тестовая улица','2','','cash_on_delivery',req,'teplodar')<>oid then raise exception 'Courier-buyer retry duplicated order';end if;
  begin perform public.teplo_dispatch_courier_roster();raise exception 'ASSERT: courier-buyer gained dispatcher access';exception when others then if sqlerrm like 'ASSERT:%' then raise;end if;end;
  reset role;
+ if exists(select 1 from public.teplo_pilot_jobs where source_order_id=oid) then raise exception 'Personal order bypassed kitchen confirmation';end if;
+ perform set_config('request.jwt.claim.sub',other_owner::text,true);
+ for shop in select shop_id from public.teplo_order_venue_tasks where order_id=oid loop
+  perform public.teplo_dispatch_phone_confirm(oid,shop,20,'Тест: заклад підтвердив замовлення');
+ end loop;
  select id into jid from public.teplo_pilot_jobs where source_order_id=oid;
  if jid is null or (select count(*) from public.teplo_pilot_job_stops where job_id=jid)<>2 then raise exception 'Courier-buyer order did not reach combined courier queue';end if;
  perform set_config('request.jwt.claim.sub',rider::text,true);
