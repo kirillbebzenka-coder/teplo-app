@@ -2,3 +2,86 @@
 
 /* Status labels stay readable on phones. */
 .queue-state{font-size:13px}.workspace-tabs button{font-size:12px}@media(max-width:759px){.buyer-filters button,.buyer-filters button.secondary{font-size:13px;padding:10px 9px}.dispatch-card-head .pill{font-size:13px}}
+
+/* Dispatcher board: compact cells, with full controls in a separate dialog. */
+.dispatcher-shell{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:17px;line-height:1.4;background:#08070c}
+.dispatcher-shell .dispatch-app{max-width:1440px;padding:20px 22px calc(104px + env(safe-area-inset-bottom))}
+.dispatcher-shell .dispatch-header{gap:12px;padding-bottom:4px}
+.dispatcher-shell h1{font-size:30px;font-weight:760;letter-spacing:-.035em}
+.dispatcher-shell .brand{font-size:14px;margin:0 8px 5px 0}
+.dispatcher-shell .demo-label{font-size:14px;letter-spacing:0;margin-left:0}
+.dispatcher-shell .connection-row{font-size:14px;align-items:center;padding:6px 0 12px;gap:8px}
+.dispatcher-shell .connection-row p{max-width:70%;line-height:1.35}
+.dispatcher-shell .stats{gap:8px;margin:0 0 8px}
+.dispatcher-shell .stat-button{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:14px;min-height:58px}
+.dispatcher-shell .stat-button strong{font-size:25px;margin:0}
+.dispatcher-shell .stat-button span{font-size:14px;line-height:1.25}
+.dispatcher-shell .courier-quick-strip{font-size:14px;margin:0 0 10px}
+.dispatcher-shell .text-button{font-size:14px;min-height:44px;padding:8px 4px}
+.dispatcher-shell .buyer-filters{gap:6px;margin:0 0 8px}
+.dispatcher-shell .buyer-filters button,.dispatcher-shell .buyer-filters button.secondary{font-size:14px;min-height:44px;padding:10px 12px}
+.dispatcher-shell .search-wrap{margin-bottom:6px}
+.dispatcher-shell .search-wrap input{font-size:16px;min-height:46px;padding:11px}
+.dispatcher-shell .queue-caption{font-size:14px;margin-bottom:8px}
+.dispatcher-shell .queue-shell{display:block}
+.dispatcher-shell .workspace-panel[data-mobile-view] .queue-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:none;overflow:visible;position:static;padding:0;align-items:stretch}
+.dispatcher-shell .queue-list>p{grid-column:1/-1}
+.dispatcher-shell .queue-entry{display:flex;flex-direction:column;gap:9px;min-height:0;padding:13px;border:1px solid #43304f;border-radius:17px;background:#1b1723;box-shadow:0 3px 10px #0002;text-align:left;font-weight:500;overflow:hidden}
+.dispatcher-shell .queue-entry:hover:not(:disabled){border-color:#a983d0;background:#241c2d;filter:none}
+.dispatcher-shell .queue-entry[aria-current=true]{border-color:#be8cf4;background:#2b1f36;box-shadow:inset 0 0 0 1px #be8cf455}
+.dispatcher-shell .queue-entry.needs-attention{border-top:3px solid #f279c4;padding-top:11px;border-left-width:1px}
+.dispatcher-shell .queue-top{align-items:flex-start;flex-wrap:wrap;gap:6px;min-width:0}
+.dispatcher-shell .queue-top strong{font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.dispatcher-shell .queue-state{font-size:14px;line-height:1.2;padding:4px 7px;border-radius:8px;max-width:100%;background:#382542;color:#edcbff}
+.dispatcher-shell .queue-venue-group{display:grid;gap:3px;min-width:0}
+.dispatcher-shell .queue-venue-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:18px;line-height:1.25;font-weight:750;color:#fbf6ff;letter-spacing:-.02em}
+.dispatcher-shell .queue-venue-phone{font-size:15px;line-height:1.35;color:#edb8df;font-variant-numeric:tabular-nums;font-weight:650}
+.dispatcher-shell .queue-venue-phone.missing{font-size:14px;color:#b9afc4;font-weight:500}
+.dispatcher-shell .queue-entry>.queue-address{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;font-weight:600!important;line-height:1.35;color:#d4c7df;letter-spacing:0}
+.dispatcher-shell .queue-entry>.queue-meta{font-size:14px;font-weight:550!important;line-height:1.3;color:#b9aac9}
+.dispatcher-shell .queue-entry>.queue-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-top:auto;padding-top:9px;border-top:1px solid #3a2d45;font-size:14px;font-weight:500!important;line-height:1.3;min-width:0}
+.dispatcher-shell .queue-bottom>.queue-rider,.dispatcher-shell .queue-bottom>.queue-warning{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#c5b6d5;min-width:0}
+.dispatcher-shell .queue-bottom>.queue-warning{color:#ffc0e6}
+.dispatcher-shell .queue-open-label{color:#d3b0fc;white-space:nowrap;font-size:14px}
+.dispatcher-shell dialog.queue-detail:not([open]){display:none}
+.dispatcher-shell dialog.queue-detail[open]{display:block;position:fixed;inset:0;margin:auto;width:min(700px,calc(100% - 24px));max-width:700px;max-height:calc(100dvh - 28px);padding:0;color:#f7f3fb;background:#17121e;border:1px solid #805391;border-radius:22px;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 100px #0009}
+.dispatcher-shell dialog.queue-detail::backdrop{background:#08060dcc;backdrop-filter:blur(3px)}
+.dispatcher-shell .detail-back{display:block;position:sticky;z-index:2;top:0;width:100%;margin:0;padding:14px 18px;min-height:50px;background:#24192e;color:#f0cef0;text-align:left;font-size:16px;border-radius:0;border-bottom:1px solid #54335e}
+.dispatcher-shell .queue-detail .job{border:0;border-radius:0;padding:19px;background:transparent}
+.dispatcher-shell .queue-detail .dispatch-card-head{margin-bottom:12px}
+.dispatcher-shell .queue-detail .dispatch-card-head h2{font-size:23px}
+.dispatcher-shell .queue-detail .dispatch-route{gap:18px;margin-bottom:18px}
+.dispatcher-shell .queue-detail .dispatch-stop .muted,.dispatcher-shell .queue-detail .dispatch-link,.dispatcher-shell .queue-detail .pill,.dispatcher-shell .queue-detail .eyebrow,.dispatcher-shell .queue-detail .dispatch-problem,.dispatcher-shell .queue-detail .assigned-rider{font-size:15px}
+.dispatcher-shell .queue-detail .dispatch-disclosure summary{font-size:16px;padding:14px 0}
+.dispatcher-shell .venue-work-phone{font-size:15px;line-height:1.4;color:#d4b4e5;padding:7px 0}
+.dispatcher-shell .queue-detail button:not(.detail-back),.dispatcher-shell .queue-detail input,.dispatcher-shell .queue-detail select{font-size:16px;min-height:46px}
+.dispatcher-shell .workspace-tabs{background:#15101ef5;border-top-color:#3f2c4b;padding-top:7px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.dispatcher-shell .workspace-tabs button{font-size:14px;min-height:60px;font-weight:600;gap:5px}
+.dispatcher-shell .workspace-tabs button[aria-current=page]{background:#37203e;color:#f9b8e3}
+.dispatcher-shell .workspace-tabs .nav-count{font-size:13px;padding:2px 5px;min-width:19px}
+.dispatcher-shell .courier-label p,.dispatcher-shell .courier-row button,.dispatcher-shell .teplo-slot-manager-free,.dispatcher-shell .buyer-extra-filters summary{font-size:15px}
+.dispatcher-shell .courier-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}
+.dispatcher-shell .courier-row{padding:14px}
+.dispatcher-shell #buyerOrderArea>p{font-size:15px;margin:8px 0 12px;max-width:75ch}
+.dispatcher-shell #buyerOrderArea>.row{display:none}
+.dispatcher-shell #buyerOrderArea>.buyer-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}
+.dispatcher-shell #buyerOrderArea>.row h2{font-size:22px}
+.dispatcher-shell #buyerOrderArea .job p{font-size:16px;line-height:1.45;margin:9px 0}
+.dispatcher-shell #buyerOrderArea .job .muted{font-size:15px}
+.dispatcher-shell #buyerOrderArea .route{padding:15px;margin:15px 0}
+.dispatcher-shell .workspace-panel[data-mobile-view=detail]>.queue-toolbar,.dispatcher-shell .workspace-panel[data-mobile-view=detail]>.search-wrap,.dispatcher-shell .workspace-panel[data-mobile-view=detail]>.queue-caption{display:flex}
+.dispatcher-shell #incomingOverlay{position:fixed;z-index:90;inset:auto 14px calc(90px + env(safe-area-inset-bottom));display:flex;justify-content:center;background:none;padding:0;pointer-events:none}
+.dispatcher-shell #incomingDialog{width:min(100%,520px);max-height:none;padding:15px 17px;border:1px solid #b471bb;border-radius:18px;background:#291b32;box-shadow:0 12px 50px #0009;pointer-events:auto}
+.dispatcher-shell .incoming-banner-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dispatcher-shell #incomingDialog h2{font-size:16px;line-height:1.25;margin:0}
+.dispatcher-shell #incomingDialog h3{font-size:20px;line-height:1.25;margin:7px 0 3px}
+.dispatcher-shell #incomingDialog .incoming-phone{font-size:14px;color:#d6bde5}
+.dispatcher-shell .incoming-banner-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-size:16px}
+.dispatcher-shell #incomingDialog button{width:auto;min-height:44px;font-size:15px;margin:0;padding:10px 15px}
+.dispatcher-shell #incomingDialog .icon-button{min-width:44px;padding:6px;font-size:24px;background:transparent;border:0;color:#ddbfed}
+@media(min-width:760px){.dispatcher-shell .workspace-panel[data-mobile-view] .queue-list{grid-template-columns:repeat(3,minmax(0,1fr))}.dispatcher-shell .queue-entry{padding:16px;gap:10px}}
+@media(min-width:1080px){.dispatcher-shell .workspace-panel[data-mobile-view] .queue-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1380px){.dispatcher-shell .workspace-panel[data-mobile-view] .queue-list{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:759px){.dispatcher-shell .dispatch-app{padding:16px 12px calc(104px + env(safe-area-inset-bottom))}.dispatcher-shell h1{font-size:28px}.dispatcher-shell .queue-toolbar{gap:5px;align-items:flex-start}.dispatcher-shell .stat-button{padding:8px 10px;gap:2px;flex-direction:column;align-items:flex-start}.dispatcher-shell .stat-button strong{font-size:23px}.dispatcher-shell .buyer-filters button,.dispatcher-shell .buyer-filters button.secondary{padding:9px 10px}.dispatcher-shell .queue-detail .job{padding:16px}.dispatcher-shell .courier-row .actions{max-width:100%;width:100%}}
+@media(max-width:359px){.dispatcher-shell .dispatch-app{padding-left:10px;padding-right:10px}.dispatcher-shell .workspace-panel[data-mobile-view] .queue-list{gap:8px}.dispatcher-shell .queue-entry{padding:11px;gap:8px}.dispatcher-shell .queue-open-label{display:none}.dispatcher-shell .queue-venue-name{font-size:17px}.dispatcher-shell .brand{display:block}.dispatcher-shell .demo-label{margin-bottom:4px}}
+

@@ -1,13 +1,14 @@
+import {dispatchTile,syncDispatchDetail,closeDispatchDetail} from './dispatcher-tiles.js?v=102';
 import {ukSystemText,ukShopName} from './uk-system-text.js?v=99';
 import {ukError} from './uk-system-text.js?v=99';
 import {loadJobCustomerComments} from './customer-comment.js?v=99';
 import {syncDeliveryTiming,deliveryClock} from './delivery-timer.js?v=99';
-import {dispatchCard,readCardDraft,restoreCardDraft} from './dispatcher-card.js?v=99';
+import {dispatchCard,readCardDraft,restoreCardDraft} from './dispatcher-card.js?v=102';
 import {dispatchStatus,dispatchAttention,dispatchCounts,visibleDispatchJobs,unresolvedDispatchIssues} from './dispatcher-board-model.js?v=99';
-import {initDispatcherWorkspace} from './dispatcher-workspace.js?v=99';
-import {mountBuyerOrders} from './pilot-buyer-dispatch.js?v=99';
+import {initDispatcherWorkspace} from './dispatcher-workspace.js?v=102';
+import {mountBuyerOrders} from './pilot-buyer-dispatch.js?v=102';
 const preview=new URLSearchParams(location.search).get('preview')==='1';
-const db=preview?(await import('./dispatcher-preview.js?v=99')).previewDatabase():
+const db=preview?(await import('./dispatcher-preview.js?v=99')).previewDatabase({dense:true}):
  (await import('https://esm.sh/@supabase/supabase-js@2')).createClient('https://bgtegxdekqsajttkhhrj.supabase.co','sb_publishable_aSOKkJ_F47sGj9e8v8uJ3g_24rlQ8XG');
 initDispatcherWorkspace();
 if(preview){document.getElementById('demoLabel').textContent="ПРЕВ’Ю · вигадані дані";document.getElementById('roleLinks').hidden=true;}
@@ -21,26 +22,28 @@ let selectedCallId=new URLSearchParams(location.search).get('job')||null,callFil
 const slotDay=t=>new Date(t).toLocaleDateString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',weekday:'short'});
 const slotClock=t=>new Date(t).toLocaleTimeString('uk-UA',{timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit'});
 const slotDateKey=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t));
-let initialQueue=true,noticeUser=null,announcedRequests=new Set(),incomingQueue=[],incomingShowing=null,focusBeforeIncoming=null;
+let pendingCallLink=selectedCallId;
+let initialQueue=true,noticeUser=null,announcedRequests=new Set(),incomingQueue=[],incomingShowing=null;
 function displayIncoming(){
  if(incomingShowing||!incomingQueue.length)return;
  const j=incomingQueue.shift();
- incomingShowing=j;focusBeforeIncoming=document.activeElement;
+ incomingShowing=j;
  const buyer=j.noticeKind==='buyer';
  $('incomingTitle').textContent=(buyer?"Замовлення покупця №":"Нова заявка №")+j.id.slice(0,8).toUpperCase();
  $('incomingCaption').textContent=buyer?"Надійшло замовлення покупця. Почни обробку закладів.":"Нова заявка очікує на призначення.";
  $('incomingOpen').textContent=buyer?"Відкрити замовлення":"Відкрити заявку";
- $('incomingShop').textContent=ukShopName(j.shop_name_snapshot)||"Збірне замовлення TEPLO";
+ const venueNames=j.venue_names||jobStops.get(j.id)?.map(stop=>ukShopName(stop.shop_name_snapshot))||[ukShopName(j.shop_name_snapshot)||'Заклад'];
+ $('incomingShop').textContent=venueNames.length?venueNames.join(' + '):'Заклад не вказано';
+ $('incomingPhone').textContent='Робочий номер закладу —';
  $('incomingPickup').textContent=j.noticeKind==='buyer'?"Кілька закладів — дивись склад усередині замовлення":j.shop_address_snapshot||"Адресу отримання не вказано";
  $('incomingDropoff').textContent=j.delivery_address||"Адресу доставки не вказано";
  $('incomingPrice').textContent=uah(j.delivery_fee_uah);
- $('incomingOverlay').hidden=false;$('incomingOpen').focus();
+ $('incomingOverlay').hidden=false;
  try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)navigator.vibrate?.([290,120,380,130,330])}catch{}
 }
 function closeIncoming(){
  $('incomingOverlay').hidden=true;incomingShowing=null;
- if(focusBeforeIncoming?.isConnected)focusBeforeIncoming.focus();
- focusBeforeIncoming=null;
+
  displayIncoming();
 }
 $('incomingLater').onclick=closeIncoming;
@@ -49,19 +52,9 @@ $('incomingOpen').onclick=()=>{
  if(job?.noticeKind==='buyer'){
   window.TEPLOWorkspace?.show('buyers');window.TEPLOBuyerOrders?.open(id);return;
  }
- window.TEPLOWorkspace?.show('calls');selectedCallId=id;callFilter='active';renderCallQueue();
- $('deliveryArea').dataset.mobileView='detail';
- $('deliveryDetail').scrollIntoView({behavior:'smooth',block:'start'});
+ window.TEPLOWorkspace?.show('calls');selectedCallId=id;callFilter='active';$('deliveryArea').dataset.mobileView='detail';renderCallQueue();
 };
-document.addEventListener('keydown',e=>{
- if($('incomingOverlay').hidden)return;
- if(e.key==='Escape'){e.preventDefault();closeIncoming();return}
- if(e.key!=='Tab')return;
- const buttons=[...$('incomingDialog').querySelectorAll('button:not(:disabled)')];
- const first=buttons[0],last=buttons[buttons.length-1];
- if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
- else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
-});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('incomingOverlay').hidden)closeIncoming();});
 function alertForIncoming(rows){
  const pending=rows.filter(j=>j.status==='new');
  incomingQueue=incomingQueue.filter(j=>j.noticeKind==='buyer'||pending.some(x=>x.id===j.id));
@@ -153,7 +146,7 @@ function renderCallQueue(){
  const counts=dispatchCounts(callRows,couriers,slots,issues,deliveryClock.now());
  const visible=visibleDispatchJobs(callRows,{filter:callFilter,search,courierId,slots,couriers,issues,now:deliveryClock.now()});
  if(!visible.some(j=>j.id===selectedCallId))selectedCallId=visible[0]?.id||null;
- if(new URLSearchParams(location.search).get('job')===selectedCallId)section.dataset.mobileView='detail';
+ if(pendingCallLink&&pendingCallLink===selectedCallId){section.dataset.mobileView='detail';pendingCallLink=null;}
  const controls=$('callFilters');controls.replaceChildren();
  for(const [key,label] of [['active',"У роботі"],['new',"Призначити"],['attention',"Увага"]]){
   const b=txt('button',label+' · '+counts[key],'secondary');b.type='button';b.setAttribute('aria-pressed',String(callFilter===key));
@@ -165,21 +158,23 @@ function renderCallQueue(){
  window.TEPLOWorkspace?.setCount('calls',counts.active);
  if(!visible.length)list.append(txt('p',search?"Пошук нічого не знайшов.":callFilter==='attention'?"Усе під контролем. Проблемних доставок немає.":"Замовлень у цьому розділі поки немає.",'empty-state'));
  for(const job of visible){
-  const b=txt('button','','queue-entry'),top=txt('span','','queue-top');b.type='button';b.setAttribute('aria-current',String(job.id===selectedCallId));
-  const problems=dispatchAttention(job,slots,couriers,issues,deliveryClock.now());if(problems.length)b.classList.add('needs-attention');
-  top.append(txt('strong','№'+job.id.slice(0,8).toUpperCase()),txt('span',dispatchStatus[job.status]||job.status,'queue-state'));
-  b.append(top,txt('span',job.delivery_address||"Адресу не вказано",'queue-address'),txt('span',ukShopName(job.shop_name_snapshot)||"Заклад",'queue-venue'));
-  if(problems.length)b.append(txt('small',problems[0],'queue-warning'));
-  else b.append(txt('small',couriers.find(c=>c.id===job.courier_id)?.name||"Очікує на призначення",'muted'));
-  b.onclick=()=>{selectedCallId=job.id;section.dataset.mobileView='detail';renderCallQueue();details.scrollIntoView({block:'start'})};list.append(b);
+  const problems=dispatchAttention(job,slots,couriers,issues,deliveryClock.now());
+  const stops=jobStops.get(job.id)||[];
+  list.append(dispatchTile({id:job.id,status:dispatchStatus[job.status]||job.status,
+   venues:stops.length?stops:[{shop_name_snapshot:job.shop_name_snapshot}],address:job.delivery_address||"Адресу не вказано",
+   meta:'Доставка '+uah(job.delivery_fee_uah),footer:couriers.find(c=>c.id===job.courier_id)?.name||"Кур’єра не призначено",
+   warning:problems[0]||'',selected:job.id===selectedCallId,create:txt,
+   onOpen:()=>{selectedCallId=job.id;section.dataset.mobileView='detail';renderCallQueue();}
+  }));
  }
  const current=callRows.find(j=>j.id===selectedCallId);
- if(!current){section.dataset.mobileView='list';details.append(txt('p',"Тут з’являться деталі вибраного замовлення.",'empty-state'));return}
- const back=txt('button',"← Усі замовлення",'detail-back');back.type='button';back.onclick=()=>{section.dataset.mobileView='list';list.querySelector('[aria-current="true"]')?.focus()};
+ if(!current){section.dataset.mobileView='list';syncDispatchDetail(details,section,list);return}
+ const back=txt('button',"← Усі замовлення",'detail-back');back.type='button';back.onclick=()=>closeDispatchDetail(details,section,list);
  details.append(back,dispatchCard({job:current,couriers,slots,issues,stops:jobStops.get(current.id)||[],db,callbacks:{
   assign:(...args)=>mutate(()=>assign(...args)),release:(...args)=>mutate(()=>release(...args)),move:(...args)=>mutate(()=>move(...args)),cancel:(...args)=>mutate(()=>cancel(...args)),zone,manual,
   openSource:id=>{window.TEPLOWorkspace.show('buyers');window.TEPLOBuyerOrders?.open(id)}
  }}));restoreCardDraft(details,drafts.get(current.id));
+ details.setAttribute('aria-label','Замовлення №'+current.id.slice(0,8).toUpperCase());syncDispatchDetail(details,section,list);
 }
 function selectFilter(filter){callFilter=filter;selectedCallId=null;$('deliveryArea').dataset.mobileView='list';renderCallQueue()}
 async function mutate(action){if(mutation||busy||!canManage||!navigator.onLine)return;mutation=true;try{await action()}finally{mutation=false;await load()}}
@@ -195,7 +190,7 @@ async function loadBoardExtras(rows){
  const notes=[],stops=[];
  for(let i=0;i<rows.length;i+=100){const ids=rows.slice(i,i+100).map(j=>j.id);
   for(let offset=0;;offset+=500){const {data,error}=await db.from('teplo_dispatch_notes').select('id,job_id,kind,note,created_at').in('job_id',ids).in('kind',['issue','resolved']).order('created_at',{ascending:false}).order('id',{ascending:false}).range(offset,offset+499);if(error)throw error;notes.push(...(data||[]));if((data||[]).length<500)break;}
-  for(let offset=0;;offset+=500){const {data,error}=await db.from('teplo_pilot_job_stops').select('job_id,shop_name_snapshot,shop_address_snapshot,ready_at,stop_number').in('job_id',ids).order('stop_number').range(offset,offset+499);if(error)throw error;stops.push(...(data||[]));if((data||[]).length<500)break;}
+  for(let offset=0;;offset+=500){const {data,error}=await db.from('teplo_pilot_job_stops').select('job_id,shop_id,shop_name_snapshot,shop_address_snapshot,ready_at,stop_number').in('job_id',ids).order('stop_number').range(offset,offset+499);if(error)throw error;stops.push(...(data||[]));if((data||[]).length<500)break;}
  }
  return {issues:unresolvedDispatchIssues(notes),stops:new Map(rows.map(j=>[j.id,stops.filter(s=>s.job_id===j.id)]))};
 }
@@ -208,7 +203,7 @@ function renderRoster(){
  const free=couriers.filter(c=>c.onShift&&c.activeJobs<2&&c.role!=='admin');$('courierQuickStrip').replaceChildren(txt('span',free.length?"На зміні · "+free.map(c=>c.name.split(' ')[0]+' '+c.activeJobs+'/2').join(' · '):"Немає доступних кур’єрів на зміні"));
  const go=txt('button',"Відкрити",'text-button');go.onclick=()=>window.TEPLOWorkspace.show('couriers');$('courierQuickStrip').append(go);
 }
-function clearPrivate(message){authEpoch++;canManage=false;currentUser=null;couriers=[];callRows=[];issues=new Map();jobStops=new Map();drafts.clear();lastCallSignature=null;for(const id of ['courierRoster','list','deliveryDetail','stats','slotManager','courierQuickStrip'])$(id).replaceChildren();$('message').textContent=message;$('role').textContent="Потрібен вхід";$('incomingOverlay').hidden=true;incomingShowing=null;incomingQueue=[];window.TEPLOWorkspace?.setCount('calls',0);window.TEPLOWorkspace?.setCount('buyers',0);$('dispatchAccess').hidden=false;window.dispatchEvent(new Event('teplo:dispatch-signed-out'));}
+function clearPrivate(message){closeDispatchDetail($('deliveryDetail'),$('deliveryArea'),$('list'));authEpoch++;canManage=false;currentUser=null;couriers=[];callRows=[];issues=new Map();jobStops=new Map();drafts.clear();lastCallSignature=null;for(const id of ['courierRoster','list','deliveryDetail','stats','slotManager','courierQuickStrip'])$(id).replaceChildren();$('message').textContent=message;$('role').textContent="Потрібен вхід";$('incomingOverlay').hidden=true;incomingShowing=null;incomingQueue=[];window.TEPLOWorkspace?.setCount('calls',0);window.TEPLOWorkspace?.setCount('buyers',0);$('dispatchAccess').hidden=false;window.dispatchEvent(new Event('teplo:dispatch-signed-out'));}
 async function loadDeliveryJobs(){
  const columns='id,slot_id,source_order_id,shop_name_snapshot,shop_address_snapshot,order_summary,ready_in_minutes,customer_name,customer_phone,delivery_address,status,courier_id,created_at,updated_at,assigned_at,accepted_at,picked_up_at,ready_at,delivery_fee_uah,courier_reward_uah,delivery_zone,delivery_minutes,delivery_due_at,delivered_at';
  const active=[];
@@ -229,7 +224,7 @@ window.addEventListener('teplo:open-delivery',async event=>{
    if(error)throw error;callRows.push(data);
   }catch{$('message').textContent="Не вдалося відкрити доставку. Онови список і перевір доступ.";return}
  }
- selectedCallId=id;callFilter='all';window.TEPLOWorkspace?.show('calls');renderCallQueue();$('deliveryArea').dataset.mobileView='detail';
+ selectedCallId=id;callFilter='all';window.TEPLOWorkspace?.show('calls');$('deliveryArea').dataset.mobileView='detail';renderCallQueue();
 });
 async function load(){
  if(busy||mutation)return;const accessVersion=authEpoch;busy=true;$('refresh').disabled=true;
@@ -284,7 +279,7 @@ async function load(){
  }catch(e){window.dispatchEvent(new Event('teplo:sync-error'));$('message').classList.add('warning');$('message').textContent="Немає оновлення:  "+(ukError(e)||String(e))+". Уже показані заявки збережені на екрані."}
  finally{busy=false;$('refresh').disabled=false}
 }
-$('refresh').onclick=()=>void load();
+$('refresh').onclick=()=>{void load();window.dispatchEvent(new Event('teplo:buyer-refresh'));};
 $('orderSearch').oninput=event=>{search=event.target.value;$('deliveryArea').dataset.mobileView='list';renderCallQueue()};
 $('archiveButton').onclick=()=>selectFilter(callFilter==='done'?'active':'done');
 $('allOrdersButton').onclick=()=>{window.TEPLOWorkspace.show('calls');selectFilter('all')};
@@ -294,6 +289,8 @@ mountBuyerOrders(db,{preview});
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void load()});
 window.addEventListener('online',()=>void load());
+window.addEventListener('teplo:workspace-change',event=>{if(event.detail?.id!=='calls')closeDispatchDetail($('deliveryDetail'),$('deliveryArea'),$('list'));});
 window.setInterval(()=>{if(!document.hidden&&navigator.onLine)void load()},8000);
 db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')clearPrivate("Сесію завершено. Увійди знову.");setTimeout(()=>void load(),0)});
 await load();
+
