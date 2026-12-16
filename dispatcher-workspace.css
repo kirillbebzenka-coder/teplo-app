@@ -86,10 +86,10 @@
 @media(max-width:359px){.dispatcher-shell .dispatch-app{padding-left:10px;padding-right:10px}.dispatcher-shell .workspace-panel[data-mobile-view] .queue-list{gap:8px}.dispatcher-shell .queue-entry{padding:11px;gap:8px}.dispatcher-shell .queue-open-label{display:none}.dispatcher-shell .queue-venue-name{font-size:17px}.dispatcher-shell .brand{display:block}.dispatcher-shell .demo-label{margin-bottom:4px}}
 
 /* Dispatch-only semantic colors; shared courier styles remain untouched. */
-.dispatcher-shell{--dispatch-money:#ffd76a;--dispatch-address:#a4e8c3;--dispatch-contact:#9edcff}
-.dispatcher-shell .dispatch-money,.dispatcher-shell #incomingPrice{color:var(--dispatch-money)!important;font-weight:750;font-variant-numeric:tabular-nums}
-.dispatcher-shell .queue-entry>.queue-address,.dispatcher-shell .dispatch-address,.dispatcher-shell .key-address{color:var(--dispatch-address)!important}
-.dispatcher-shell .key-phone,.dispatcher-shell a[href^="tel:"],.dispatcher-shell .queue-venue-phone,.dispatcher-shell .venue-work-phone,.dispatcher-shell .incoming-phone{color:var(--dispatch-contact)!important}
+.dispatcher-shell{--dispatch-money:#fff000;--dispatch-address:#39ffb6;--dispatch-contact:#25dfff}
+.dispatcher-shell .dispatch-money,.dispatcher-shell #incomingPrice{color:var(--dispatch-money)!important;font-weight:750;font-variant-numeric:tabular-nums;text-shadow:0 0 10px #fff00038}
+.dispatcher-shell .queue-entry>.queue-address,.dispatcher-shell .dispatch-address,.dispatcher-shell .key-address{color:var(--dispatch-address)!important;text-shadow:0 0 10px #39ffb630}
+.dispatcher-shell .key-phone,.dispatcher-shell a[href^="tel:"],.dispatcher-shell .queue-venue-phone,.dispatcher-shell .venue-work-phone,.dispatcher-shell .incoming-phone{color:var(--dispatch-contact)!important;text-shadow:0 0 10px #25dfff38}
 .dispatcher-shell .queue-venue-phone.missing{opacity:.9}
 .dispatcher-shell a.dispatch-link[href*="maps"]{color:var(--dispatch-address)}
 .dispatcher-shell .dispatch-trash-dialog{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 30px);padding:20px;background:#1b1423;color:#f8f1fc;border:1px solid #86569a;border-radius:20px;overflow:auto;overscroll-behavior:contain}
