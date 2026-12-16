@@ -28,7 +28,7 @@
     const stamp=lastSync?" Остання перевірка: "+new Date(lastSync).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})+'.':'';
     show("⚠️ Немає інтернету — заявки зараз не оновлюються."+stamp+" Після відновлення мережі оновимо список автоматично.",'error');
   }
-  window.addEventListener('teplo:auth-required',()=>{show("Вхід ще не виконано. Підтвердь електронну пошту, потім увійди. Замовлення не видалено.",'checking')});
+  window.addEventListener('teplo:auth-required',()=>{show("Увійди у свій акаунт TEPLO, щоб відкрити робочий кабінет. Замовлення збережені.",'checking')});
   window.addEventListener('teplo:sync-ok',()=>{
     lastSync=Date.now();
     show("● Дані отримано із сервера · "+new Date(lastSync).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}),'ok');
