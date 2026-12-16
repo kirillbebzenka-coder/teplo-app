@@ -12,13 +12,13 @@ export function dispatchTile({id,status,venues=[],address='',meta='',footer='',w
  const points=venues.length?venues:[{shop_name_snapshot:'Заклад не вказано'}];
  for(const venue of points.slice(0,2)){
   const group=create('span','','queue-venue-group'),name=create('strong',ukShopName(venue.shop_name_snapshot)||'Заклад','queue-venue-name');name.title=name.textContent;
-  const phone=venuePhone(venue),contact=create('span',phone||'Робочий номер —','queue-venue-phone');
+  const phone=venuePhone(venue),contact=create('span',phone||'Телефон закладу —','queue-venue-phone');
   if(!phone)contact.classList.add('missing');contact.setAttribute('aria-label',phone?'Робочий номер закладу '+phone:'Робочий номер закладу не вказано');group.append(name,contact);tile.append(group);
  }
  if(points.length>2)tile.append(create('span','Ще '+(points.length-2)+' точки отримання','queue-meta'));
  if(address){const line=create('span',address,'queue-address');line.title=address;tile.append(line);}
- if(meta)tile.append(create('span',meta,'queue-meta'));
- const bottom=create('span','','queue-bottom');bottom.append(create('span',warning||footer,warning?'queue-warning':'queue-rider'),create('span','Відкрити ↗','queue-open-label'));tile.append(bottom);
+ if(meta)tile.append(create('span',meta,'queue-meta dispatch-money'));
+ const bottom=create('span','','queue-bottom');bottom.append(create('span',warning||footer,warning?'queue-warning':'queue-rider'),create('span','Деталі','queue-open-label'));tile.append(bottom);
  tile.onclick=onOpen;return tile;
 }
 const boundDialogs=new WeakSet();

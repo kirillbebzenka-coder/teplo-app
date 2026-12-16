@@ -8,6 +8,7 @@ jobs:
       - run: node scripts/check-js.mjs
       - run: node tests/email-code-auth.test.mjs
       - run: node tests/dispatcher-tiles.test.mjs
+      - run: node tests/dispatcher-trash.test.mjs
       - run: node tests/dispatcher-attention.test.mjs
       - run: node tests/checkout-network.test.mjs
       - run: node tests/courier-workspace.test.mjs

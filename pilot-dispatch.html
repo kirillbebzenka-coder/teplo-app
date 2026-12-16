@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><meta name="color-scheme" content="dark"><title>TEPLO · Диспетчерська</title>
 <link rel="stylesheet" href="./pilot-touch.css?v=99"><link rel="stylesheet" href="./teplo-slot-picker.css?v=99">
-<script src="./pilot-touch.js?v=99" defer></script><script src="./teplo-slot-picker.js?v=99" defer></script><script src="./pilot-ui-icons.js?v=99" defer></script><link rel="stylesheet" href="./teplo-readability.css?v=99"><link rel="stylesheet" href="./dispatcher-workspace.css?v=102"></head><body class="dispatcher-shell">
+<script src="./pilot-touch.js?v=99" defer></script><script src="./teplo-slot-picker.js?v=99" defer></script><script src="./pilot-ui-icons.js?v=99" defer></script><link rel="stylesheet" href="./teplo-readability.css?v=99"><link rel="stylesheet" href="./dispatcher-workspace.css?v=103"></head><body class="dispatcher-shell">
 <main class="dispatch-app"><header class="dispatch-header"><div><a class="brand" href="./">TEPLO</a><span id="demoLabel" class="demo-label">ТЕСТОВИЙ РЕЖИМ</span><h1 id="dispatchScreenTitle">Замовлення</h1></div><button id="refresh" class="icon-button secondary" type="button" aria-label="Оновити диспетчерську"><span data-teplo-icon="refresh"></span></button></header>
 <div class="connection-row"><span id="role">Перевіряємо вхід…</span><p id="message" role="status">Отримуємо замовлення…</p></div>
 <div id="dispatchAccess" class="empty-state" hidden><a href="courier-start.html?v=99">Увійти в TEPLO</a></div>
@@ -14,7 +14,7 @@
 <section id="buyerOrderArea" class="workspace-panel" data-mobile-view="list" hidden></section>
 <section id="settingsArea" class="workspace-panel" hidden><p class="muted">Тестові замовлення. Реальні поїздки та оплата вимкнені.</p>
 <details id="slotSettings" class="dispatch-disclosure"><summary>Вікна отримання та завантаження</summary><section id="slotArea"><p class="muted">Вікна керують завантаженням кур’єрів. Таймер доставки починається після отримання замовлення. Час за Києвом.</p><label for="slotDayFilter">Дата</label><select id="slotDayFilter"></select><div id="slotManager" class="courier-grid"></div></section></details>
-<div data-teplo-push-settings></div><button id="allOrdersButton" class="secondary full" type="button">Усі доставки й архів</button>
+<div data-teplo-push-settings></div><details class="dispatch-disclosure"><summary>Видалені замовлення</summary><div id="trashArea"></div></details><button id="allOrdersButton" class="secondary full" type="button">Усі доставки</button>
 <details id="roleLinks" class="dispatch-disclosure"><summary>Інші розділи TEPLO</summary><nav aria-label="Робочі розділи" class="role-links"><a href="partner.html?v=99">Заклад</a><a href="pilot-courier.html?v=99">Кур’єр</a></nav><a class="settings-link" href="dispatcher.html?v=99">Старі замовлення ↗</a><a class="settings-link" href="team.html?v=99">Панель команди ↗</a><a class="settings-link" href="courier-start.html?v=99">Вхід в акаунт ↗</a></details>
 </section></main><aside id="incomingOverlay" hidden>
 <article id="incomingDialog" role="status" aria-live="polite" aria-labelledby="incomingTitle">
@@ -23,5 +23,5 @@
 <p id="incomingCaption" class="muted" hidden></p><span id="incomingPickup" hidden></span><span id="incomingDropoff" hidden></span>
 <div class="incoming-banner-footer"><strong id="incomingPrice"></strong><button id="incomingOpen" type="button">Відкрити</button></div>
 </article></aside>
-<nav id="workspaceTabs" class="workspace-tabs" aria-label="Розділи диспетчерської"></nav><script type="module" src="./dispatcher-app.js?v=102"></script></body></html>
+<nav id="workspaceTabs" class="workspace-tabs" aria-label="Розділи диспетчерської"></nav><script type="module" src="./dispatcher-app.js?v=103"></script></body></html>
 

@@ -1,4 +1,4 @@
-import {dispatchTile,syncDispatchDetail,closeDispatchDetail,venuePhone} from './dispatcher-tiles.js?v=102';
+import {dispatchTile,syncDispatchDetail,closeDispatchDetail,venuePhone} from './dispatcher-tiles.js?v=103';
 import {ukSystemText,ukShopName} from './uk-system-text.js?v=99';
 import {ukError} from './uk-system-text.js?v=99';
 import {appendCustomerComment} from './customer-comment.js?v=99';
@@ -6,7 +6,7 @@ export function preparationMinutes(value){
  if(typeof value!=='string'||!/^(0|[1-9]\d*)$/.test(value)||Number(value)>180)throw Error("Укажи час готовності зі слів закладу.");
  return Number(value);
 }
-export function mountBuyerOrders(db,{preview=false}={}){
+export function mountBuyerOrders(db,{preview=false,trash=null}={}){
 const el=(tag,text='',cls='')=>{const node=document.createElement(tag);node.textContent=String(text??'');if(cls)node.className=cls;return node};
 const money=n=>Number(n||0).toLocaleString('uk-UA',{maximumFractionDigits:2})+' ₴';
 const day=t=>new Date(t).toLocaleDateString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit'});
@@ -30,6 +30,7 @@ function orderState(order){
  const pieces=tasksCache.filter(t=>t.order_id===order.id);
  const link=linksCache.find(x=>x.source_order_id===order.id);
  if(link)return [['delivered','cancelled'].includes(link.status)?'done':'sent',deliveryStates[link.status]||link.status];
+ const state=order.demo_status||order.status;if(['delivered','cancelled'].includes(state))return ['done',deliveryStates[state]];
  if(!pieces.length||pieces.some(t=>t.state==='issue'))return ['issue',"Потребує рішення"];
  if(pieces.every(t=>t.state==='confirmed'))return ['ready',"Готове до передавання"];
  return ['work',pieces.filter(t=>t.state==='confirmed').length+'/'+pieces.length+" підтверджено"];
@@ -39,7 +40,8 @@ function renderQueue(){
  const oldCard=details.querySelector('[data-order-id]');
  if(oldCard)drafts.set(oldCard.dataset.orderId,[...(details.querySelectorAll('[data-draft]')||[])].map(input=>[input.dataset.draft,input.value]));
 
- const visible=ordersCache.filter(matches).sort((a,b)=>{
+ const visibleOrders=ordersCache.filter(o=>!trash?.isHiddenOrder(o.id));
+ const visible=visibleOrders.filter(matches).sort((a,b)=>{
   const rank={issue:0,ready:1,work:2,sent:3};
   return (rank[orderState(a)[0]]??4)-(rank[orderState(b)[0]]??4)||new Date(a.created_at)-new Date(b.created_at);
  });
@@ -47,7 +49,7 @@ function renderQueue(){
  if(pendingOrderLink&&pendingOrderLink===selectedId){section.dataset.mobileView='detail';pendingOrderLink=null;}
  filters.replaceChildren();extraButtons.replaceChildren();
  for(const [key,label] of filterList){
-  const count=ordersCache.filter(o=>key==='all'||(key==='work'?['work','ready','issue'].includes(orderState(o)[0]):orderState(o)[0]===key)).length;
+  const count=visibleOrders.filter(o=>key==='all'||(key==='work'?['work','ready','issue'].includes(orderState(o)[0]):orderState(o)[0]===key)).length;
   const b=el('button',label+' · '+count);b.type='button';b.setAttribute('aria-pressed',String(activeFilter===key));
   b.onclick=()=>{activeFilter=key;selectedId=null;section.dataset.mobileView='list';renderQueue()};(['sent','done','all'].includes(key)?extraButtons:filters).append(b);
  }
@@ -57,7 +59,7 @@ function renderQueue(){
  for(const order of visible){
   const state=orderState(order),pieces=tasksCache.filter(t=>t.order_id===order.id);
   root.append(dispatchTile({id:order.id,status:state[1],venues:pieces,address:order.delivery_address,
-   meta:order.order_items.length+" позицій · "+money(order.total),footer:state[0]==='work'?"Очікує заклад":"Замовлення покупця",
+   meta:'Позицій: '+order.order_items.length+' · '+money(order.total),footer:state[0]==='work'?"Очікує заклад":"Замовлення покупця",
    warning:state[0]==='issue'?"Потрібне рішення":'',selected:order.id===selectedId,create:el,
    onOpen:()=>{selectedId=order.id;section.dataset.mobileView='detail';renderQueue();}
   }));
@@ -79,20 +81,19 @@ function card(o,tasks,slots,links){
  if(automatic&&!linked)c.append(el('p',"Автопередавання: "+ukSystemText(automatic.reason),automatic.state==='error'?'warning':'muted'));
  c.append(top,el('p',"Покупець · "+new Date(o.created_at).toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),'muted'));
  c.append(el('p',"Отримувач: "+o.customer_name+' · '+o.customer_phone,'key-phone'));
- c.append(el('p',"Адреса доставки: "+o.delivery_address,'key-address'));appendCustomerComment(c,o.customer_comment);
- c.append(el('p',"Вартість товарів: "+money(o.subtotal)+' · Доставка: '+money(o.delivery_fee)+" · Разом: "+money(o.total)));
+ c.append(el('p',"Адрес: "+o.delivery_address,'key-address'));appendCustomerComment(c,o.customer_comment);
+ c.append(el('p',"Товари: "+money(o.subtotal)+' · Доставка: '+money(o.delivery_fee)+" · Разом: "+money(o.total),'dispatch-money'));
  if(linked){
   c.append(el('p','Доставка №'+linked.id.slice(0,8).toUpperCase()+' · '+(deliveryStates[linked.status]||linked.status),'muted'));
-  const manage=el('button',"Відкрити керування доставкою",'secondary');manage.type='button';
+  const manage=el('button',"Керувати доставкою",'secondary');manage.type='button';
   manage.onclick=()=>window.dispatchEvent(new CustomEvent('teplo:open-delivery',{detail:{id:linked.id}}));c.append(manage);
  }
  if(!pieces.length)c.append(el('p',"Не вказано заклади. Не можна передати кур’єру.",'warning'));
  for(const task of pieces){
   const part=el('div','','route');part.append(el('strong',ukShopName(task.shop_name_snapshot)+' · '+states[task.state]));
-  const workPhone=venuePhone(task);part.append(el('p',workPhone?'Робочий номер · '+workPhone:'Робочий номер закладу — не вказано','venue-work-phone muted'));
-  part.append(el('p',"Точка отримання: "+(task.shop_address_snapshot||"Не вказана"),'muted'));
-  for(const item of o.order_items.filter(i=>i.shop_id===task.shop_id))
-   part.append(el('p',item.product_name_snapshot+' ×'+item.quantity+' · '+money(item.line_total),'key-item'));
+  const workPhone=venuePhone(task);part.append(el('p',workPhone?'Робочий номер · '+workPhone:'Телефон закладу —','venue-work-phone muted'));
+  part.append(el('p',"Забрати: "+(task.shop_address_snapshot||"Не вказана"),'muted'));
+  for(const item of o.order_items.filter(i=>i.shop_id===task.shop_id)){const line=el('p',item.product_name_snapshot+' ×'+item.quantity+' · ','key-item');line.append(el('span',money(item.line_total),'dispatch-money'));part.append(line);}
   if(task.operator_note)part.append(el('p',"Примітка: "+task.operator_note,'muted'));
   if(task.state==='confirmed')part.append(el('p',task.ready_at
    ?"Орієнтир готовності: "+new Date(task.ready_at).toLocaleTimeString('uk-UA',{timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit'})
@@ -101,12 +102,12 @@ function card(o,tasks,slots,links){
    const controls=el('div','','actions'),note=document.createElement('input'),msg=el('p','','muted');
    const readySelect=document.createElement('select');
    readySelect.setAttribute('aria-label',"Через скільки хвилин готове замовлення в "+ukShopName(task.shop_name_snapshot));
-   const empty=el('option',"Вибери час зі слів закладу");empty.value='';empty.disabled=true;empty.selected=true;readySelect.append(empty);
+   const empty=el('option',"Час готовності");empty.value='';empty.disabled=true;empty.selected=true;readySelect.append(empty);
    for(const mins of [0,10,15,20,30,45,60,90,120,180]){
     const option=el('option',mins===0?'Уже готово':'Через '+mins+" хв");
     option.value=String(mins);readySelect.append(option);
    }
-   part.append(el('p',"Готовність за відповіддю закладу",'mini-section-heading'),readySelect);
+   part.append(el('p',"Готовність",'mini-section-heading'),readySelect);
    note.dataset.draft='note:'+task.shop_id;readySelect.dataset.draft='ready:'+task.shop_id;
    note.placeholder="Коментар / причина проблеми";note.maxLength=400;
    const choices=task.state==='pending'?[['confirmed',"Зателефонував — замовлення прийнято"],['issue','Проблема']]
@@ -175,6 +176,7 @@ function card(o,tasks,slots,links){
   };
   c.append(picker.element,select,action,msg);
  }
+ const removal=trash?.control({kind:'order',id:o.id,status:linked?.status||o.demo_status||o.status});if(removal)c.append(removal);
  return c;
 }
 async function load(force=false){
@@ -187,9 +189,10 @@ async function load(force=false){
   const {data:profile,error:pe}=await db.from('profiles').select('role').eq('id',auth.user.id).single();
   if(pe)throw pe;
   if(!['admin','dispatcher'].includes(profile.role)||!auth.user.email_confirmed_at){closeDispatchDetail(details,section,root);drafts.clear();root.replaceChildren();details.replaceChildren();ordersCache=[];return}
+  await trash?.load(profile.role);if(accessVersion!==accessEpoch)return;
   section.hidden=Boolean(window.TEPLOWorkspace && window.TEPLOWorkspace.active!=='buyers');
   const [{data:orders,error:oe},{data:tasks,error:te},{data:slots,error:se},{data:links,error:le},{data:auto,error:autoError}]=await Promise.all([
-   db.from('orders').select('id,customer_name,customer_phone,delivery_address,customer_comment,subtotal,delivery_fee,total,created_at,is_test,order_items(shop_id,product_name_snapshot,quantity,line_total)').eq('is_test',true).order('created_at',{ascending:false}).limit(70),
+   db.from('orders').select('id,status,demo_status,customer_name,customer_phone,delivery_address,customer_comment,subtotal,delivery_fee,total,created_at,is_test,order_items(shop_id,product_name_snapshot,quantity,line_total)').eq('is_test',true).order('created_at',{ascending:false}).limit(70),
    db.from('teplo_order_venue_tasks').select('order_id,shop_id,shop_name_snapshot,shop_address_snapshot,state,operator_note,ready_at').limit(350),
    db.rpc('teplo_pilot_list_slots'),
    db.from('teplo_pilot_jobs').select('id,source_order_id,status').not('source_order_id','is',null).limit(100),
@@ -203,7 +206,7 @@ async function load(force=false){
    for(const order of ordersCache.filter(o=>!seenBuyerIds.has(o.id)))window.TEPLODispatcherAlert?.buyer({...order,venue_names:tasksCache.filter(t=>t.order_id===order.id).map(t=>ukShopName(t.shop_name_snapshot))});
   }
   seenBuyerIds=nextIds;
-  const signature=JSON.stringify({auto:autoCache,o:ordersCache.map(o=>[o.id,o.total,o.customer_comment]),t:tasksCache.map(t=>[t.order_id,t.shop_id,t.state,t.operator_note,t.ready_at]),j:linksCache.map(j=>[j.id,j.status]),s:slotsCache.map(x=>[x.id,x.booked,x.capacity,x.is_open])});
+  const signature=JSON.stringify({trash:trash?.signature||'',auto:autoCache,o:ordersCache.map(o=>[o.id,o.total,o.customer_comment]),t:tasksCache.map(t=>[t.order_id,t.shop_id,t.state,t.operator_note,t.ready_at]),j:linksCache.map(j=>[j.id,j.status]),s:slotsCache.map(x=>[x.id,x.booked,x.capacity,x.is_open])});
   const editing=details.contains(document.activeElement)&&['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName);
   if((force||signature!==lastSignature)&&(!editing||force)){lastSignature=signature;renderQueue()}
  }catch(e){root.querySelector('.buyer-load-error')?.remove();const p=el('p',"Не вдалося завантажити замовлення: "+(ukError(e)||String(e)),'warning buyer-load-error');root.prepend(p)}
@@ -221,6 +224,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)void load(
 window.addEventListener('online',()=>void load());
 window.addEventListener('teplo:buyer-handoff',()=>void load(true));
 window.addEventListener('teplo:buyer-refresh',()=>void load(true));
+window.addEventListener('teplo:trash-changed',()=>{closeDispatchDetail(details,section,root);void load(true);});
 setInterval(()=>{if(!document.hidden&&navigator.onLine)void load()},8000);
 window.addEventListener('teplo:workspace-change',event=>{if(event.detail?.id!=='buyers')closeDispatchDetail(details,section,root);});
 window.addEventListener('teplo:dispatch-signed-out',()=>{closeDispatchDetail(details,section,root);drafts.clear();accessEpoch++;root.replaceChildren();details.replaceChildren();ordersCache=[];tasksCache=[];linksCache=[];lastSignature=null;window.TEPLOWorkspace?.setCount('buyers',0)});

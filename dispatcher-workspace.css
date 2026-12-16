@@ -85,3 +85,26 @@
 @media(max-width:759px){.dispatcher-shell .dispatch-app{padding:16px 12px calc(104px + env(safe-area-inset-bottom))}.dispatcher-shell h1{font-size:28px}.dispatcher-shell .queue-toolbar{gap:5px;align-items:flex-start}.dispatcher-shell .stat-button{padding:8px 10px;gap:2px;flex-direction:column;align-items:flex-start}.dispatcher-shell .stat-button strong{font-size:23px}.dispatcher-shell .buyer-filters button,.dispatcher-shell .buyer-filters button.secondary{padding:9px 10px}.dispatcher-shell .queue-detail .job{padding:16px}.dispatcher-shell .courier-row .actions{max-width:100%;width:100%}}
 @media(max-width:359px){.dispatcher-shell .dispatch-app{padding-left:10px;padding-right:10px}.dispatcher-shell .workspace-panel[data-mobile-view] .queue-list{gap:8px}.dispatcher-shell .queue-entry{padding:11px;gap:8px}.dispatcher-shell .queue-open-label{display:none}.dispatcher-shell .queue-venue-name{font-size:17px}.dispatcher-shell .brand{display:block}.dispatcher-shell .demo-label{margin-bottom:4px}}
 
+/* Dispatch-only semantic colors; shared courier styles remain untouched. */
+.dispatcher-shell{--dispatch-money:#ffd76a;--dispatch-address:#a4e8c3;--dispatch-contact:#9edcff}
+.dispatcher-shell .dispatch-money,.dispatcher-shell #incomingPrice{color:var(--dispatch-money)!important;font-weight:750;font-variant-numeric:tabular-nums}
+.dispatcher-shell .queue-entry>.queue-address,.dispatcher-shell .dispatch-address,.dispatcher-shell .key-address{color:var(--dispatch-address)!important}
+.dispatcher-shell .key-phone,.dispatcher-shell a[href^="tel:"],.dispatcher-shell .queue-venue-phone,.dispatcher-shell .venue-work-phone,.dispatcher-shell .incoming-phone{color:var(--dispatch-contact)!important}
+.dispatcher-shell .queue-venue-phone.missing{opacity:.9}
+.dispatcher-shell a.dispatch-link[href*="maps"]{color:var(--dispatch-address)}
+.dispatcher-shell .dispatch-trash-dialog{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 30px);padding:20px;background:#1b1423;color:#f8f1fc;border:1px solid #86569a;border-radius:20px;overflow:auto;overscroll-behavior:contain}
+.dispatcher-shell .dispatch-trash-dialog::backdrop{background:#08060de0;backdrop-filter:blur(3px)}
+.dispatcher-shell .dispatch-trash-dialog>.row{align-items:flex-start;margin-bottom:16px}
+.dispatcher-shell .dispatch-trash-dialog h2{font-size:24px}
+.dispatcher-shell .dispatch-trash-dialog p{margin:10px 0;font-size:16px;line-height:1.45}
+.dispatcher-shell .dispatch-trash-dialog label{display:block;margin:18px 0 8px;font-size:17px;font-weight:650}
+.dispatcher-shell .dispatch-trash-dialog input{margin:8px 0;font-size:21px;font-weight:700;letter-spacing:.08em}
+.dispatcher-shell .dispatch-trash-dialog button{min-height:46px;font-size:16px}
+.dispatcher-shell .dispatch-trash-dialog .danger-action:not(:disabled){background:#642238;color:#ffe4ec!important;border-color:#db6b92!important}
+.dispatcher-shell .delete-order-control{margin-top:20px;border-top:1px solid #794357}
+.dispatcher-shell .delete-order-control>summary{color:#f5abc3}
+.dispatcher-shell .trash-list{display:grid;gap:12px}
+.dispatcher-shell .trash-row{border:1px solid #4c355b;padding:14px;border-radius:15px;background:#23192c}
+.dispatcher-shell .trash-row>strong{font-size:17px;overflow-wrap:anywhere}
+.dispatcher-shell .trash-row button{width:100%;margin-top:8px}
+

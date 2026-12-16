@@ -1,12 +1,13 @@
-import {dispatchTile,syncDispatchDetail,closeDispatchDetail} from './dispatcher-tiles.js?v=102';
+import {createDispatcherTrash} from './dispatcher-trash.js?v=103';
+import {dispatchTile,syncDispatchDetail,closeDispatchDetail} from './dispatcher-tiles.js?v=103';
 import {ukSystemText,ukShopName} from './uk-system-text.js?v=99';
 import {ukError} from './uk-system-text.js?v=99';
 import {loadJobCustomerComments} from './customer-comment.js?v=99';
 import {syncDeliveryTiming,deliveryClock} from './delivery-timer.js?v=99';
-import {dispatchCard,readCardDraft,restoreCardDraft} from './dispatcher-card.js?v=102';
+import {dispatchCard,readCardDraft,restoreCardDraft} from './dispatcher-card.js?v=103';
 import {dispatchStatus,dispatchAttention,dispatchCounts,visibleDispatchJobs,unresolvedDispatchIssues} from './dispatcher-board-model.js?v=99';
 import {initDispatcherWorkspace} from './dispatcher-workspace.js?v=102';
-import {mountBuyerOrders} from './pilot-buyer-dispatch.js?v=102';
+import {mountBuyerOrders} from './pilot-buyer-dispatch.js?v=103';
 const preview=new URLSearchParams(location.search).get('preview')==='1';
 const db=preview?(await import('./dispatcher-preview.js?v=99')).previewDatabase({dense:true}):
  (await import('https://esm.sh/@supabase/supabase-js@2')).createClient('https://bgtegxdekqsajttkhhrj.supabase.co','sb_publishable_aSOKkJ_F47sGj9e8v8uJ3g_24rlQ8XG');
@@ -15,6 +16,7 @@ if(preview){document.getElementById('demoLabel').textContent="ПРЕВ’Ю · �
 else {void import('./role-portal.js?v=99');void import('./teplo-push-client.js?v=99');}
 const $=id=>document.getElementById(id),txt=(tag,t='',cls='')=>{const e=document.createElement(tag);e.textContent=String(t??'');if(cls)e.className=cls;return e};
 const uah=n=>Number(n||0).toLocaleString('uk-UA',{maximumFractionDigits:2})+' ₴';
+const trash=createDispatcherTrash({db,preview,onChange:async()=>{closeDispatchDetail($('deliveryDetail'),$('deliveryArea'),$('list'));lastCallSignature=null;await load();window.dispatchEvent(new Event('teplo:trash-changed'));}});
 let canManage=false;let busy=false;let currentUser=null;let couriers=[];let slots=[],selectedSlotDate='';
 let authEpoch=0;
 let mutation=false,search='',courierId=null,issues=new Map(),jobStops=new Map();const drafts=new Map();
@@ -144,7 +146,7 @@ function renderCallQueue(){
  const draft=readCardDraft(details);if(draft)drafts.set(draft.id,draft);
  list.replaceChildren();details.replaceChildren();
  const counts=dispatchCounts(callRows,couriers,slots,issues,deliveryClock.now());
- const visible=visibleDispatchJobs(callRows,{filter:callFilter,search,courierId,slots,couriers,issues,now:deliveryClock.now()});
+ const visible=visibleDispatchJobs(callRows.filter(job=>!trash.isHiddenJob(job)),{filter:callFilter,search,courierId,slots,couriers,issues,now:deliveryClock.now()});
  if(!visible.some(j=>j.id===selectedCallId))selectedCallId=visible[0]?.id||null;
  if(pendingCallLink&&pendingCallLink===selectedCallId){section.dataset.mobileView='detail';pendingCallLink=null;}
  const controls=$('callFilters');controls.replaceChildren();
@@ -170,7 +172,7 @@ function renderCallQueue(){
  const current=callRows.find(j=>j.id===selectedCallId);
  if(!current){section.dataset.mobileView='list';syncDispatchDetail(details,section,list);return}
  const back=txt('button',"← Усі замовлення",'detail-back');back.type='button';back.onclick=()=>closeDispatchDetail(details,section,list);
- details.append(back,dispatchCard({job:current,couriers,slots,issues,stops:jobStops.get(current.id)||[],db,callbacks:{
+ details.append(back,dispatchCard({job:current,couriers,slots,issues,stops:jobStops.get(current.id)||[],db,trash,callbacks:{
   assign:(...args)=>mutate(()=>assign(...args)),release:(...args)=>mutate(()=>release(...args)),move:(...args)=>mutate(()=>move(...args)),cancel:(...args)=>mutate(()=>cancel(...args)),zone,manual,
   openSource:id=>{window.TEPLOWorkspace.show('buyers');window.TEPLOBuyerOrders?.open(id)}
  }}));restoreCardDraft(details,drafts.get(current.id));
@@ -203,7 +205,7 @@ function renderRoster(){
  const free=couriers.filter(c=>c.onShift&&c.activeJobs<2&&c.role!=='admin');$('courierQuickStrip').replaceChildren(txt('span',free.length?"На зміні · "+free.map(c=>c.name.split(' ')[0]+' '+c.activeJobs+'/2').join(' · '):"Немає доступних кур’єрів на зміні"));
  const go=txt('button',"Відкрити",'text-button');go.onclick=()=>window.TEPLOWorkspace.show('couriers');$('courierQuickStrip').append(go);
 }
-function clearPrivate(message){closeDispatchDetail($('deliveryDetail'),$('deliveryArea'),$('list'));authEpoch++;canManage=false;currentUser=null;couriers=[];callRows=[];issues=new Map();jobStops=new Map();drafts.clear();lastCallSignature=null;for(const id of ['courierRoster','list','deliveryDetail','stats','slotManager','courierQuickStrip'])$(id).replaceChildren();$('message').textContent=message;$('role').textContent="Потрібен вхід";$('incomingOverlay').hidden=true;incomingShowing=null;incomingQueue=[];window.TEPLOWorkspace?.setCount('calls',0);window.TEPLOWorkspace?.setCount('buyers',0);$('dispatchAccess').hidden=false;window.dispatchEvent(new Event('teplo:dispatch-signed-out'));}
+function clearPrivate(message){trash.clear();closeDispatchDetail($('deliveryDetail'),$('deliveryArea'),$('list'));authEpoch++;canManage=false;currentUser=null;couriers=[];callRows=[];issues=new Map();jobStops=new Map();drafts.clear();lastCallSignature=null;for(const id of ['courierRoster','list','deliveryDetail','stats','slotManager','courierQuickStrip'])$(id).replaceChildren();$('message').textContent=message;$('role').textContent="Потрібен вхід";$('incomingOverlay').hidden=true;incomingShowing=null;incomingQueue=[];window.TEPLOWorkspace?.setCount('calls',0);window.TEPLOWorkspace?.setCount('buyers',0);$('dispatchAccess').hidden=false;window.dispatchEvent(new Event('teplo:dispatch-signed-out'));}
 async function loadDeliveryJobs(){
  const columns='id,slot_id,source_order_id,shop_name_snapshot,shop_address_snapshot,order_summary,ready_in_minutes,customer_name,customer_phone,delivery_address,status,courier_id,created_at,updated_at,assigned_at,accepted_at,picked_up_at,ready_at,delivery_fee_uah,courier_reward_uah,delivery_zone,delivery_minutes,delivery_due_at,delivered_at';
  const active=[];
@@ -238,7 +240,7 @@ async function load(){
   if(user.id!==noticeUser){noticeUser=user.id;initialQueue=true;announcedRequests=new Set();incomingQueue=[];incomingShowing=null;$('incomingOverlay').hidden=true;}
   const {data:p,error:pe}=await db.from('profiles').select('role').eq('id',user.id).single();if(pe)throw pe;
   if(!['admin','dispatcher'].includes(p.role)||!user.email_confirmed_at){clearPrivate("Потрібен підтверджений акаунт диспетчера або адміністратора.");$('role').textContent="Немає доступу";return}
-  if(accessVersion!==authEpoch)return;canManage=true;$('dispatchAccess').hidden=true;
+  if(accessVersion!==authEpoch)return;await trash.load(p.role);if(accessVersion!==authEpoch)return;canManage=true;$('dispatchAccess').hidden=true;
   $('role').textContent=p.role==='admin'?"Адміністратор":'Диспетчер';
   const [{data:roster,error:re},{data:jobs,error:je},{count:adminActive,error:adminCountError},{data:slotRows,error:slotError}]=await Promise.all([
     db.rpc('teplo_dispatch_courier_roster'),
@@ -272,7 +274,7 @@ async function load(){
   $('message').textContent="На зв’язку · "+slotClock(Date.now());$('message').classList.remove('warning');
   const counts=dispatchCounts(rows,couriers,slots,issues,deliveryClock.now());
   $('stats').replaceChildren();for(const [label,count,target] of [["Призначити",counts.new,'new'],["Увага",counts.attention,'attention'],["Кур’єри",counts.available,'couriers']]){const item=txt('button','','stat-button');item.type='button';item.append(txt('strong',count),txt('span',label));item.onclick=()=>target==='couriers'?window.TEPLOWorkspace.show('couriers'):selectFilter(target);$('stats').append(item);}
-  const signature=JSON.stringify({issues:[...issues],jobs:rows.map(j=>[j.id,j.status,j.courier_id,j.slot_id,j.updated_at,j.customer_comment,j.delivery_due_at,j.delivery_zone,dispatchAttention(j,slots,couriers,issues,deliveryClock.now()).join('|')]),couriers:couriers.map(c=>[c.id,c.activeJobs,c.onShift]),slots:slots.map(s=>[s.id,s.booked,s.capacity,s.is_open])});
+  const signature=JSON.stringify({trash:trash.signature,issues:[...issues],jobs:rows.map(j=>[j.id,j.status,j.courier_id,j.slot_id,j.updated_at,j.customer_comment,j.delivery_due_at,j.delivery_zone,dispatchAttention(j,slots,couriers,issues,deliveryClock.now()).join('|')]),couriers:couriers.map(c=>[c.id,c.activeJobs,c.onShift]),slots:slots.map(s=>[s.id,s.booked,s.capacity,s.is_open])});
   const editing=$('deliveryDetail').contains(document.activeElement)&&['SELECT','INPUT','TEXTAREA'].includes(document.activeElement?.tagName);
   if(signature!==lastCallSignature&&!editing){lastCallSignature=signature;renderCallQueue()}
   alertForIncoming(rows);
@@ -285,7 +287,8 @@ $('archiveButton').onclick=()=>selectFilter(callFilter==='done'?'active':'done')
 $('allOrdersButton').onclick=()=>{window.TEPLOWorkspace.show('calls');selectFilter('all')};
 $('clearCourier').onclick=()=>{courierId=null;renderCallQueue()};
 window.addEventListener('teplo:dispatch-note-saved',()=>{lastCallSignature=null;void load()});
-mountBuyerOrders(db,{preview});
+trash.attachSettings($('trashArea'));
+mountBuyerOrders(db,{preview,trash});
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void load()});
 window.addEventListener('online',()=>void load());
