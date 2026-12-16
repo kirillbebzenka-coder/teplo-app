@@ -86,10 +86,10 @@
 @media(max-width:359px){.dispatcher-shell .dispatch-app{padding-left:10px;padding-right:10px}.dispatcher-shell .workspace-panel[data-mobile-view] .queue-list{gap:8px}.dispatcher-shell .queue-entry{padding:11px;gap:8px}.dispatcher-shell .queue-open-label{display:none}.dispatcher-shell .queue-venue-name{font-size:17px}.dispatcher-shell .brand{display:block}.dispatcher-shell .demo-label{margin-bottom:4px}}
 
 /* Dispatch-only semantic colors; shared courier styles remain untouched. */
-.dispatcher-shell{--dispatch-money:#fff000;--dispatch-address:#39ffb6;--dispatch-contact:#25dfff}
-.dispatcher-shell .dispatch-money,.dispatcher-shell #incomingPrice{color:var(--dispatch-money)!important;font-weight:750;font-variant-numeric:tabular-nums;text-shadow:0 0 10px #fff00038}
-.dispatcher-shell .queue-entry>.queue-address,.dispatcher-shell .dispatch-address,.dispatcher-shell .key-address{color:var(--dispatch-address)!important;text-shadow:0 0 10px #39ffb630}
-.dispatcher-shell .key-phone,.dispatcher-shell a[href^="tel:"],.dispatcher-shell .queue-venue-phone,.dispatcher-shell .venue-work-phone,.dispatcher-shell .incoming-phone{color:var(--dispatch-contact)!important;text-shadow:0 0 10px #25dfff38}
+.dispatcher-shell{--dispatch-money:#d7b66f;--dispatch-address:#e8dce7;--dispatch-contact:#dc8cba}
+.dispatcher-shell .dispatch-money,.dispatcher-shell #incomingPrice{color:var(--dispatch-money)!important;font-weight:750;font-variant-numeric:tabular-nums}
+.dispatcher-shell .queue-entry>.queue-address,.dispatcher-shell .dispatch-address,.dispatcher-shell .key-address{color:var(--dispatch-address)!important}
+.dispatcher-shell .key-phone,.dispatcher-shell a[href^="tel:"],.dispatcher-shell .queue-venue-phone,.dispatcher-shell .venue-work-phone,.dispatcher-shell .incoming-phone{color:var(--dispatch-contact)!important}
 .dispatcher-shell .queue-venue-phone.missing{opacity:.9}
 .dispatcher-shell a.dispatch-link[href*="maps"]{color:var(--dispatch-address)}
 .dispatcher-shell .dispatch-trash-dialog{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 30px);padding:20px;background:#1b1423;color:#f8f1fc;border:1px solid #86569a;border-radius:20px;overflow:auto;overscroll-behavior:contain}
@@ -107,4 +107,54 @@
 .dispatcher-shell .trash-row{border:1px solid #4c355b;padding:14px;border-radius:15px;background:#23192c}
 .dispatcher-shell .trash-row>strong{font-size:17px;overflow-wrap:anywhere}
 .dispatcher-shell .trash-row button{width:100%;margin-top:8px}
+
+/* Tokyo night palette: color-only overrides keep the existing workspace geometry. */
+.dispatcher-shell{--dispatch-muted:#aaa0ae;--dispatch-line:#382b3d;--dispatch-pink:#cf4b95;--dispatch-purple:#96728f;background:#0b0910;color:#eee6ee}
+.dispatcher-shell .brand{color:#cf4b95}
+.dispatcher-shell .brand-mark{width:18px;height:22px;margin-right:7px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.dispatcher-shell button{background:#b8397e;color:#fff0f7}
+.dispatcher-shell button.secondary,.dispatcher-shell .dispatch-link{background:#211725;color:#d7b8cd;border-color:#493049}
+.dispatcher-shell :focus-visible{outline-color:#e58abf}
+.dispatcher-shell a{color:#dc8cba}
+.dispatcher-shell .stat-button,.dispatcher-shell .courier-row,.dispatcher-shell .job{background:#19141f;border-color:#382b3d;color:#c0b1c4}
+.dispatcher-shell .stat-button strong{color:#eee6ee}
+.dispatcher-shell .stat-button:nth-child(2) strong{color:#dc8cba}
+.dispatcher-shell .text-button{background:transparent;color:#d7b8cd}
+.dispatcher-shell .text-button[aria-pressed=true]{color:#e58abf}
+.dispatcher-shell .buyer-filters button,.dispatcher-shell .buyer-filters button.secondary{background:#19141f;color:#b9a9bd}
+.dispatcher-shell .buyer-filters button[aria-pressed=true]{background:#301a2a;color:#eca4cc;box-shadow:inset 0 -2px #cf4b95}
+.dispatcher-shell .queue-entry{background:#19141f;border-color:#382b3d;color:#eee6ee}
+.dispatcher-shell .queue-entry:hover:not(:disabled){background:#231925;border-color:#895071}
+.dispatcher-shell .queue-entry[aria-current=true]{background:#291b2b;border-color:#bd548f;box-shadow:inset 0 0 0 1px #bd548f40}
+.dispatcher-shell .queue-entry.needs-attention{border-top-color:#cf4b95}
+.dispatcher-shell .queue-state,.dispatcher-shell .pill{background:#312033;color:#dcb9d2}
+.dispatcher-shell .queue-venue-name{color:#eee6ee}
+.dispatcher-shell .queue-entry>.queue-bottom,.dispatcher-shell .assigned-rider,.dispatcher-shell .dispatch-disclosure{border-color:#382b3d}
+.dispatcher-shell .queue-open-label,.dispatcher-shell .dispatch-disclosure summary{color:#d7b8cd}
+.dispatcher-shell .queue-bottom>.queue-rider{color:#b9a9bd}
+.dispatcher-shell .queue-bottom>.queue-warning,.dispatcher-shell .queue-warning,.dispatcher-shell .warning,.dispatcher-shell .dispatch-feedback{color:#e6a1c6}
+.dispatcher-shell .dispatch-problem{background:#301925;border-color:#6a3652;color:#eac7db}
+.dispatcher-shell .dispatch-stop{border-color:#73536c}
+.dispatcher-shell .dispatch-stop:before{background:#96728f}
+.dispatcher-shell .dispatch-stop.destination{border-color:#a3477e}
+.dispatcher-shell .dispatch-stop.destination:before{background:#cf4b95}
+.dispatcher-shell .eyebrow,.dispatcher-shell .recipient-name{color:#c0a7bc}
+.dispatcher-shell .assign-section,.dispatcher-shell #buyerOrderArea .route{background:#211725}
+.dispatcher-shell input,.dispatcher-shell select,.dispatcher-shell textarea{background:#100c16;color:#eee6ee;border-color:#493049}
+.dispatcher-shell .search-wrap{background:#141019;border-color:#382b3d;color:#aaa0ae}
+.dispatcher-shell .search-wrap input{background:transparent}
+.dispatcher-shell .empty-state{background:#141019;border-color:#493049;color:#b9a9bd}
+.dispatcher-shell dialog.queue-detail[open],.dispatcher-shell .dispatch-trash-dialog{background:#19141f;color:#eee6ee;border-color:#744261}
+.dispatcher-shell .queue-detail .job{background:transparent}
+.dispatcher-shell .detail-back{background:#211725;color:#dfc2d6;border-bottom-color:#493049}
+.dispatcher-shell .workspace-tabs{background:#100c16f5;border-top-color:#382b3d}
+.dispatcher-shell .workspace-tabs button{background:transparent;color:#b09eb5}
+.dispatcher-shell .workspace-tabs button[aria-current=page]{background:#301a2a;color:#eaa1ca;box-shadow:inset 0 1px #cf4b9566}
+.dispatcher-shell .workspace-tabs .nav-count{background:#9d386f;color:#fff0f7}
+.dispatcher-shell #incomingDialog{background:#261829;border-color:#895071}
+.dispatcher-shell #incomingDialog .icon-button{background:transparent;color:#dfc2d6}
+.dispatcher-shell .trash-row{background:#211725;border-color:#493049}
+.dispatcher-shell .danger-action{color:#e7a0b9!important;border-color:#784457!important}
+.dispatcher-shell .delete-order-control{border-top-color:#784457}
+.dispatcher-shell .delete-order-control>summary{color:#e7a0b9}
 
